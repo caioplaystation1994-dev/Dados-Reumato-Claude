@@ -323,7 +323,41 @@ levado para o laudo principal antes de a cópia sair do ar.
 
 ---
 
-## 9. Pendências em aberto
+## 9. Pedidos de agendamento pelo site
+
+A seção `#agendar` do `docs/index.html` envia o pedido para um Apps Script
+vinculado a uma planilha do Google do consultório. O código do script está em
+`planilha-pedidos.gs`, na raiz; o endereço da implantação fica em
+`URL_PEDIDOS`, no topo do bloco do formulário em `docs/assets/js/main.js`.
+
+Por que não vai direto para o WhatsApp: no desktop, o link `wa.me` leva a uma
+tela de permissão do navegador e depois à escolha entre aplicativo e WhatsApp
+Web — três passos, e uma tela de download para quem não tem o aplicativo. O
+botão principal envia na própria página e exibe a confirmação ali; o WhatsApp
+fica como link secundário, para quem prefere conversar.
+
+**O plano B está embutido:** com `URL_PEDIDOS` vazio, o formulário volta a
+abrir o WhatsApp com a mensagem montada. Se o script sair do ar, basta
+esvaziar a constante.
+
+A planilha tem duas abas, de propósito: `Pedidos`, com nome e telefone, de uso
+interno, e `Estatísticas`, sem nenhum dado pessoal, que pode ser compartilhada
+para analisar demanda sem exportar dado de paciente. O script também avisa por
+e-mail a cada pedido e traz, desligada, uma rotina diária que cobra os pedidos
+parados como "Novo" há mais de 48 horas.
+
+Nenhum campo de queixa ou sintoma: é dado de saúde e não deve trafegar por
+formulário público. Nenhum campo de convênio: o atendimento é exclusivamente
+particular.
+
+**Ao alterar o script:** a mudança não entra no ar sozinha. É preciso ir em
+*Implantar → Gerenciar implantações*, editar a implantação existente e
+publicar uma nova versão. Criar uma implantação nova gera outro endereço, e
+aí `URL_PEDIDOS` precisa mudar junto.
+
+---
+
+## 10. Pendências em aberto
 
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
 - [ ] Remover o bloqueio de indexação (seção 4)

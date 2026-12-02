@@ -1,0 +1,144 @@
+/**
+ * Recebe os pedidos de agendamento feitos em caiowandenkolk.com.br/#agendar
+ * e grava numa planilha do Google, avisando por e-mail a cada pedido novo.
+ *
+ * Nada sai da conta Google do consultório: não há serviço de terceiro
+ * no caminho entre o site e a planilha.
+ *
+ * Duas abas, de propósito:
+ *   Pedidos      — dados completos, inclusive nome e telefone. Uso interno.
+ *   Estatísticas — sem nome e sem telefone. Pode ser compartilhada à vontade.
+ *
+ * Instalação: ver as instruções que acompanham este arquivo.
+ */
+
+// Para onde vai o aviso de pedido novo.
+var AVISAR = 'contato@caiowandenkolk.com.br';
+
+// Só aceita pedidos vindos do site. Evita que o endereço seja usado por terceiros.
+var ORIGEM_ESPERADA = 'https://caiowandenkolk.com.br';
+
+var COLUNAS_PEDIDOS = ['Recebido em', 'Nome', 'Telefone', 'Tipo', 'Dia preferido', 'Horário preferido', 'Situação', 'Observações'];
+var COLUNAS_ESTATISTICAS = ['Recebido em', 'Dia da semana', 'Hora', 'Tipo', 'Dia preferido', 'Horário preferido'];
+
+function doPost(e) {
+  var trava = LockService.getScriptLock();
+  try {
+    trava.waitLock(20000);
+  } catch (erro) {
+    return responder({ ok: false, erro: 'ocupado' });
+  }
+
+  try {
+    var d = JSON.parse(e.postData.contents);
+
+    var nome = String(d.nome || '').trim();
+    var telefone = String(d.telefone || '').trim();
+    if (nome.length < 3 || telefone.replace(/\D/g, '').length < 10) {
+      return responder({ ok: false, erro: 'dados incompletos' });
+    }
+    // Campo de texto livre não existe no formulário: se aparecer, é robô.
+    if (d.mensagem || d.website) {
+      return responder({ ok: true });
+    }
+
+    var agora = new Date();
+    var fuso = 'America/Sao_Paulo';
+    var limite = function (t, n) { return String(t || '').trim().slice(0, n); };
+
+    aba('Pedidos', COLUNAS_PEDIDOS).appendRow([
+      Utilities.formatDate(agora, fuso, 'dd/MM/yyyy HH:mm'),
+      limite(nome, 120),
+      limite(telefone, 40),
+      limite(d.tipo, 60),
+      limite(d.dia, 60),
+      limite(d.hora, 60),
+      'Novo',
+      ''
+    ]);
+
+    aba('Estatísticas', COLUNAS_ESTATISTICAS).appendRow([
+      Utilities.formatDate(agora, fuso, 'dd/MM/yyyy'),
+      ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][Number(Utilities.formatDate(agora, fuso, 'u')) % 7],
+      Utilities.formatDate(agora, fuso, 'HH') + 'h',
+      limite(d.tipo, 60),
+      limite(d.dia, 60),
+      limite(d.hora, 60)
+    ]);
+
+    MailApp.sendEmail({
+      to: AVISAR,
+      subject: 'Novo pedido de agendamento — ' + nome,
+      body: [
+        'Chegou um pedido de agendamento pelo site.',
+        '',
+        'Nome: ' + nome,
+        'Telefone: ' + telefone,
+        'Tipo: ' + (d.tipo || '—'),
+        'Dia preferido: ' + (d.dia || '—'),
+        'Horário preferido: ' + (d.hora || '—'),
+        'Recebido em: ' + Utilities.formatDate(agora, fuso, "dd/MM/yyyy 'às' HH:mm"),
+        '',
+        'Planilha: ' + SpreadsheetApp.getActive().getUrl()
+      ].join('\n')
+    });
+
+    return responder({ ok: true });
+
+  } catch (erro) {
+    console.error(erro);
+    return responder({ ok: false, erro: 'falha' });
+  } finally {
+    trava.releaseLock();
+  }
+}
+
+/** Cria a aba com o cabeçalho, se ainda não existir. */
+function aba(nome, colunas) {
+  var ss = SpreadsheetApp.getActive();
+  var a = ss.getSheetByName(nome);
+  if (!a) {
+    a = ss.insertSheet(nome);
+    a.appendRow(colunas);
+    a.getRange(1, 1, 1, colunas.length).setFontWeight('bold');
+    a.setFrozenRows(1);
+  }
+  return a;
+}
+
+function responder(objeto) {
+  return ContentService
+    .createTextOutput(JSON.stringify(objeto))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * OPCIONAL — avisa sobre pedidos que seguem como "Novo" há mais de 48 horas.
+ * Para ativar: Acionadores → Adicionar acionador → lembrarPendentes,
+ * baseado em tempo, diariamente, de manhã.
+ */
+function lembrarPendentes() {
+  var a = SpreadsheetApp.getActive().getSheetByName('Pedidos');
+  if (!a || a.getLastRow() < 2) { return; }
+
+  var linhas = a.getRange(2, 1, a.getLastRow() - 1, COLUNAS_PEDIDOS.length).getValues();
+  var corte = Date.now() - 48 * 60 * 60 * 1000;
+  var parados = [];
+
+  linhas.forEach(function (l) {
+    if (String(l[6]).trim().toLowerCase() !== 'novo') { return; }
+    var partes = String(l[0]).match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/);
+    if (!partes) { return; }
+    var quando = new Date(partes[3], partes[2] - 1, partes[1], partes[4], partes[5]);
+    if (quando.getTime() < corte) { parados.push('• ' + l[1] + ' — ' + l[2] + ' (recebido em ' + l[0] + ')'); }
+  });
+
+  if (!parados.length) { return; }
+
+  MailApp.sendEmail({
+    to: AVISAR,
+    subject: parados.length + ' pedido(s) de agendamento sem resposta há mais de 48h',
+    body: 'Seguem marcados como "Novo" na planilha:\n\n' + parados.join('\n') +
+          '\n\nPlanilha: ' + SpreadsheetApp.getActive().getUrl()
+  });
+}

@@ -71,6 +71,115 @@
     });
   }
 
+  // Pedido de agendamento.
+  //
+  // Enquanto URL_PEDIDOS estiver vazio, o formulário abre o WhatsApp do
+  // consultório com a mensagem montada — o comportamento original.
+  // Preenchido com o endereço do Apps Script, o pedido passa a ser enviado
+  // na própria página: o paciente não sai do site, e a linha cai na planilha.
+  var ZAP_CONSULTORIO = '5511994558543';
+  var URL_PEDIDOS = 'https://script.google.com/macros/s/AKfycbxSHZ_BLCG5YI_p2uAcNdSiZL0P986g5ReeJ8A5hD8Tzs3jhOO9jnpNEZzr_Kp78AAU/exec';
+
+  var form = document.getElementById('form-agendar');
+  if (form) {
+    var erro = document.getElementById('ag-erro');
+    var feito = document.getElementById('ag-feito');
+    var botao = form.querySelector('.agendar__enviar');
+    var rotulo = form.querySelector('[data-rotulo-envio]');
+    var alternativa = document.getElementById('ag-alternativa');
+    var naPagina = URL_PEDIDOS !== '';
+
+    if (naPagina) {
+      rotulo.textContent = 'Enviar pedido';
+      botao.querySelector('svg').remove();
+      alternativa.hidden = false;
+      document.getElementById('ag-intro').textContent =
+        'Preencha os campos ao lado e envie. A equipe do consultório recebe o pedido e entra em contato para confirmar a data e o horário disponíveis.';
+      document.getElementById('ag-nota').innerHTML =
+        'Este formulário envia um <strong>pedido</strong>, não confirma horário. Seus dados são usados apenas para o contato do consultório e não são compartilhados.';
+    }
+
+    var mostrarErro = function (texto, campo) {
+      erro.textContent = texto;
+      erro.hidden = false;
+      if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+    };
+
+    var limpar = function () {
+      erro.hidden = true; erro.textContent = '';
+      form.querySelectorAll('[aria-invalid]').forEach(function (c) { c.removeAttribute('aria-invalid'); });
+    };
+
+    form.addEventListener('input', limpar);
+
+    var coletar = function () {
+      var nome = document.getElementById('ag-nome');
+      var tel = document.getElementById('ag-tel');
+
+      if (nome.value.trim().length < 3) {
+        mostrarErro('Por favor, informe o seu nome completo.', nome); return null;
+      }
+      // 10 dígitos (fixo com DDD) ou 11 (celular com DDD)
+      var digitos = tel.value.replace(/\D/g, '');
+      if (digitos.length < 10 || digitos.length > 11) {
+        mostrarErro('Informe um telefone com DDD — 10 ou 11 dígitos.', tel); return null;
+      }
+      return {
+        nome: nome.value.trim(),
+        telefone: tel.value.trim(),
+        tipo: document.getElementById('ag-tipo').value,
+        dia: document.getElementById('ag-dia').value,
+        hora: document.getElementById('ag-hora').value
+      };
+    };
+
+    var abrirZap = function (d) {
+      var texto = [
+        'Olá! Gostaria de agendar uma consulta.', '',
+        'Nome: ' + d.nome,
+        'Telefone: ' + d.telefone,
+        'Tipo: ' + d.tipo,
+        'Dia de preferência: ' + d.dia,
+        'Horário de preferência: ' + d.hora, '',
+        'Pedido enviado pelo site caiowandenkolk.com.br'
+      ].join('\n');
+      var url = 'https://wa.me/' + ZAP_CONSULTORIO + '?text=' + encodeURIComponent(texto);
+      if (!window.open(url, '_blank', 'noopener')) { window.location.href = url; }
+    };
+
+    form.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      limpar();
+      var dados = coletar();
+      if (!dados) { return; }
+
+      if (!naPagina) { abrirZap(dados); return; }
+
+      botao.setAttribute('aria-busy', 'true');
+      rotulo.textContent = 'Enviando…';
+
+      // text/plain evita a requisição de verificação prévia, que o Apps Script não responde
+      fetch(URL_PEDIDOS, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(dados)
+      }).then(function (r) {
+        return r.json();
+      }).then(function (resposta) {
+        if (!resposta || !resposta.ok) { throw new Error('recusado'); }
+        form.querySelectorAll('.campo, .agendar__enviar, .agendar__alternativa').forEach(function (e) { e.hidden = true; });
+        feito.innerHTML = '<strong>Pedido enviado.</strong>A equipe do consultório entra em contato pelo telefone informado, no próximo dia de atendimento.';
+        feito.hidden = false;
+        feito.setAttribute('tabindex', '-1');
+        feito.focus();
+      })['catch'](function () {
+        botao.removeAttribute('aria-busy');
+        rotulo.textContent = 'Enviar pedido';
+        mostrarErro('Não consegui enviar agora. Tente novamente ou fale pelo WhatsApp, no link abaixo.');
+      });
+    });
+  }
+
   // Ano corrente no rodapé
   var ano = document.querySelector('[data-ano]');
   if (ano) { ano.textContent = String(new Date().getFullYear()); }
