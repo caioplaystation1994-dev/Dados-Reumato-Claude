@@ -446,6 +446,45 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   grid-column:1 / -1;margin:0;
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;color:#9a3412;line-height:1.5;
 }
+.horarios{border:0;margin:0;padding:0;min-width:0}
+.horarios legend{
+  padding:0;margin-bottom:11px;
+  font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);line-height:1.4;
+}
+.horarios__dias{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.horarios__horas{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+.horarios__horas:empty{display:none}
+.horarios__aviso{
+  margin:14px 0 0;font-family:var(--sans);font-size:var(--t-auxiliar);
+  color:var(--tinta-suave);line-height:1.55;
+}
+
+/* .campo label (0-1-1) vence .opcao (0-1-0) e impunha o versalete dos rótulos
+   de campo às datas. Daí o seletor descendente, que empata em especificidade
+   e ganha por vir depois. */
+.horarios .opcao{text-transform:none;letter-spacing:normal}
+.opcao{
+  display:flex;flex-direction:column;gap:2px;cursor:pointer;position:relative;
+  padding:11px 14px;background:var(--branco);border:1px solid var(--linha-forte);
+  text-transform:none;letter-spacing:normal;transition:var(--transicao);
+}
+.opcao input{position:absolute;opacity:0;width:0;height:0}
+.opcao__titulo{font-family:var(--sans);font-size:var(--t-controle);font-weight:600;color:var(--tinta);line-height:1.3}
+.opcao__detalhe{font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:400;color:var(--tinta-suave);line-height:1.4}
+.opcao:hover{border-color:var(--ouro-medio);background:var(--ouro-veu)}
+.opcao:has(input:checked){border-color:var(--ouro);background:var(--ouro-veu);box-shadow:inset 0 0 0 1px var(--ouro)}
+.opcao:has(input:checked) .opcao__detalhe{color:var(--ouro)}
+.opcao:has(input:focus-visible){outline:3px solid var(--ouro);outline-offset:3px}
+
+.horarios__horas .opcao{
+  min-width:70px;align-items:center;padding:10px 16px;
+}
+
+@media (max-width:560px){
+  .horarios__dias{grid-template-columns:1fr}
+}
+
 .campo__opcional{
   font-weight:400;letter-spacing:normal;text-transform:none;color:#8d8679;
 }

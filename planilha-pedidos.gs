@@ -18,8 +18,8 @@ var AVISAR = 'contato@caiowandenkolk.com.br';
 // Só aceita pedidos vindos do site. Evita que o endereço seja usado por terceiros.
 var ORIGEM_ESPERADA = 'https://caiowandenkolk.com.br';
 
-var COLUNAS_PEDIDOS = ['Recebido em', 'Nome', 'Telefone', 'WhatsApp', 'Tipo', 'Dia preferido', 'Horário preferido', 'Origem', 'Repetido', 'Situação', 'Observações'];
-var COLUNAS_ESTATISTICAS = ['Recebido em', 'Dia da semana', 'Hora', 'Tipo', 'Dia preferido', 'Horário preferido', 'Origem'];
+var COLUNAS_PEDIDOS = ['Recebido em', 'Nome', 'Telefone', 'WhatsApp', 'Tipo', 'Data desejada', 'Hora desejada', 'Origem', 'Repetido', 'Situação', 'Observações'];
+var COLUNAS_ESTATISTICAS = ['Recebido em', 'Dia da semana', 'Hora', 'Tipo', 'Data desejada', 'Hora desejada', 'Origem'];
 
 function doPost(e) {
   var trava = LockService.getScriptLock();
@@ -57,7 +57,7 @@ function doPost(e) {
       limite(telefone, 40),
       linkZap,
       limite(d.tipo, 60),
-      limite(d.dia, 60),
+      limite(d.data, 60),
       limite(d.hora, 60),
       limite(d.origem, 60) || '—',
       repetido,
@@ -71,7 +71,7 @@ function doPost(e) {
       ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][Number(Utilities.formatDate(agora, fuso, 'u')) % 7],
       Utilities.formatDate(agora, fuso, 'HH') + 'h',
       limite(d.tipo, 60),
-      limite(d.dia, 60),
+      limite(d.data, 60),
       limite(d.hora, 60),
       limite(d.origem, 60) || '—'
     ]);
@@ -85,8 +85,7 @@ function doPost(e) {
         'Nome: ' + nome,
         'Telefone: ' + telefone,
         'Tipo: ' + (d.tipo || '—'),
-        'Dia preferido: ' + (d.dia || '—'),
-        'Horário preferido: ' + (d.hora || '—'),
+        'Horário desejado: ' + (d.data || '—') + (d.hora && d.hora !== '—' ? ', às ' + d.hora : ''),
         'Origem: ' + (d.origem || '—'),
         'Recebido em: ' + Utilities.formatDate(agora, fuso, "dd/MM/yyyy 'às' HH:mm"),
         repetido ? 'ATENÇÃO: este telefone já pediu agendamento antes.' : '',

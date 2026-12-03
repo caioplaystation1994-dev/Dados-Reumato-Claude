@@ -80,8 +80,92 @@
   var ZAP_CONSULTORIO = '5511994558543';
   var URL_PEDIDOS = 'https://script.google.com/macros/s/AKfycbxSHZ_BLCG5YI_p2uAcNdSiZL0P986g5ReeJ8A5hD8Tzs3jhOO9jnpNEZzr_Kp78AAU/exec';
 
+  // Dias de atendimento e seus horários. A consulta dura cerca de uma hora,
+  // então cada horário é um começo possível.
+  var ATENDIMENTO = {
+    2: { nome: 'Terça',  horas: ['14h', '15h', '16h', '17h', '18h', '19h'] },
+    4: { nome: 'Quinta', horas: ['15h', '16h', '17h', '18h', '19h'] }
+  };
+
+  // Datas em que NÃO há atendimento — feriados, férias, congressos.
+  // Formato AAAA-MM-DD. Mantenha atualizado: sem isto o site oferece
+  // alegremente um horário em que o consultório está fechado.
+  var BLOQUEIOS = ['2026-12-24', '2026-12-31'];
+
+  var QUANTOS_DIAS = 4;   // quantas datas oferecer adiante
+  var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho',
+               'agosto','setembro','outubro','novembro','dezembro'];
+
+  function proximasDatas() {
+    var datas = [];
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    for (var i = 1; i <= 60 && datas.length < QUANTOS_DIAS; i++) {
+      d.setDate(d.getDate() + 1);
+      var dia = ATENDIMENTO[d.getDay()];
+      if (!dia) { continue; }
+      var iso = d.getFullYear() + '-' +
+                String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                String(d.getDate()).padStart(2, '0');
+      if (BLOQUEIOS.indexOf(iso) !== -1) { continue; }
+      datas.push({ iso: iso, nome: dia.nome, horas: dia.horas,
+                   rotulo: dia.nome + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()] });
+    }
+    return datas;
+  }
+
+  function opcao(grupo, valor, titulo, detalhe, marcada) {
+    var l = document.createElement('label');
+    l.className = 'opcao';
+    l.innerHTML = '<input type="radio" name="' + grupo + '" value="' + valor + '"' +
+                  (marcada ? ' checked' : '') + '>' +
+                  '<span class="opcao__titulo"></span>' +
+                  (detalhe ? '<span class="opcao__detalhe"></span>' : '');
+    l.querySelector('.opcao__titulo').textContent = titulo;
+    if (detalhe) { l.querySelector('.opcao__detalhe').textContent = detalhe; }
+    return l;
+  }
+
+  function montarHorarios() {
+    var caixaDias = document.getElementById('ag-dias');
+    var caixaHoras = document.getElementById('ag-horas');
+    if (!caixaDias) { return null; }
+
+    var datas = proximasDatas();
+
+    datas.forEach(function (dt, i) {
+      caixaDias.appendChild(opcao('dia', dt.iso, dt.rotulo,
+        dt.horas[0] + ' às ' + dt.horas[dt.horas.length - 1], i === 0));
+    });
+    caixaDias.appendChild(opcao('dia', 'combinar', 'Outro dia', 'a combinar', false));
+
+    var desenharHoras = function () {
+      var escolhido = caixaDias.querySelector('input:checked').value;
+      caixaHoras.innerHTML = '';
+      if (escolhido === 'combinar') { caixaHoras.hidden = true; return; }
+      caixaHoras.hidden = false;
+      var dt = datas.filter(function (x) { return x.iso === escolhido; })[0];
+      dt.horas.forEach(function (h) { caixaHoras.appendChild(opcao('hora', h, h, '', false)); });
+    };
+
+    caixaDias.addEventListener('change', desenharHoras);
+    desenharHoras();
+
+    return function escolha() {
+      var dia = caixaDias.querySelector('input:checked');
+      var hora = caixaHoras.querySelector('input:checked');
+      if (dia.value === 'combinar') {
+        return { dataISO: '', data: 'A combinar', hora: '—' };
+      }
+      if (!hora) { return null; }
+      var dt = datas.filter(function (x) { return x.iso === dia.value; })[0];
+      return { dataISO: dt.iso, data: dt.rotulo, hora: hora.value };
+    };
+  }
+
   var form = document.getElementById('form-agendar');
   if (form) {
+    var escolhaHorario = montarHorarios();
     var erro = document.getElementById('ag-erro');
     var feito = document.getElementById('ag-feito');
     var botao = form.querySelector('.agendar__enviar');
@@ -96,7 +180,7 @@
       document.getElementById('ag-intro').textContent =
         'Preencha os campos ao lado e envie. O pedido chega direto ao consultório, e o contato é feito para confirmar a data e o horário disponíveis.';
       document.getElementById('ag-nota').innerHTML =
-        'Este formulário envia um <strong>pedido</strong>, não confirma horário. Seus dados são usados apenas para o contato do consultório e não são compartilhados.';
+        'Este formulário envia um <strong>pedido</strong>, não confirma horário. A consulta é confirmada com <strong>24 horas de antecedência</strong>. Seus dados são usados apenas para o contato do consultório e não são compartilhados.';
     }
 
     var mostrarErro = function (texto, campo) {
@@ -124,12 +208,18 @@
       if (digitos.length < 10 || digitos.length > 11) {
         mostrarErro('Informe um telefone com DDD — 10 ou 11 dígitos.', tel); return null;
       }
+      var quando = escolhaHorario();
+      if (!quando) {
+        mostrarErro('Escolha um horário, ou marque "Outro dia" para combinarmos.');
+        return null;
+      }
       return {
         nome: nome.value.trim(),
         telefone: tel.value.trim(),
         tipo: document.getElementById('ag-tipo').value,
-        dia: document.getElementById('ag-dia').value,
-        hora: document.getElementById('ag-hora').value,
+        dataISO: quando.dataISO,
+        data: quando.data,
+        hora: quando.hora,
         origem: document.getElementById('ag-origem').value,
         website: document.getElementById('ag-site').value
       };
@@ -141,8 +231,7 @@
         'Nome: ' + d.nome,
         'Telefone: ' + d.telefone,
         'Tipo: ' + d.tipo,
-        'Dia de preferência: ' + d.dia,
-        'Horário de preferência: ' + d.hora, '',
+        'Horário desejado: ' + d.data + (d.hora !== '—' ? ', às ' + d.hora : ''), '',
         'Pedido enviado pelo site caiowandenkolk.com.br'
       ].join('\n');
       var url = 'https://wa.me/' + ZAP_CONSULTORIO + '?text=' + encodeURIComponent(texto);
@@ -170,7 +259,7 @@
       }).then(function (resposta) {
         if (!resposta || !resposta.ok) { throw new Error('recusado'); }
         form.querySelectorAll('.campo, .agendar__enviar, .agendar__alternativa').forEach(function (e) { e.hidden = true; });
-        feito.innerHTML = '<strong>Pedido enviado.</strong>Você receberá o contato pelo telefone informado, no próximo dia de atendimento.';
+        feito.innerHTML = '<strong>Pedido enviado.</strong>Você receberá o contato pelo telefone informado. Se o horário escolhido já estiver ocupado, oferecemos outras opções — e a consulta é confirmada com 24 horas de antecedência.';
         feito.hidden = false;
         feito.setAttribute('tabindex', '-1');
         feito.focus();

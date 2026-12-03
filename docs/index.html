@@ -422,7 +422,7 @@
         <div class="agendar__texto">
           <p class="agendar__chamada">Peça o seu horário a qualquer momento.</p>
           <p id="ag-intro">Preencha os campos ao lado e a mensagem será aberta no WhatsApp do consultório, já organizada. A equipe confirma a data e o horário disponíveis.</p>
-          <p class="agendar__nota" id="ag-nota">Este formulário envia um <strong>pedido</strong>, não confirma horário. Seus dados vão direto para o WhatsApp do consultório — nada é armazenado neste site.</p>
+          <p class="agendar__nota" id="ag-nota">Este formulário envia um <strong>pedido</strong>, não confirma horário. A consulta é confirmada com <strong>24 horas de antecedência</strong>. Seus dados vão direto para o WhatsApp do consultório — nada é armazenado neste site.</p>
         </div>
 
         <form class="agendar__form" id="form-agendar" novalidate>
@@ -444,24 +444,15 @@
             </select>
           </div>
 
-          <div class="campo">
-            <label for="ag-dia">Dia de preferência</label>
-            <select id="ag-dia" name="dia">
-              <option>Tanto faz</option>
-              <option>Terça (14h às 20h)</option>
-              <option>Quinta (15h às 20h)</option>
-            </select>
-          </div>
-
-          <div class="campo campo--largo">
-            <label for="ag-hora">Horário de preferência</label>
-            <select id="ag-hora" name="hora">
-              <option>Tanto faz</option>
-              <option>Início da tarde</option>
-              <option>Fim da tarde</option>
-              <option>Início da noite</option>
-            </select>
-          </div>
+          <fieldset class="campo campo--largo horarios">
+            <legend>Quando você prefere?</legend>
+            <div class="horarios__dias" id="ag-dias"></div>
+            <div class="horarios__horas" id="ag-horas"></div>
+            <p class="horarios__aviso">
+              Estes são os horários de atendimento, não uma agenda em tempo real.
+              Se o que você escolher já estiver ocupado, entramos em contato com outras opções.
+            </p>
+          </fieldset>
 
           <div class="campo campo--largo">
             <label for="ag-origem">Como chegou até aqui? <span class="campo__opcional">opcional</span></label>
