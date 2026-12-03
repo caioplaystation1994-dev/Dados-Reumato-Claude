@@ -64,5 +64,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+      # O deploy-pages consulta a API de artefatos poucas centenas de
+      # milissegundos depois do envio, e às vezes o registro ainda não
+      # propagou: ele recebe "Found 0 artifact(s)" e falha, embora o passo
+      # anterior tenha registrado o envio com sucesso e um ID. Já aconteceu
+      # três vezes. Esperar o artefato aparecer elimina a corrida.
+      - name: Esperar o artefato propagar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 20); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+                  --jq '[.artifacts[] | select(.name=="github-pages")] | length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -ge 1 ]; then echo "artefato visível na tentativa $i"; exit 0; fi
+            sleep 3
+          done
+          echo "::error::o artefato github-pages não apareceu na API"; exit 1
+
       - uses: actions/deploy-pages@v4
         id: deployment
