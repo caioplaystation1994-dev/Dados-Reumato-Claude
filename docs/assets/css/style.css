@@ -138,7 +138,7 @@ h2.rotulo{margin-top:0}
 .marca__dr{display:block;font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:2px;line-height:1.4}
 .marca__nome{display:block;font-family:var(--serif-marca);font-size:1.6rem;font-weight:600;color:var(--tinta);line-height:1.1;white-space:nowrap}
 .cabecalho .marca__nome{font-size:1.45rem}
-.marca__papel{display:block;font-family:var(--serif-marca);font-style:italic;font-size:var(--t-auxiliar);color:var(--tinta-suave);line-height:1.5;margin-top:3px}
+.marca__papel{display:block;font-family:var(--serif-marca);font-size:var(--t-auxiliar);color:var(--tinta-suave);line-height:1.5;margin-top:3px}
 
 /* ---------- Cabeçalho ---------- */
 .cabecalho{
@@ -356,7 +356,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 /* ---------- Rodapé ---------- */
 .rodape{background:var(--areia-escura);color:var(--tinta-media);padding:72px 0 32px;font-size:var(--t-corpo);border-top:1px solid var(--linha)}
 .rodape__grade{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:56px;padding-bottom:40px}
-.rodape h4{
+.rodape h3{
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ouro);margin:0 0 20px;line-height:1.5;
 }
