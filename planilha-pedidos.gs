@@ -15,9 +15,6 @@
 // Para onde vai o aviso de pedido novo.
 var AVISAR = 'contato@caiowandenkolk.com.br';
 
-// Só aceita pedidos vindos do site. Evita que o endereço seja usado por terceiros.
-var ORIGEM_ESPERADA = 'https://caiowandenkolk.com.br';
-
 var COLUNAS_PEDIDOS = ['Recebido em', 'Nome', 'Telefone', 'WhatsApp', 'Tipo', 'Data desejada', 'Hora desejada', 'Origem', 'Repetido', 'Situação', 'Observações'];
 var COLUNAS_ESTATISTICAS = ['Recebido em', 'Dia da semana', 'Hora', 'Tipo', 'Data desejada', 'Hora desejada', 'Origem'];
 
