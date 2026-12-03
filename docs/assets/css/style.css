@@ -469,6 +469,48 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   grid-column:1 / -1;margin:0;
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;color:#9a3412;line-height:1.5;
 }
+/* Painel dos horários: nomeia o dia escolhido, de modo que a dependência
+   entre as duas escolhas fique escrita em vez de deduzida. */
+.painel{
+  margin-top:12px;padding:15px 16px 16px;
+  background:var(--ouro-veu);border:1px solid var(--ouro-claro);
+}
+.painel__titulo{
+  display:block;margin-bottom:11px;
+  font-family:var(--sans);font-size:.8125rem;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--ouro);
+}
+.painel .horarios__horas{margin-top:0}
+.painel .opcao{background:var(--branco)}
+
+/* O WhatsApp vive na coluna escura, sobre o vazio que havia sob a nota. */
+.agendar__alternativa{margin-top:34px;max-width:360px}
+/* A coluna é bem mais curta que o formulário. Em vez de deixar o vazio,
+   ela acompanha a rolagem: o título e o WhatsApp seguem à vista enquanto
+   a pessoa preenche. Só no desktop — empilhado não faria sentido. */
+@media (min-width:901px){
+  .chamada--agendar .agendar__texto{position:sticky;top:112px}
+}
+.ou{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.ou::before,.ou::after{content:"";flex:1;height:1px;background:rgba(239,201,142,.3)}
+.ou span{
+  font-family:var(--sans);font-size:var(--t-auxiliar);color:var(--tinta-clara);
+  white-space:nowrap;
+}
+.chamada--agendar .agendar__zap{
+  display:flex;width:100%;
+  background:var(--ouro-medio);color:var(--tinta);border-color:var(--ouro-medio);
+}
+.chamada--agendar .agendar__zap:hover,
+.chamada--agendar .agendar__zap:focus-visible{
+  background:var(--ouro-claro);border-color:var(--ouro-claro);color:var(--tinta);
+}
+.agendar__zap svg{width:20px;height:20px}
+.chamada--agendar .agendar__texto .agendar__ligar{
+  margin:12px 0 0;text-align:center;font-size:var(--t-auxiliar);color:var(--tinta-clara);
+}
+.chamada--agendar .agendar__ligar a{color:var(--ouro-claro)}
+
 .horarios{border:0;margin:0;padding:0;min-width:0}
 .horarios legend{
   padding:0;margin-bottom:11px;

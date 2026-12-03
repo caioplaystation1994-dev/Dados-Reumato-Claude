@@ -418,6 +418,16 @@
           <p id="ag-intro">Preencha os campos e a mensagem será aberta no WhatsApp do consultório, já organizada. A equipe confirma a data e o horário disponíveis.</p>
           <p class="agendar__condicoes">Atendimento particular, às terças (14h às 20h) e quintas (15h às 20h), na Avenida Paulista.</p>
           <p class="agendar__nota" id="ag-nota">Este formulário envia um <strong>pedido</strong>, não confirma horário. A consulta é confirmada com <strong>24 horas de antecedência</strong>. Seus dados vão direto para o WhatsApp do consultório — nada é armazenado neste site.</p>
+
+          <div class="agendar__alternativa" id="ag-alternativa" hidden>
+            <span class="ou"><span>ou, se preferir conversar</span></span>
+            <a class="btn agendar__zap" href="https://wa.me/5511994558543" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.8-5.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.1l-.7 1c-.1.2-.3.2-.5.1-1.1-.5-2-1.1-2.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.1-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 1.7.7 2.4.8 3.2.7.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4Z"/></svg>
+              Falar pelo WhatsApp
+            </a>
+            <p class="agendar__ligar">ou ligue para <a href="tel:+551133821525">(11) 3382-1525</a></p>
+          </div>
+
         </div>
 
         <form class="agendar__form" id="form-agendar" novalidate>
@@ -442,7 +452,10 @@
           <fieldset class="campo campo--largo horarios">
             <legend>Quando você prefere?</legend>
             <div class="horarios__dias" id="ag-dias"></div>
-            <div class="horarios__horas" id="ag-horas"></div>
+            <div class="painel" id="ag-painel">
+              <span class="painel__titulo" id="ag-painel-titulo"></span>
+              <div class="horarios__horas" id="ag-horas"></div>
+            </div>
             <p class="horarios__aviso">
               Estes são os horários de atendimento, não uma agenda em tempo real.
               Se o que você escolher já estiver ocupado, entramos em contato com outras opções.
@@ -477,11 +490,6 @@
             <span data-rotulo-envio>Enviar pelo WhatsApp</span>
           </button>
 
-          <p class="agendar__alternativa" id="ag-alternativa" hidden>
-            Prefere conversar?
-            <a href="https://wa.me/5511994558543" target="_blank" rel="noopener">WhatsApp</a>
-            ou <a href="tel:+551133821525">(11) 3382-1525</a>
-          </p>
         </form>
       </div>
       </div>

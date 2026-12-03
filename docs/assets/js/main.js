@@ -141,9 +141,12 @@
     var desenharHoras = function () {
       var escolhido = caixaDias.querySelector('input:checked').value;
       caixaHoras.innerHTML = '';
-      if (escolhido === 'combinar') { caixaHoras.hidden = true; return; }
-      caixaHoras.hidden = false;
+      var painel = document.getElementById('ag-painel');
+      var titulo = document.getElementById('ag-painel-titulo');
+      if (escolhido === 'combinar') { painel.hidden = true; return; }
+      painel.hidden = false;
       var dt = datas.filter(function (x) { return x.iso === escolhido; })[0];
+      titulo.textContent = 'Horários de ' + dt.rotulo.toLowerCase();
       dt.horas.forEach(function (h) { caixaHoras.appendChild(opcao('hora', h, h, '', false)); });
     };
 
@@ -257,7 +260,7 @@
         return r.json();
       }).then(function (resposta) {
         if (!resposta || !resposta.ok) { throw new Error('recusado'); }
-        form.querySelectorAll('.campo, .agendar__enviar, .agendar__alternativa').forEach(function (e) { e.hidden = true; });
+        form.querySelectorAll('.campo, .agendar__enviar').forEach(function (e) { e.hidden = true; });
         feito.innerHTML = '<strong>Pedido enviado.</strong>Você receberá o contato pelo telefone informado. Se o horário escolhido já estiver ocupado, oferecemos outras opções — e a consulta é confirmada com 24 horas de antecedência.';
         feito.hidden = false;
         feito.setAttribute('tabindex', '-1');
