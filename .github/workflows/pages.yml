@@ -21,6 +21,11 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # deploy-pages consulta a API de artefatos para achar o pacote que
+  # upload-pages-artifact acabou de enviar. Sem isto a consulta é recusada, e a
+  # ação relata a recusa como "No artifacts named github-pages were found" —
+  # uma mensagem que esconde a causa.
+  actions: read
 
 concurrency:
   group: pages
