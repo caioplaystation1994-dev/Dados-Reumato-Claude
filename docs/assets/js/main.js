@@ -177,7 +177,7 @@
       botao.querySelector('svg').remove();
       alternativa.hidden = false;
       document.getElementById('ag-intro').textContent =
-        'Preencha os campos ao lado e envie. O pedido chega direto ao consultório, e o contato é feito para confirmar a data e o horário disponíveis.';
+        'Preencha os campos e envie. O pedido chega direto ao consultório, e o contato é feito para confirmar a data e o horário disponíveis.';
       document.getElementById('ag-nota').innerHTML =
         'Este formulário envia um <strong>pedido</strong>, não confirma horário. A consulta é confirmada com <strong>24 horas de antecedência</strong>. Seus dados são usados apenas para o contato do consultório e não são compartilhados.';
     }

@@ -403,12 +403,35 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .rodape__aviso{text-align:right}
 
 /* ---------- Pedido de agendamento ---------- */
-.agendar{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:start;
+/* O agendamento passou a ser o bloco de fecho da página, absorvendo a antiga
+   chamada final — que convidava a agendar logo abaixo de um formulário de
+   agendamento, com os mesmos dois canais. */
+.chamada--agendar{text-align:left;padding:72px 64px}
+.chamada--agendar h2{margin:0 0 18px;text-wrap:balance}
+.chamada--agendar .agendar__texto p{color:var(--tinta-clara);max-width:46ch;margin:0 0 16px}
+.agendar__condicoes{font-size:var(--t-subtitulo);line-height:1.55}
+.chamada--agendar .agendar__nota{
+  border-left-color:var(--ouro-claro);color:var(--tinta-clara);
+  font-size:var(--t-auxiliar);margin-top:24px;
 }
-.agendar__chamada{
-  font-family:var(--serif);font-size:var(--t-cartao);font-weight:600;
-  color:var(--tinta);line-height:1.3;margin:0 0 20px;text-wrap:balance;
+.chamada--agendar .agendar__nota strong{color:#fff}
+.chamada--agendar .agendar__form{background:var(--branco);border-color:var(--linha-forte)}
+/* .chamada p (0-1-1) pinta de claro todo parágrafo do bloco escuro — inclusive
+   os que vivem dentro do cartão claro do formulário, onde ficariam ilegíveis.
+   Daí estas devolverem a cor, a largura e a margem. */
+.chamada--agendar .agendar__form p{
+  color:var(--tinta-suave);max-width:none;margin:0;font-size:var(--t-auxiliar);line-height:1.55;
+}
+.chamada--agendar .agendar__form .horarios__aviso{margin:14px 0 0}
+.chamada--agendar .agendar__form .campo__erro{color:#9a3412;font-weight:600}
+.chamada--agendar .agendar__form .campo__feito{color:var(--tinta);font-size:var(--t-controle);padding:14px 16px}
+/* O cartão do formulário é claro: o botão não pode herdar o branco que
+   .chamada .btn--verde impõe aos botões do bloco escuro. */
+.chamada--agendar .agendar__form .btn--verde{background:var(--ouro);color:#fff;border-color:var(--ouro)}
+.chamada--agendar .agendar__form .btn--verde:hover,
+.chamada--agendar .agendar__form .btn--verde:focus-visible{background:#5f4b21;border-color:#5f4b21;color:#fff}
+.agendar{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start;
 }
 .agendar__texto p{margin:0 0 18px;max-width:46ch}
 .agendar__nota{
@@ -454,7 +477,8 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 .horarios__dias{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .horarios__dias .opcao{min-height:48px;justify-content:center}
-.horarios__horas{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+/* grade em vez de linha: evita o horário órfão numa segunda fileira */
+.horarios__horas{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:9px;margin-top:11px}
 .horarios__horas:empty{display:none}
 .horarios__aviso{
   margin:14px 0 0;font-family:var(--sans);font-size:var(--t-auxiliar);
@@ -486,8 +510,9 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .horarios__dias{grid-template-columns:1fr}
 }
 
+/* #8d8679 dava 3.49:1 sobre o cartão — abaixo do mínimo para texto normal */
 .campo__opcional{
-  font-weight:400;letter-spacing:normal;text-transform:none;color:#8d8679;
+  font-weight:400;letter-spacing:normal;text-transform:none;color:var(--tinta-suave);
 }
 .armadilha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .agendar__enviar{grid-column:1 / -1;justify-self:start}
@@ -504,7 +529,8 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .agendar__enviar[aria-busy="true"]{opacity:.65;pointer-events:none}
 
 @media (max-width:900px){
-  .agendar{grid-template-columns:1fr;gap:40px}
+  .chamada--agendar{padding:48px 26px}
+  .agendar{grid-template-columns:1fr;gap:36px}
   .agendar__texto p{max-width:none}
 }
 @media (max-width:560px){
