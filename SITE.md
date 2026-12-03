@@ -85,6 +85,25 @@ Numa execução sadia, o registro mostra `Found 1 artifact(s)` antes de criar
 a publicação. Se essa linha não aparecer, confira as permissões no topo do
 registro, no grupo `GITHUB_TOKEN Permissions`.
 
+### Nunca reexecute uma publicação que falhou — dispare uma nova
+
+O `upload-pages-artifact` envia um artefato chamado `github-pages`. Numa
+reexecução ele envia outro, com o mesmo nome, e o da tentativa anterior
+continua lá. O `deploy-pages` então recusa:
+
+    Multiple artifacts named "github-pages" were unexpectedly found for this
+    workflow run. Artifact count is 2.
+
+A partir daí a execução nunca fica verde, por mais que se insista. O
+caminho é disparar uma execução **nova** — um commit, ou *Run workflow* na
+aba Actions.
+
+Vale saber também que a publicação pode falhar por corrida: o artefato é
+enviado e a consulta acontece algumas centenas de milissegundos depois,
+às vezes antes de o registro propagar. O sintoma é `Found 0 artifact(s)`
+logo após uma linha dizendo que o envio foi bem-sucedido. Aí é só disparar
+de novo — execução nova, não reexecução.
+
 ### Só a main publica
 
 Até dezembro de 2026 a branch `claude/happy-ride-mp97bp` também tinha um
