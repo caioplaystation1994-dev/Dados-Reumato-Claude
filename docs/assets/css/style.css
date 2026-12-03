@@ -453,6 +453,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);line-height:1.4;
 }
 .horarios__dias{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.horarios__dias .opcao{min-height:48px;justify-content:center}
 .horarios__horas{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
 .horarios__horas:empty{display:none}
 .horarios__aviso{

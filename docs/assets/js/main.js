@@ -134,8 +134,7 @@
     var datas = proximasDatas();
 
     datas.forEach(function (dt, i) {
-      caixaDias.appendChild(opcao('dia', dt.iso, dt.rotulo,
-        dt.horas[0] + ' às ' + dt.horas[dt.horas.length - 1], i === 0));
+      caixaDias.appendChild(opcao('dia', dt.iso, dt.rotulo, '', i === 0));
     });
     caixaDias.appendChild(opcao('dia', 'combinar', 'Outro dia', 'a combinar', false));
 
