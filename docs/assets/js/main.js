@@ -94,7 +94,7 @@
       botao.querySelector('svg').remove();
       alternativa.hidden = false;
       document.getElementById('ag-intro').textContent =
-        'Preencha os campos ao lado e envie. A equipe do consultório recebe o pedido e entra em contato para confirmar a data e o horário disponíveis.';
+        'Preencha os campos ao lado e envie. O pedido chega direto ao consultório, e o contato é feito para confirmar a data e o horário disponíveis.';
       document.getElementById('ag-nota').innerHTML =
         'Este formulário envia um <strong>pedido</strong>, não confirma horário. Seus dados são usados apenas para o contato do consultório e não são compartilhados.';
     }
@@ -129,7 +129,9 @@
         telefone: tel.value.trim(),
         tipo: document.getElementById('ag-tipo').value,
         dia: document.getElementById('ag-dia').value,
-        hora: document.getElementById('ag-hora').value
+        hora: document.getElementById('ag-hora').value,
+        origem: document.getElementById('ag-origem').value,
+        website: document.getElementById('ag-site').value
       };
     };
 
@@ -168,7 +170,7 @@
       }).then(function (resposta) {
         if (!resposta || !resposta.ok) { throw new Error('recusado'); }
         form.querySelectorAll('.campo, .agendar__enviar, .agendar__alternativa').forEach(function (e) { e.hidden = true; });
-        feito.innerHTML = '<strong>Pedido enviado.</strong>A equipe do consultório entra em contato pelo telefone informado, no próximo dia de atendimento.';
+        feito.innerHTML = '<strong>Pedido enviado.</strong>Você receberá o contato pelo telefone informado, no próximo dia de atendimento.';
         feito.hidden = false;
         feito.setAttribute('tabindex', '-1');
         feito.focus();

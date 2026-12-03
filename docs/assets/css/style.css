@@ -446,6 +446,10 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   grid-column:1 / -1;margin:0;
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;color:#9a3412;line-height:1.5;
 }
+.campo__opcional{
+  font-weight:400;letter-spacing:normal;text-transform:none;color:#8d8679;
+}
+.armadilha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .agendar__enviar{grid-column:1 / -1;justify-self:start}
 .campo__feito{
   grid-column:1 / -1;margin:0;padding:14px 16px;

@@ -313,7 +313,7 @@
         <details>
           <summary>Qual o valor da consulta?</summary>
           <div class="faq__corpo">
-            <p>O atendimento é exclusivamente particular. O valor da consulta e dos retornos é informado pela equipe do consultório no momento do agendamento, por WhatsApp ou telefone.</p>
+            <p>O atendimento é exclusivamente particular. O valor da consulta e dos retornos é informado no momento do agendamento, por WhatsApp ou telefone.</p>
           </div>
         </details>
         <details>
@@ -379,7 +379,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.8-5.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.1l-.7 1c-.1.2-.3.2-.5.1-1.1-.5-2-1.1-2.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.1-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 1.7.7 2.4.8 3.2.7.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4Z"/></svg>
                 (11) 99455-8543
               </a>
-              <span class="contato-lista__obs">Os dois números atendem por telefone e WhatsApp. Agendamento pela equipe do consultório, em horário comercial.</span>
+              <span class="contato-lista__obs">Os dois números atendem por telefone e WhatsApp. O agendamento é combinado por mensagem ou ligação.</span>
             </div>
           </li>
           <li>
@@ -463,6 +463,26 @@
             </select>
           </div>
 
+          <div class="campo campo--largo">
+            <label for="ag-origem">Como chegou até aqui? <span class="campo__opcional">opcional</span></label>
+            <select id="ag-origem" name="origem">
+              <option value="">Prefiro não dizer</option>
+              <option>Busca no Google</option>
+              <option>Instagram</option>
+              <option>Indicação de outro médico</option>
+              <option>Indicação de paciente ou conhecido</option>
+              <option>Já sou paciente</option>
+              <option>Outro</option>
+            </select>
+          </div>
+
+          <!-- Armadilha: invisível para quem usa o site, preenchida por robôs.
+               O script descarta em silêncio qualquer envio que a traga. -->
+          <div class="armadilha" aria-hidden="true">
+            <label for="ag-site">Não preencha este campo</label>
+            <input type="text" id="ag-site" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
           <p class="campo__erro" id="ag-erro" role="alert" hidden></p>
           <p class="campo__feito" id="ag-feito" role="status" hidden></p>
 
@@ -484,7 +504,7 @@
     <div class="container">
       <div class="chamada revelar">
         <h2>Vamos avaliar o seu caso</h2>
-        <p>Atendimento particular, às terças (14h às 20h) e quintas (15h às 20h), na Avenida Paulista. O agendamento é feito pela equipe do consultório.</p>
+        <p>Atendimento particular, às terças (14h às 20h) e quintas (15h às 20h), na Avenida Paulista. O agendamento é feito por WhatsApp ou telefone.</p>
         <div class="chamada__acoes">
           <a class="btn btn--verde" href="https://wa.me/5511994558543" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
           <a class="btn btn--contorno" href="tel:+551133821525">Ligar para o consultório</a>

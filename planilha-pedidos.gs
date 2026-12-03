@@ -18,8 +18,8 @@ var AVISAR = 'contato@caiowandenkolk.com.br';
 // Só aceita pedidos vindos do site. Evita que o endereço seja usado por terceiros.
 var ORIGEM_ESPERADA = 'https://caiowandenkolk.com.br';
 
-var COLUNAS_PEDIDOS = ['Recebido em', 'Nome', 'Telefone', 'Tipo', 'Dia preferido', 'Horário preferido', 'Situação', 'Observações'];
-var COLUNAS_ESTATISTICAS = ['Recebido em', 'Dia da semana', 'Hora', 'Tipo', 'Dia preferido', 'Horário preferido'];
+var COLUNAS_PEDIDOS = ['Recebido em', 'Nome', 'Telefone', 'WhatsApp', 'Tipo', 'Dia preferido', 'Horário preferido', 'Origem', 'Repetido', 'Situação', 'Observações'];
+var COLUNAS_ESTATISTICAS = ['Recebido em', 'Dia da semana', 'Hora', 'Tipo', 'Dia preferido', 'Horário preferido', 'Origem'];
 
 function doPost(e) {
   var trava = LockService.getScriptLock();
@@ -46,16 +46,25 @@ function doPost(e) {
     var fuso = 'America/Sao_Paulo';
     var limite = function (t, n) { return String(t || '').trim().slice(0, n); };
 
-    aba('Pedidos', COLUNAS_PEDIDOS).appendRow([
-      Utilities.formatDate(agora, fuso, 'dd/MM/yyyy HH:mm'),
+    var digitos = telefone.replace(/\D/g, '');
+    var linkZap = 'https://wa.me/55' + digitos;
+    var pedidos = aba('Pedidos', COLUNAS_PEDIDOS);
+    var repetido = jaPediu(pedidos, digitos) ? 'Sim' : '';
+
+    pedidos.appendRow([
+      agora,                       // data de verdade, não texto: ordena e filtra
       limite(nome, 120),
       limite(telefone, 40),
+      linkZap,
       limite(d.tipo, 60),
       limite(d.dia, 60),
       limite(d.hora, 60),
+      limite(d.origem, 60) || '—',
+      repetido,
       'Novo',
       ''
     ]);
+    formatar(pedidos);
 
     aba('Estatísticas', COLUNAS_ESTATISTICAS).appendRow([
       Utilities.formatDate(agora, fuso, 'dd/MM/yyyy'),
@@ -63,12 +72,13 @@ function doPost(e) {
       Utilities.formatDate(agora, fuso, 'HH') + 'h',
       limite(d.tipo, 60),
       limite(d.dia, 60),
-      limite(d.hora, 60)
+      limite(d.hora, 60),
+      limite(d.origem, 60) || '—'
     ]);
 
     MailApp.sendEmail({
       to: AVISAR,
-      subject: 'Novo pedido de agendamento — ' + nome,
+      subject: (repetido ? 'Pedido repetido — ' : 'Novo pedido de agendamento — ') + nome,
       body: [
         'Chegou um pedido de agendamento pelo site.',
         '',
@@ -77,8 +87,11 @@ function doPost(e) {
         'Tipo: ' + (d.tipo || '—'),
         'Dia preferido: ' + (d.dia || '—'),
         'Horário preferido: ' + (d.hora || '—'),
+        'Origem: ' + (d.origem || '—'),
         'Recebido em: ' + Utilities.formatDate(agora, fuso, "dd/MM/yyyy 'às' HH:mm"),
+        repetido ? 'ATENÇÃO: este telefone já pediu agendamento antes.' : '',
         '',
+        'Responder no WhatsApp: ' + linkZap,
         'Planilha: ' + SpreadsheetApp.getActive().getUrl()
       ].join('\n')
     });
@@ -106,6 +119,34 @@ function aba(nome, colunas) {
   return a;
 }
 
+/** Telefone que já apareceu antes — provável reenvio ou paciente insistindo. */
+function jaPediu(aba, digitos) {
+  if (aba.getLastRow() < 2) { return false; }
+  var col = aba.getRange(2, 3, aba.getLastRow() - 1, 1).getValues();
+  return col.some(function (l) { return String(l[0]).replace(/\D/g, '') === digitos; });
+}
+
+/**
+ * Deixa a aba utilizável: data legível, larguras, e a coluna Situação como
+ * lista suspensa — assim o estado é um clique, e lembrarPendentes consegue
+ * confiar no que está escrito ali.
+ */
+function formatar(aba) {
+  aba.getRange(2, 1, Math.max(aba.getLastRow() - 1, 1), 1)
+     .setNumberFormat('dd/MM/yyyy HH:mm');
+
+  var situacao = aba.getRange(2, 10, Math.max(aba.getLastRow() - 1, 1), 1);
+  situacao.setDataValidation(
+    SpreadsheetApp.newDataValidation()
+      .requireValueInList(['Novo', 'Em contato', 'Agendado', 'Não deu certo'], true)
+      .setAllowInvalid(false)
+      .build()
+  );
+
+  [150, 220, 140, 190, 150, 150, 150, 200, 90, 130, 260]
+    .forEach(function (px, i) { aba.setColumnWidth(i + 1, px); });
+}
+
 function responder(objeto) {
   return ContentService
     .createTextOutput(JSON.stringify(objeto))
@@ -126,11 +167,10 @@ function lembrarPendentes() {
   var parados = [];
 
   linhas.forEach(function (l) {
-    if (String(l[6]).trim().toLowerCase() !== 'novo') { return; }
-    var partes = String(l[0]).match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/);
-    if (!partes) { return; }
-    var quando = new Date(partes[3], partes[2] - 1, partes[1], partes[4], partes[5]);
-    if (quando.getTime() < corte) { parados.push('• ' + l[1] + ' — ' + l[2] + ' (recebido em ' + l[0] + ')'); }
+    if (String(l[9]).trim().toLowerCase() !== 'novo') { return; }
+    var quando = l[0] instanceof Date ? l[0] : new Date(l[0]);
+    if (isNaN(quando.getTime()) || quando.getTime() >= corte) { return; }
+    parados.push('• ' + l[1] + ' — ' + l[2] + '  ' + l[3]);
   });
 
   if (!parados.length) { return; }
