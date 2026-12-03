@@ -408,7 +408,6 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .chamada--agendar .agendar__form p{
   color:var(--tinta-suave);max-width:none;margin:0;font-size:var(--t-auxiliar);line-height:1.55;
 }
-.chamada--agendar .agendar__form .horarios__aviso{margin:14px 0 0}
 .chamada--agendar .agendar__form .campo__erro{color:#9a3412;font-weight:600}
 .chamada--agendar .agendar__form .campo__feito{color:var(--tinta);font-size:var(--t-controle);padding:14px 16px}
 /* O cartão do formulário é claro: o botão não pode herdar o branco que
@@ -505,13 +504,10 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 .horarios__dias{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .horarios__dias .opcao{min-height:48px;justify-content:center}
-/* grade em vez de linha: evita o horário órfão numa segunda fileira */
-.horarios__horas{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:9px;margin-top:11px}
+/* Os seis horários cabem numa fileira só: com auto-fit, os dias de cinco
+   esticam para preencher, de modo que terça e quinta ocupam a mesma altura. */
+.horarios__horas{display:grid;grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:8px;margin-top:11px}
 .horarios__horas:empty{display:none}
-.horarios__aviso{
-  margin:14px 0 0;font-family:var(--sans);font-size:var(--t-auxiliar);
-  color:var(--tinta-suave);line-height:1.55;
-}
 
 /* .campo label (0-1-1) vence .opcao (0-1-0) e impunha o versalete dos rótulos
    de campo às datas. Daí o seletor descendente, que empata em especificidade
@@ -536,6 +532,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 
 @media (max-width:560px){
   .horarios__dias{grid-template-columns:1fr}
+  .horarios__horas{grid-template-columns:repeat(3,1fr)}
 }
 
 /* #8d8679 dava 3.49:1 sobre o cartão — abaixo do mínimo para texto normal */

@@ -136,15 +136,11 @@
     datas.forEach(function (dt, i) {
       caixaDias.appendChild(opcao('dia', dt.iso, dt.rotulo, '', i === 0));
     });
-    caixaDias.appendChild(opcao('dia', 'combinar', 'Outro dia', 'a combinar', false));
 
     var desenharHoras = function () {
       var escolhido = caixaDias.querySelector('input:checked').value;
       caixaHoras.innerHTML = '';
-      var painel = document.getElementById('ag-painel');
       var titulo = document.getElementById('ag-painel-titulo');
-      if (escolhido === 'combinar') { painel.hidden = true; return; }
-      painel.hidden = false;
       var dt = datas.filter(function (x) { return x.iso === escolhido; })[0];
       titulo.textContent = 'Horários de ' + dt.rotulo.toLowerCase();
       dt.horas.forEach(function (h) { caixaHoras.appendChild(opcao('hora', h, h, '', false)); });
@@ -156,9 +152,6 @@
     return function escolha() {
       var dia = caixaDias.querySelector('input:checked');
       var hora = caixaHoras.querySelector('input:checked');
-      if (dia.value === 'combinar') {
-        return { dataISO: '', data: 'A combinar', hora: '—' };
-      }
       if (!hora) { return null; }
       var dt = datas.filter(function (x) { return x.iso === dia.value; })[0];
       return { dataISO: dt.iso, data: dt.rotulo, hora: hora.value };
@@ -182,7 +175,7 @@
       document.getElementById('ag-intro').textContent =
         'O pedido chega direto ao consultório, e o contato é feito para confirmar a data e o horário disponíveis.';
       document.getElementById('ag-nota').innerHTML =
-        'Este formulário envia um <strong>pedido</strong>, não confirma horário. A consulta é confirmada com <strong>24 horas de antecedência</strong>. Seus dados são usados apenas para o contato do consultório e não são compartilhados.';
+        'Este formulário envia um <strong>pedido</strong>, não confirma horário. A consulta é confirmada com <strong>24 horas de antecedência</strong>.';
     }
 
     var mostrarErro = function (texto, campo) {
@@ -212,7 +205,7 @@
       }
       var quando = escolhaHorario();
       if (!quando) {
-        mostrarErro('Escolha um horário, ou marque "Outro dia" para combinarmos.');
+        mostrarErro('Escolha um horário.');
         return null;
       }
       return {
@@ -233,7 +226,7 @@
         'Nome: ' + d.nome,
         'Telefone: ' + d.telefone,
         'Tipo: ' + d.tipo,
-        'Horário desejado: ' + d.data + (d.hora !== '—' ? ', às ' + d.hora : ''), '',
+        'Horário desejado: ' + d.data + ', às ' + d.hora, '',
         'Pedido enviado pelo site caiowandenkolk.com.br'
       ].join('\n');
       var url = 'https://wa.me/' + ZAP_CONSULTORIO + '?text=' + encodeURIComponent(texto);
