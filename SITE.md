@@ -69,6 +69,29 @@ onde o site saía.
 **Se o site parecer ter voltado no tempo, confira essa configuração antes de
 procurar o erro no código.**
 
+### O workflow precisa de `actions: read`
+
+O `deploy-pages` consulta a API de artefatos para achar o pacote que o
+`upload-pages-artifact` acabou de enviar. Declarar um bloco `permissions`
+zera todo escopo não listado — e sem `actions: read` essa consulta é
+recusada.
+
+A armadilha é a mensagem: a ação relata a recusa como **"No artifacts named
+github-pages were found for this workflow run"**, embora o passo anterior
+registre o envio com sucesso e um ID de artefato. Procura-se o erro no
+pacote, que está certo, em vez de na permissão.
+
+Numa execução sadia, o registro mostra `Found 1 artifact(s)` antes de criar
+a publicação. Se essa linha não aparecer, confira as permissões no topo do
+registro, no grupo `GITHUB_TOKEN Permissions`.
+
+### Só a main publica
+
+Até dezembro de 2026 a branch `claude/happy-ride-mp97bp` também tinha um
+workflow que publicava o `docs/` dela no mesmo endereço. As duas disputavam:
+quem desse push por último sobrescrevia o site da outra, sem erro visível.
+O workflow daquela branch foi removido; ela permanece só como histórico.
+
 ### Três regras que existem por causa de acidentes reais
 
 1. **A raiz do domínio é o site pessoal.** Um push em `main` já derrubou o site
