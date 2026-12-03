@@ -571,8 +571,12 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .agendar__enviar[aria-busy="true"]{opacity:.65;pointer-events:none}
 
 @media (max-width:900px){
-  .chamada--agendar{padding:48px 26px}
-  .agendar{grid-template-columns:1fr;gap:36px}
+  .chamada--agendar{padding:34px 22px 44px}
+  .agendar{grid-template-columns:1fr;gap:34px}
+  /* Empilhado, o formulário vem primeiro: quem rolou a página inteira até
+     aqui já decidiu, e deve encontrar o campo, não mais um parágrafo. */
+  .chamada--agendar .agendar__form{order:-1}
+  .chamada--agendar .agendar__texto h2{font-size:var(--t-cartao)}
   .agendar__texto p{max-width:none}
 }
 @media (max-width:560px){
