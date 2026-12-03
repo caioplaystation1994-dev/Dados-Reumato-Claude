@@ -186,14 +186,31 @@ variáveis muda o site inteiro de forma consistente.
 controles, e *Cormorant Garamond* reservada à marca — monograma, nome e
 assinatura — preservando a serifa de alto contraste do impresso.
 
-Dois detalhes que não são óbvios:
+Quatro detalhes que não são óbvios:
 
 - **As fontes são hospedadas aqui**, em `assets/fonts/`, e não carregadas do
   Google Fonts. Isso evita que cada visita ao site informe o Google.
-- **Só o subconjunto `latin` está incluído** (208 KB no total). Foi verificado
-  caractere a caractere que nada no site cai fora dele. Se um dia entrar um
-  texto com caractere incomum, ele cairá numa fonte do sistema sem aviso — foi
-  o que aconteceu com a seta `→`, que acabou substituída por um SVG.
+- **Só o subconjunto `latin` está incluído.** Foi verificado caractere a
+  caractere que nada no site cai fora dele. Se um dia entrar um texto com
+  caractere incomum, ele cairá numa fonte do sistema sem aviso — foi o que
+  aconteceu com a seta `→`, que acabou substituída por um SVG.
+- **A Source Serif teve a faixa de peso recortada para 400–600**, o que a
+  levou de 119 KB para 78 KB sem diferença perceptível. O eixo de tamanho
+  óptico foi mantido de propósito: fixá-lo levaria o arquivo a 32 KB, mas
+  os títulos grandes passariam a ser desenhados com a óptica de texto
+  pequeno. Recortar a Source Sans e a Cormorant foi testado e descartado —
+  alteravam a renderização e economizavam quase nada.
+- **Não há Cormorant itálica.** Ela custava 23 KB para desenhar uma única
+  linha, a assinatura do rodapé. Se alguém escrever `font-style: italic`
+  com a família da marca, o navegador vai inclinar a normal por conta
+  própria, e o resultado é ruim numa serifa. Prefira não usar itálico ali.
+
+Hoje as três fontes somam **144 KB**. Elas bloqueiam a pintura do texto, de
+modo que peso aqui custa mais que peso em imagem.
+
+**Hierarquia de títulos:** o rodapé tem um `h2` oculto (`class="sr"`) que o
+nomeia, e dois `h3` dentro. Isso existe para não pular níveis depois do
+último `h2` da página. Ao mexer no rodapé, mantenha os níveis.
 
 A moldura dupla (borda externa dourada + filete interno claro) é o motivo visual
 recorrente, vindo do impresso. Aparece no monograma, nos retratos, no mapa, nos
