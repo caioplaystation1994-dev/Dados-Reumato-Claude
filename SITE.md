@@ -109,7 +109,7 @@ de novo — execução nova, não reexecução.
 Até dezembro de 2026 a branch `claude/happy-ride-mp97bp` também tinha um
 workflow que publicava o `docs/` dela no mesmo endereço. As duas disputavam:
 quem desse push por último sobrescrevia o site da outra, sem erro visível.
-O workflow daquela branch foi removido; ela permanece só como histórico.
+Aquela branch foi apagada em 3 de dezembro de 2026 (ver abaixo).
 
 ### Três regras que existem por causa de acidentes reais
 
@@ -127,14 +127,39 @@ O workflow daquela branch foi removido; ela permanece só como histórico.
    trava pegou. Não existe verificação automática para isso. Ao mexer em
    `style.css`, confira o diff inteiro, não só o trecho que você queria mudar.
 
-### A branch antiga do site
+### A branch antiga do site — apagada, e o que isso ensinou
 
-`claude/happy-ride-mp97bp` ainda existe e carrega uma cópia de `docs/`. Ela é
-mantida igual à `main` por segurança, para o caso de a origem do Pages voltar a
-apontar para lá. Enquanto as duas existirem, **uma alteração feita só numa delas
-pode sumir do ar** dependendo de qual estiver servindo. O certo é mexer sempre
-na `main`; quando a origem estiver confirmada em "GitHub Actions", a branch pode
-ser apagada.
+`claude/happy-ride-mp97bp` foi apagada em 3 de dezembro de 2026. Tinha
+ficado para trás — sem o formulário atual, com as fontes antigas e o rodapé
+sem hierarquia —, de modo que servi-la seria uma regressão. A ponta dela era
+o commit `25228e8705159fe55d67315b4cfc32dbe0bc986b`, se um dia for preciso
+consultá-la.
+
+**Apagar a branch tirou o site do ar.** Mesmo com a origem já em "GitHub
+Actions", o Pages continuava ligado àquela branch: a tela de branches
+recusava apagá-la com um genérico *"Branch could not be deleted"*, sem
+motivo. Pelo terminal (`git push origin --delete`) a exclusão passou, e o
+GitHub desligou o Pages — o domínio passou a responder *"Site not found ·
+GitHub Pages"*. Foi preciso, em Settings → Pages, escolher de novo "GitHub
+Actions", recolocar o domínio em *Custom domain*, marcar *Enforce HTTPS* e
+disparar uma publicação nova.
+
+Duas lições:
+
+- **Uma recusa da tela ao apagar uma branch é um aviso.** Antes de forçar
+  pelo terminal, descubra o que a prende.
+- **O domínio, com Actions, vive em Settings → Pages, não no `docs/CNAME`.**
+  O arquivo continua necessário e conferido pelo workflow, mas não basta
+  para recolocar o domínio quando o Pages é religado.
+
+### A branch padrão do repositório não é a main
+
+A branch padrão é `claude/upbeat-turing-3vrkd4`, uma sobra antiga. Isso não
+afeta a publicação, mas tem um efeito que já atrapalhou: **o botão *Run
+workflow* da aba Actions só aparece se o workflow da branch padrão tiver
+`workflow_dispatch`**, e o daquela branch não tem. Para disparar uma
+publicação sem commit, troque a padrão para `main` em Settings → General →
+Default branch. Até lá, o jeito de publicar de novo é um push na `main`.
 
 ---
 
@@ -460,13 +485,14 @@ disponibilidade real no site.
 
 ---
 
-## 10. Pendências em aberto
+## 11. Pendências em aberto
 
 O formulário de agendamento está **em operação desde 4 de dezembro de 2026**,
 testado ponta a ponta: envio pelo site, gravação nas duas abas, aviso por
 e-mail e link do WhatsApp montado a partir do telefone informado.
 
 
+- [ ] Trocar a branch padrão do repositório para `main` (seção 1)
 - [ ] Cobrar a Clinovi de novo, se não houver resposta ao e-mail de 02/12 (seção 10)
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
