@@ -158,6 +158,40 @@
     };
   }
 
+  // Telefone escrito como no Brasil, enquanto a pessoa digita:
+  // 11973203905 vira (11) 97320-3905, e 1133821525 vira (11) 3382-1525.
+  function formatarTelefone(valor) {
+    var d = valor.replace(/\D/g, '');
+    // colado com o código do país — 5511973203905
+    if (d.length > 11 && d.slice(0, 2) === '55') { d = d.slice(2); }
+    d = d.slice(0, 11);
+    if (!d) { return ''; }
+    if (d.length <= 2) { return '(' + d; }
+    var resto = d.slice(2);
+    if (!resto) { return '(' + d.slice(0, 2) + ') '; }
+    if (resto.length <= 4) { return '(' + d.slice(0, 2) + ') ' + resto; }
+    // nove dígitos é celular; oito, fixo
+    var corte = resto.length > 8 ? 5 : 4;
+    return '(' + d.slice(0, 2) + ') ' + resto.slice(0, corte) + '-' + resto.slice(corte);
+  }
+
+  // Reescrever o campo joga o cursor para o fim. Para quem edita no meio,
+  // o cursor é devolvido depois da mesma quantidade de dígitos que tinha antes.
+  function aplicarMascara(campo) {
+    var digitosAntes = campo.value.slice(0, campo.selectionStart).replace(/\D/g, '').length;
+    var formatado = formatarTelefone(campo.value);
+    if (formatado === campo.value) { return; }
+    campo.value = formatado;
+    var pos = 0, contados = 0;
+    while (pos < formatado.length && contados < digitosAntes) {
+      if (/\d/.test(formatado[pos])) { contados++; }
+      pos++;
+    }
+    // não gruda no separador que vem logo depois do dígito
+    while (pos < formatado.length && !/[\d]/.test(formatado[pos]) && contados === digitosAntes) { pos++; }
+    campo.setSelectionRange(pos, pos);
+  }
+
   var form = document.getElementById('form-agendar');
   if (form) {
     var escolhaHorario = montarHorarios();
@@ -188,6 +222,9 @@
       erro.hidden = true; erro.textContent = '';
       form.querySelectorAll('[aria-invalid]').forEach(function (c) { c.removeAttribute('aria-invalid'); });
     };
+
+    var campoTel = document.getElementById('ag-tel');
+    campoTel.addEventListener('input', function () { aplicarMascara(campoTel); });
 
     form.addEventListener('input', limpar);
 
