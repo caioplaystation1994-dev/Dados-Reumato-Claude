@@ -215,7 +215,7 @@
       document.getElementById('ag-intro').textContent =
         'O pedido chega direto ao consultório, e o contato é feito para confirmar a data e o horário disponíveis.';
       document.getElementById('ag-nota').innerHTML =
-        'Este formulário envia um <strong>pedido</strong>, não confirma horário. A consulta é confirmada com <strong>24 horas de antecedência</strong>.';
+        'Este formulário envia um <strong>pedido</strong>, não confirma horário. A equipe entra em contato para confirmar, e a consulta é reconfirmada <strong>na véspera</strong>.';
     }
 
     var mostrarErro = function (texto, campo) {
