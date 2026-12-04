@@ -159,11 +159,12 @@ uma sobra antiga. Isso escondia o botão *Run workflow* da aba Actions, que
 só aparece quando o workflow **da branch padrão** tem `workflow_dispatch`.
 Foi trocada para `main` em Settings → General → Default branch.
 
-**Push feito por uma sessão do Claude não dispara a publicação.** Na
-recuperação do Pages, um commit enviado à `main` pela sessão chegou ao
-repositório, mas o workflow não rodou. A publicação só saiu pelo *Run
-workflow*, disparado pela conta do dono. Se uma alteração feita pela sessão
-não aparecer no domínio, é isso: dispare o workflow à mão.
+**Se um push não publicar, dispare à mão.** Logo depois de religar o Pages,
+um commit enviado à `main` chegou ao repositório e o workflow não rodou; a
+publicação só saiu pelo *Run workflow*. A causa não foi identificada — no
+push seguinte, feito do mesmo jeito, o workflow rodou normalmente. Se uma
+alteração não aparecer no domínio, confira na aba Actions se houve execução
+para o commit e, se não houve, use *Run workflow*.
 
 ---
 
