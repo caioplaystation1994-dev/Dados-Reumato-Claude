@@ -152,14 +152,18 @@ Duas lições:
   O arquivo continua necessário e conferido pelo workflow, mas não basta
   para recolocar o domínio quando o Pages é religado.
 
-### A branch padrão do repositório não é a main
+### A branch padrão é a main — e por que isso importa
 
-A branch padrão é `claude/upbeat-turing-3vrkd4`, uma sobra antiga. Isso não
-afeta a publicação, mas tem um efeito que já atrapalhou: **o botão *Run
-workflow* da aba Actions só aparece se o workflow da branch padrão tiver
-`workflow_dispatch`**, e o daquela branch não tem. Para disparar uma
-publicação sem commit, troque a padrão para `main` em Settings → General →
-Default branch. Até lá, o jeito de publicar de novo é um push na `main`.
+Até 3 de dezembro de 2026 a branch padrão era `claude/upbeat-turing-3vrkd4`,
+uma sobra antiga. Isso escondia o botão *Run workflow* da aba Actions, que
+só aparece quando o workflow **da branch padrão** tem `workflow_dispatch`.
+Foi trocada para `main` em Settings → General → Default branch.
+
+**Push feito por uma sessão do Claude não dispara a publicação.** Na
+recuperação do Pages, um commit enviado à `main` pela sessão chegou ao
+repositório, mas o workflow não rodou. A publicação só saiu pelo *Run
+workflow*, disparado pela conta do dono. Se uma alteração feita pela sessão
+não aparecer no domínio, é isso: dispare o workflow à mão.
 
 ---
 
@@ -492,7 +496,6 @@ testado ponta a ponta: envio pelo site, gravação nas duas abas, aviso por
 e-mail e link do WhatsApp montado a partir do telefone informado.
 
 
-- [ ] Trocar a branch padrão do repositório para `main` (seção 1)
 - [ ] Cobrar a Clinovi de novo, se não houver resposta ao e-mail de 02/12 (seção 10)
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
