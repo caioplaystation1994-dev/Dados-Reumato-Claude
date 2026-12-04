@@ -418,17 +418,37 @@ aí `URL_PEDIDOS` precisa mudar junto.
 
 ## 10. Pendências em aberto
 
+O formulário de agendamento está **em operação desde 4 de dezembro de 2026**,
+testado ponta a ponta: envio pelo site, gravação nas duas abas, aviso por
+e-mail e link do WhatsApp montado a partir do telefone informado.
+
+
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
 - [ ] Remover o bloqueio de indexação (seção 4)
 - [ ] Registrar no Search Console e enviar o sitemap (seção 5)
 - [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)
 - [ ] Tirar o `www` do link da bio do Instagram (seção 6)
 - [ ] Confirmar com o CRM-SP antes de qualquer rotina de pedir avaliações (seção 7)
+- [ ] Manter `BLOQUEIOS`, no topo do bloco do formulário em
+      `docs/assets/js/main.js`, com os dias sem atendimento — feriados,
+      férias, congressos. Sem isso o site oferece horário com o consultório
+      fechado. Começou com 24 e 31 de dezembro de 2026
 
 ### Ideias avaliadas e não aplicadas
 
 Ficam registradas para não serem rediscutidas do zero:
 
+- **Fixar o eixo óptico da Source Serif** — levaria a fonte de 78 KB para
+  32 KB, mas os títulos grandes passariam a ser desenhados com a óptica de
+  texto pequeno. Medido, visível, não aplicado.
+- **Escolhedor de horário em duas colunas** — datas à esquerda, horas à
+  direita. Montado em prévia: ficou 31 px mais alto que o empilhado, deixava
+  a dependência entre as duas escolhas ambígua e sobrava espaço na coluna
+  das horas. Não aplicado.
+- **Menu numerado no WhatsApp** (1 primeira consulta, 2 retorno...) — faz
+  sentido para triagem de volume com secretária. Com o médico respondendo
+  pessoalmente, acrescenta passos: seis mensagens contra quatro, e desencontra
+  de quem já diz o que quer na primeira mensagem. Adiado.
 - **Verificação de integridade no workflow** — dois testes estáticos antes do
   deploy: toda classe usada no HTML tem regra no CSS, e todo `href`/`src` local
   aponta para arquivo existente. Teria pegado a regressão do rodapé no commit
