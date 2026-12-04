@@ -41,7 +41,7 @@
   "@type": "Physician",
   "name": "Dr. Caio Wandenkolk",
   "medicalSpecialty": "Rheumatologic",
-  "slogan": "Doenças autoimunes e saúde osteomuscular",
+  "slogan": "Doenças autoimunes e Saúde osteomuscular",
   "affiliation": [
     { "@type": "Hospital", "name": "Santa Casa de Misericórdia de São Paulo" },
     { "@type": "Hospital", "name": "Einstein Hospital Israelita" },
@@ -90,7 +90,7 @@
       <span class="marca__texto">
         <span class="marca__dr">Dr.</span>
         <span class="marca__nome">Caio Wandenkolk</span>
-        <span class="marca__papel">Doenças autoimunes e saúde osteomuscular</span>
+        <span class="marca__papel">Doenças autoimunes e Saúde osteomuscular</span>
       </span>
     </a>
 
@@ -119,13 +119,18 @@
         <span class="rotulo">Doenças autoimunes e saúde osteomuscular</span>
         <h1>Você não é apenas um conjunto de sintomas ou exames.</h1>
         <p class="heroi__texto">
-          Investigação cuidadosa e acompanhamento de perto para te ajudar a viver melhor.
+          Diagnóstico assertivo e acompanhamento de perto para te ajudar a viver melhor.
         </p>
         <div class="heroi__acoes">
           <a class="btn btn--verde" href="#agendar">Agendar consulta</a>
+          <div class="heroi__secundarias">
+            <a class="btn btn--contorno" href="#atuacao">Quando procurar</a>
+            <a class="btn btn--contorno" href="#sobre">Formação e atuação</a>
+          </div>
         </div>
         <ul class="selos">
           <li>CRM-SP 197983 · RQE 139762</li>
+          <li>Título de Especialista SBR</li>
           <li>Atendimento presencial e teleconsulta</li>
         </ul>
       </div>
@@ -269,13 +274,15 @@
             mantendo o olhar integral sobre outras comorbidades da minha formação em Clínica Médica.
           </p>
           <p>
-            Além do ambulatório, participo da discussão dos casos dos pacientes internados na
-            Santa Casa. É um trabalho que exige atualização constante, para ensinar e aprender
-            com residentes, colegas e pacientes.
+            Atualmente, sou médico assistente do <strong>Ambulatório de Imunobiológicos</strong> e
+            participo da discussão dos casos dos pacientes internados na <strong>Santa Casa de
+            Misericórdia de São Paulo</strong>. Essas atividades exigem que eu me mantenha
+            constantemente atualizado para ensinar e aprender com residentes, colegas e pacientes.
           </p>
           <p>
-            Continuo estudando. No doutorado, frequento os ambulatórios de Miopatias Autoimunes
-            Sistêmicas e Vasculites Sistêmicas, sob a supervisão do meu orientador.
+            Continuo estudando. Sou aluno de <strong>doutorado em Ciências do Sistema
+            Musculoesquelético na Universidade de São Paulo</strong> e frequento os ambulatórios de
+            Miopatias Autoimunes Sistêmicas e Vasculites Sistêmicas, sob a supervisão do meu orientador.
           </p>
 
           <figure class="sobre__foto">
@@ -310,6 +317,12 @@
           <summary>Como funciona o reembolso?</summary>
           <div class="faq__corpo">
             <p>O consultório fornece nota fiscal e a documentação necessária para você solicitar reembolso diretamente junto ao seu convênio. A análise, o valor e a aprovação dependem das regras do seu plano de saúde.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Há estacionamento?</summary>
+          <div class="faq__corpo">
+            <p>Sim. O prédio possui estacionamento terceirizado no local, com entrada pela Alameda Campinas, 300.</p>
           </div>
         </details>
         <details>
@@ -363,7 +376,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.8-5.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.1l-.7 1c-.1.2-.3.2-.5.1-1.1-.5-2-1.1-2.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.1-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 1.7.7 2.4.8 3.2.7.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4Z"/></svg>
                 (11) 99455-8543
               </a>
-              <span class="contato-lista__obs">Os dois números atendem por telefone e WhatsApp. Para agendar, use o formulário abaixo ou chame no WhatsApp.</span>
+              <span class="contato-lista__obs">Os dois números atendem por telefone e WhatsApp. O agendamento é combinado por mensagem ou ligação.</span>
             </div>
           </li>
           <li>
@@ -394,8 +407,8 @@
   </section>
 
   <!-- ============ PEDIDO DE AGENDAMENTO ============ -->
-  <!-- O pedido vai para a planilha do consultório (URL_PEDIDOS, em main.js).
-       Com URL_PEDIDOS vazio, o formulário volta a abrir o WhatsApp. -->
+  <!-- Não há servidor: o formulário monta uma mensagem e abre o WhatsApp do
+       consultório. Nada é enviado nem armazenado em lugar nenhum. -->
   <section class="secao" id="agendar">
     <div class="container">
       <div class="chamada chamada--agendar revelar">
@@ -403,7 +416,8 @@
         <div class="agendar__texto">
           <h2>Vamos avaliar o seu caso</h2>
           <p id="ag-intro">A mensagem é aberta no WhatsApp do consultório, já organizada. A equipe confirma a data e o horário disponíveis.</p>
-          <p class="agendar__nota" id="ag-nota">Este formulário envia um <strong>pedido</strong>, não confirma horário. A equipe entra em contato para confirmar, e a consulta é reconfirmada <strong>na véspera</strong>.</p>
+          <p class="agendar__condicoes">Atendimento particular, às terças (14h às 20h) e quintas (15h às 20h), na Avenida Paulista.</p>
+          <p class="agendar__nota" id="ag-nota">Este formulário envia um <strong>pedido</strong>, não confirma horário. A consulta é confirmada com <strong>24 horas de antecedência</strong>.</p>
 
           <div class="agendar__alternativa" id="ag-alternativa" hidden>
             <span class="ou"><span>ou, se preferir conversar</span></span>
@@ -490,23 +504,38 @@
           <span class="marca__texto">
             <span class="marca__dr">Dr.</span>
             <span class="marca__nome">Caio Wandenkolk</span>
-            <span class="marca__papel">Doenças autoimunes e saúde osteomuscular</span>
+            <span class="marca__papel">Doenças autoimunes e Saúde osteomuscular</span>
           </span>
         </div>
         <p class="rodape__registro">CRM-SP 197983 · RQE 139762</p>
       </div>
 
       <div>
-        <h3>Contato</h3>
+        <h3>Endereço</h3>
         <ul>
+          <li>Av. Paulista, 1048 — 18º andar</li>
+          <li>Bela Vista, São Paulo – SP</li>
+          <li>CEP 01310-100</li>
+          <li class="rodape__obs">Estacionamento com entrada pela Alameda Campinas, 300</li>
+        </ul>
+        <a class="rodape__link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Paulista%2C+1048%2C+Bela+Vista%2C+S%C3%A3o+Paulo+-+SP%2C+01310-100" target="_blank" rel="noopener">Ver no Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <div>
+        <h3>Contato &amp; horários</h3>
+        <ul>
+          <li><a href="https://wa.me/5511994558543" target="_blank" rel="noopener">(11) 99455-8543</a></li>
+          <li><a href="https://wa.me/551133821525" target="_blank" rel="noopener">(11) 3382-1525</a></li>
+          <li class="rodape__obs">Telefone e WhatsApp nos dois números</li>
           <li><a href="mailto:contato@caiowandenkolk.com.br">contato@caiowandenkolk.com.br</a></li>
           <li><a class="rodape__social" href="https://www.instagram.com/drcaiowandenkolk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>@drcaiowandenkolk</a></li>
+          <li class="rodape__horario">Terças: 14h às 20h · Quintas: 15h às 20h</li>
         </ul>
       </div>
     </div>
 
     <div class="rodape__base">
-      <span>© <span data-ano>2026</span> Dr. Caio Wandenkolk · CRM-SP&nbsp;197983 · RQE&nbsp;139762</span>
+      <span>© <span data-ano>2026</span> Dr. Caio Wandenkolk — todos os direitos reservados. Responsável técnico: Dr. Caio Wandenkolk · CRM-SP 197983</span>
       <span class="rodape__aviso">As informações deste site têm caráter exclusivamente informativo e não substituem a consulta médica, o diagnóstico ou o tratamento individualizado.</span>
     </div>
   </div>
