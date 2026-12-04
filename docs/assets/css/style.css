@@ -185,7 +185,6 @@ h2.rotulo{margin-top:0}
 .heroi h1{margin-bottom:.4em;text-wrap:balance}
 .heroi__texto{font-size:var(--t-subtitulo);line-height:1.55;color:var(--tinta-media);max-width:52ch;margin-bottom:36px}
 .heroi__acoes{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:42px}
-.heroi__secundarias{display:flex;flex-wrap:wrap;gap:14px}
 
 .selos{display:flex;flex-wrap:wrap;gap:0;list-style:none;padding:22px 0 0;margin:0;border-top:1px solid var(--linha)}
 .selos li{
@@ -355,7 +354,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 
 /* ---------- Rodapé ---------- */
 .rodape{background:var(--areia-escura);color:var(--tinta-media);padding:72px 0 32px;font-size:var(--t-corpo);border-top:1px solid var(--linha)}
-.rodape__grade{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:56px;padding-bottom:40px}
+.rodape__grade{display:grid;grid-template-columns:1fr auto;gap:56px;padding-bottom:40px}
 .rodape h3{
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ouro);margin:0 0 20px;line-height:1.5;
@@ -369,18 +368,8 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   font-family:var(--sans);font-size:var(--t-auxiliar);letter-spacing:.08em;text-transform:uppercase;
   color:var(--tinta-suave);margin:0;line-height:1.5;
 }
-.rodape__obs{font-size:var(--t-auxiliar);color:var(--tinta-suave);margin-top:16px!important;line-height:1.5}
-.rodape__horario{margin-top:14px!important}
-.rodape__link{
-  display:inline-block;margin-top:20px;font-family:var(--sans);font-size:var(--t-corpo);
-  font-weight:600;color:var(--ouro)!important;text-decoration:none;line-height:1.5;
-}
 .rodape__social{display:inline-flex;align-items:center;gap:9px}
 .rodape__social svg{width:17px;height:17px;flex-shrink:0;color:var(--ouro)}
-.rodape__link{display:inline-flex;align-items:center;gap:8px}
-.rodape__link svg{width:16px;height:16px;flex-shrink:0;transition:var(--transicao)}
-.rodape__link:hover svg,.rodape__link:focus-visible svg{transform:translateX(3px)}
-.rodape__link:hover,.rodape__link:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .rodape__base{
   display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
   padding-top:26px;border-top:1px solid var(--linha-forte);
@@ -395,7 +384,6 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .chamada--agendar{text-align:left;padding:72px 64px}
 .chamada--agendar h2{margin:0 0 18px;text-wrap:balance}
 .chamada--agendar .agendar__texto p{color:var(--tinta-clara);max-width:46ch;margin:0 0 16px}
-.agendar__condicoes{font-size:var(--t-subtitulo);line-height:1.55}
 .chamada--agendar .agendar__nota{
   border-left-color:var(--ouro-claro);color:var(--tinta-clara);
   font-size:var(--t-auxiliar);margin-top:24px;
@@ -658,7 +646,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .heroi__monograma{display:none}
   .grade--3,.condicoes,.rodape__grade,.rodape__base{grid-template-columns:1fr}
   .rodape__aviso{text-align:left}
-  .heroi__acoes,.heroi__secundarias{align-self:stretch;width:100%}
+  .heroi__acoes{align-self:stretch;width:100%}
   .heroi__acoes .btn{width:100%}
   .selos li{border-right:0;padding-right:0;margin-right:0;width:100%}
 }
