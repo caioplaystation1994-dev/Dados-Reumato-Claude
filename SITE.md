@@ -416,6 +416,50 @@ aí `URL_PEDIDOS` precisa mudar junto.
 
 ---
 
+## 10. A cobrança à Clinovi
+
+A Clinovi vende um plano que inclui agendamento online integrado ao site do
+médico. O plano está ativo desde **22 de setembro de 2026** e o recurso nunca
+foi entregue.
+
+Histórico, todo por WhatsApp com a mesma atendente:
+
+- **05/10** — pedido feito. Foi solicitado incluir um código de contato
+  administrativo do domínio, no Registro.br, e confirmar o endereço. **As
+  duas coisas foram feitas no mesmo dia.**
+- **16/10** — "está lista para o desenvolvedor incluir".
+- **27/10** — "o desenvolvedor já está mexendo".
+- **26/11** — "já cobrei novamente o desenvolvedor". E, importante: *"o
+  paciente não tem um link específico para agendar, ou é pelo site do
+  profissional, ou por ligação"*.
+- **02/12** — cobrança por e-mail, para o endereço `contato`, pedindo uma
+  data. Sem alternativas oferecidas, de propósito: quem paga pelo recurso
+  completo não deve começar negociando um substituto.
+
+**Duas coisas a vigiar.**
+
+A primeira: pelo que eles pediram em 05/10 — acesso ao domínio — o modelo
+deles parece ser *construir e hospedar o site do médico*. Mas já existe um
+site aqui, servido pelo GitHub Pages nesse mesmo domínio. Se o desenvolvedor
+executar a tarefa como "criar o site do Dr. Caio", o domínio pode ser
+apontado para a infraestrutura deles e **o site atual sai do ar**. Vale
+confirmar com eles o que exatamente está na fila antes que executem.
+
+A segunda: aquele código, incluído como contato administrativo do domínio,
+dá capacidade de gerir o domínio, DNS incluído — e foi concedido por um
+serviço que nunca foi entregue. Vale conferir no painel do Registro.br
+quem consta hoje como contato administrativo.
+
+**Se não houver resposta**, a segunda cobrança deve ir para o comercial ou a
+gerência da unidade, não para o `contato` genérico; levar os prints das
+quatro conversas, com nome e foto da atendente cortados; e aí sim oferecer
+as três alternativas menores — uma página de agendamento padrão da
+plataforma vinculada ao cadastro, um endpoint somente-leitura de horários
+livres, ou um feed iCal da agenda. Qualquer uma delas permitiria mostrar
+disponibilidade real no site.
+
+---
+
 ## 10. Pendências em aberto
 
 O formulário de agendamento está **em operação desde 4 de dezembro de 2026**,
@@ -423,6 +467,8 @@ testado ponta a ponta: envio pelo site, gravação nas duas abas, aviso por
 e-mail e link do WhatsApp montado a partir do telefone informado.
 
 
+- [ ] Cobrar a Clinovi de novo, se não houver resposta ao e-mail de 02/12 (seção 10)
+- [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
 - [ ] Remover o bloqueio de indexação (seção 4)
 - [ ] Registrar no Search Console e enviar o sitemap (seção 5)
