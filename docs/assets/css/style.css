@@ -467,6 +467,11 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 .painel .horarios__horas{margin-top:0}
 .painel .opcao{background:var(--branco)}
+/* Trocar o dia reescreve os horários de uma vez, o que parece um pisca.
+   O esmaecimento mostra que a mudança foi consequência do clique.
+   A regra global de prefers-reduced-motion já neutraliza a animação. */
+@keyframes painelTrocou{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.painel--trocou{animation:painelTrocou .18s ease-out}
 
 /* O WhatsApp vive na coluna escura, sobre o vazio que havia sob a nota. */
 .agendar__alternativa{margin-top:34px;max-width:360px}

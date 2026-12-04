@@ -137,17 +137,23 @@
       caixaDias.appendChild(opcao('dia', dt.iso, dt.rotulo, '', i === 0));
     });
 
-    var desenharHoras = function () {
+    var desenharHoras = function (animar) {
       var escolhido = caixaDias.querySelector('input:checked').value;
       caixaHoras.innerHTML = '';
       var titulo = document.getElementById('ag-painel-titulo');
       var dt = datas.filter(function (x) { return x.iso === escolhido; })[0];
       titulo.textContent = 'Horários de ' + dt.rotulo.toLowerCase();
       dt.horas.forEach(function (h) { caixaHoras.appendChild(opcao('hora', h, h, '', false)); });
+      if (animar) {
+        var painel = document.getElementById('ag-painel');
+        painel.classList.remove('painel--trocou');
+        void painel.offsetWidth;          // reinicia a animação
+        painel.classList.add('painel--trocou');
+      }
     };
 
-    caixaDias.addEventListener('change', desenharHoras);
-    desenharHoras();
+    caixaDias.addEventListener('change', function () { desenharHoras(true); });
+    desenharHoras(false);
 
     return function escolha() {
       var dia = caixaDias.querySelector('input:checked');
@@ -294,7 +300,9 @@
         feito.innerHTML = '<strong>Pedido enviado.</strong>Você receberá o contato pelo telefone informado. Se o horário escolhido já estiver ocupado, oferecemos outras opções — e a consulta é confirmada com 24 horas de antecedência.';
         feito.hidden = false;
         feito.setAttribute('tabindex', '-1');
-        feito.focus();
+        feito.focus({ preventScroll: true });
+        var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        feito.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'center' });
       })['catch'](function () {
         botao.removeAttribute('aria-busy');
         rotulo.textContent = 'Enviar pedido';
