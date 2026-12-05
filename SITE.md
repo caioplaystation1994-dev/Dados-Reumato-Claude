@@ -248,22 +248,23 @@ recorrente, vindo do impresso. Aparece no monograma, nos retratos, no mapa, nos
 
 ---
 
-## 4. Sair do modo "em construção" — PENDENTE
+## 4. Indexação — liberada em 5 de dezembro de 2026
 
-O site está com a indexação **bloqueada de propósito**. Enquanto isso vale:
+O site ficou com a indexação bloqueada de propósito até o lançamento. Em
+5 de dezembro de 2026 o bloqueio saiu:
 
-- ele continua acessível por link direto — o bloqueio impede a indexação, não o
-  acesso;
-- não aparece em nenhuma busca do Google, Bing ou similares.
+- `index.html` leva `<meta name="robots" content="index, follow">`;
+- `robots.txt` bloqueia só `/app/` e aponta o `sitemap.xml`.
 
-Para lançar, faça as duas alterações **juntas**:
+**Mantenha o `Disallow: /app/`.** São as ferramentas clínicas de uso
+interno; cada uma também leva `noindex`, injetado no deploy.
 
-1. Em `index.html`, troque
-   `<meta name="robots" content="noindex, nofollow">` por
-   `<meta name="robots" content="index, follow">` e remova o bloco de comentário
-   acima dela.
-2. Em `robots.txt`, substitua todo o conteúdo pelo que está indicado dentro do
-   próprio arquivo — mantendo o `Disallow: /app/`.
+Se um dia for preciso tirar o site das buscas de novo, volte o `index.html`
+para `noindex, nofollow` e o `robots.txt` para `Disallow: /` — mas, para
+páginas já indexadas, o `noindex` precisa ser lido antes do bloqueio do
+`robots.txt`: com `Disallow: /` o Google deixa de visitar e nunca vê o
+`noindex`. Bloqueie primeiro pelo `noindex`; o `robots.txt` só depois que as
+páginas tiverem sumido da busca (o Search Console tem a remoção temporária).
 
 **Não mexa no `noindex` de `links/index.html`.** O dele é permanente e
 intencional: aquela página não deve disputar as buscas com a página principal.
@@ -500,7 +501,6 @@ e-mail e link do WhatsApp montado a partir do telefone informado.
 - [ ] Cobrar a Clinovi de novo, se não houver resposta ao e-mail de 02/12 (seção 10)
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
-- [ ] Remover o bloqueio de indexação (seção 4)
 - [ ] Registrar no Search Console e enviar o sitemap (seção 5)
 - [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)
 - [ ] Tirar o `www` do link da bio do Instagram (seção 6)
