@@ -295,7 +295,7 @@ JSON-LD do `index.html`:
 | Nome | `Dr. Caio Wandenkolk` |
 | Categoria principal | `Reumatologista` |
 | Endereço | `Av. Paulista, 1048 — 18º andar, Bela Vista, São Paulo/SP, 01310-100` |
-| Telefone | `(11) 3382-1525` |
+| Telefone principal | `(11) 99455-8543` — o `(11) 3382-1525` é também o telefone da Clinovi, e repeti-lo como principal no mesmo endereço arrisca o Google tratar os dois perfis como duplicata. Pode entrar como telefone adicional |
 | Site | `https://caiowandenkolk.com.br` |
 | Horário | Terça 14h–20h; quinta 15h–20h |
 
