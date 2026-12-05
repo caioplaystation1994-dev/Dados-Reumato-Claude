@@ -276,9 +276,21 @@ Ela leva `noindex, follow`, que continua transmitindo autoridade para o site.
 
 ### Search Console
 
-Depois de remover o bloqueio, registrar o site em
-[Search Console](https://search.google.com/search-console), provar a posse do
-domínio e enviar `https://caiowandenkolk.com.br/sitemap.xml`.
+Configurado em 5 de dezembro de 2026, como propriedade do tipo **Domínio**
+(`caiowandenkolk.com.br`), na conta Google do médico.
+
+- **A verificação é por um registro TXT na zona DNS, no Registro.br. Não o
+  apague** — sem ele a propriedade deixa de ser verificada. Ele já estava lá
+  de uma tentativa anterior, e o Search Console verificou sozinho.
+- **Numa propriedade de Domínio, o sitemap se envia com o endereço completo**:
+  `https://caiowandenkolk.com.br/sitemap.xml`. Só `sitemap.xml` dá "Endereço
+  do sitemap inválido". Enviado, com status "Sucesso".
+- **O site já estava no índice antes do lançamento**, como "Indexada, mas
+  bloqueada pelo robots.txt": o Google conhecia o endereço por links externos,
+  mas o `Disallow: /` o impedia de ler a página — e, portanto, de ver o
+  `noindex`. Nesse estado o resultado aparece sem descrição. Depois de liberar,
+  foi pedida a indexação em *Inspeção de URL*; o aviso some quando o Google
+  voltar a ler a página.
 
 Expectativa realista: um site institucional novo não disputa buscas genéricas
 como "reumatologista São Paulo", dominadas por portais de agendamento. Ele
@@ -501,7 +513,6 @@ e-mail e link do WhatsApp montado a partir do telefone informado.
 - [ ] Cobrar a Clinovi de novo, se não houver resposta ao e-mail de 02/12 (seção 10)
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
-- [ ] Registrar no Search Console e enviar o sitemap (seção 5)
 - [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)
 - [ ] Tirar o `www` do link da bio do Instagram (seção 6)
 - [ ] Confirmar com o CRM-SP antes de qualquer rotina de pedir avaliações (seção 7)
