@@ -297,6 +297,27 @@ como "reumatologista São Paulo", dominadas por portais de agendamento. Ele
 aparece bem é para quem busca **o nome**, e aí é determinante que seja o
 primeiro resultado, acima dos agregadores.
 
+### A busca pelo próprio nome
+
+Em dezembro de 2026, a busca por "Caio Stecca Wandenkolk" trazia a Rede
+D'Or, o Escavador e o Dr. Consulta acima do site. Dois motivos: são sites
+com anos de autoridade, e o site não trazia o nome civil em lugar nenhum.
+Desde 7 de dezembro, o nome completo está no rodapé (responsável técnico) e
+como `alternateName` no JSON-LD, e o `sameAs` declara o Instagram e o Lattes.
+
+O perfil da Rede D'Or **não** foi declarado no `sameAs`: ele cita o Hospital
+Bartira, em Santo André, e os dados precisam ser conferidos antes. Declarar
+um perfil como oficial diz ao Google que tudo nele é do médico.
+
+**Dr. Consulta.** Havia ali um perfil público, de um cadastro antigo, de
+quem nunca atendeu pela rede, dizendo "Não especialista" — informação
+errada, porque há RQE. Em 7 de dezembro de 2026 foi pedida a exclusão do
+perfil e a eliminação dos dados, com base na revogação do consentimento
+(LGPD, art. 18, VI e IX). Sem resposta até 21 de dezembro, reenviar citando
+a data do primeiro pedido. Depois da exclusão, se o resultado continuar na
+busca, usar *Remover conteúdo desatualizado*
+(`search.google.com/search-console/remove-outdated-content`).
+
 ### Perfil da Empresa no Google
 
 É o que gera a estrela, o painel lateral e o link de avaliação. É separado do
@@ -514,6 +535,9 @@ e-mail e link do WhatsApp montado a partir do telefone informado.
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
 - [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)
+- [ ] Conferir a resposta do Dr. Consulta ao pedido de exclusão de 07/12; reenviar se não houver até 21/12 (seção 5)
+- [ ] Conferir os dados do perfil da Rede D'Or (Hospital Bartira?) antes de declará-lo no `sameAs` (seção 5)
+- [ ] Colocar o site no campo "Home page" do Lattes (seção 5)
 - [ ] Tirar o `www` do link da bio do Instagram (seção 6)
 - [ ] Confirmar com o CRM-SP antes de qualquer rotina de pedir avaliações (seção 7)
 - [ ] Manter `BLOQUEIOS`, no topo do bloco do formulário em
