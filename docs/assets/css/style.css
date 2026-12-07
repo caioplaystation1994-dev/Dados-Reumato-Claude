@@ -691,3 +691,12 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .cabecalho,.zap,.chamada,.menu-botao{display:none}
   body{background:#fff;font-size:12pt}
 }
+
+/* ---------- Agendamento pela agenda online da Clinovi ---------- */
+.chamada__acoes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.chamada__acoes .btn svg{width:19px;height:19px}
+.chamada p.chamada__detalhe{margin:32px auto 0;font-size:var(--t-auxiliar);line-height:1.6}
+.chamada__detalhe a{color:var(--ouro-claro)}
+@media (max-width:560px){
+  .chamada__acoes .btn{width:100%;justify-content:center}
+}
