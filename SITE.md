@@ -130,7 +130,7 @@ Aquela branch foi apagada em 3 de dezembro de 2026 (ver abaixo).
 ### A branch antiga do site — apagada, e o que isso ensinou
 
 `claude/happy-ride-mp97bp` foi apagada em 3 de dezembro de 2026. Tinha
-ficado para trás — sem o formulário atual, com as fontes antigas e o rodapé
+ficado para trás — sem o formulário de então, com as fontes antigas e o rodapé
 sem hierarquia —, de modo que servi-la seria uma regressão. A ponta dela era
 o commit `25228e8705159fe55d67315b4cfc32dbe0bc986b`, se um dia for preciso
 consultá-la.
@@ -446,32 +446,46 @@ levado para o laudo principal antes de a cópia sair do ar.
 
 ---
 
-## 9. Pedidos de agendamento pelo site
+## 9. Agendamento pelo site
 
-A seção `#agendar` do `docs/index.html` envia o pedido para um Apps Script
-vinculado a uma planilha do Google do consultório. O código do script está em
-`planilha-pedidos.gs`, na raiz; o endereço da implantação fica em
-`URL_PEDIDOS`, no topo do bloco do formulário em `docs/assets/js/main.js`.
+**Desde 7 de dezembro de 2026, o agendamento é feito na agenda online da
+Clinovi.** A seção `#agendar` do `docs/index.html` tem dois botões: "Ver
+horários e agendar", que abre
+`https://sites.clinovi.com.br/_api/embed?s=caiowandenkolk.com.br` **em outra
+aba**, e "Falar pelo WhatsApp". Abaixo, o preço da primeira consulta
+particular (R$ 800,00, o mesmo que a agenda da Clinovi mostra) e o telefone
+fixo. A consulta marcada ali entra direto na agenda do consultório.
 
-Por que não vai direto para o WhatsApp: no desktop, o link `wa.me` leva a uma
-tela de permissão do navegador e depois à escolha entre aplicativo e WhatsApp
-Web — três passos, e uma tela de download para quem não tem o aplicativo. O
-botão principal envia na própria página e exibe a confirmação ali; o WhatsApp
-fica como link secundário, para quem prefere conversar.
+**Por que em outra aba e não dentro do site:** o servidor da Clinovi envia
+`Content-Security-Policy: frame-ancestors 'none'` e `X-Frame-Options:
+SAMEORIGIN`, que proíbem a agenda de aparecer dentro de qualquer outro site.
+O código de `iframe` que a Clinovi mandou fica em branco em qualquer
+navegador. Foi pedido a eles que liberem o domínio (seção 10). Se liberarem,
+a versão já desenhada é uma janela em tela cheia sobre o site — o `iframe` de
+320 px que eles sugerem é baixo demais para o formulário deles, que tem cerca
+de 970 px. O código dessa janela está no commit `55c75ca`
+(`docs/teste-agenda/index.html`, apagada no commit seguinte).
 
-**O plano B está embutido:** com `URL_PEDIDOS` vazio, o formulário volta a
-abrir o WhatsApp com a mensagem montada. Se o script sair do ar, basta
-esvaziar a constante.
+Quanto às cores: a agenda é uma página da Clinovi, e o site não consegue
+mudar o visual dela nem de dentro de um `iframe`. Ela abre com quatro listas
+soltas e exige escolher a unidade primeiro; os pedidos de ajuste foram
+feitos à Clinovi.
 
-A planilha tem duas abas, de propósito: `Pedidos`, com nome e telefone, de uso
-interno, e `Estatísticas`, sem nenhum dado pessoal, que pode ser compartilhada
-para analisar demanda sem exportar dado de paciente. O script também avisa por
-e-mail a cada pedido e traz, desligada, uma rotina diária que cobra os pedidos
-parados como "Novo" há mais de 48 horas.
+### O formulário antigo — fora da página, código mantido
 
-Nenhum campo de queixa ou sintoma: é dado de saúde e não deve trafegar por
-formulário público. Nenhum campo de convênio: o atendimento é exclusivamente
-particular.
+De 4 a 7 de dezembro de 2026, a seção `#agendar` tinha um formulário de
+**pedido** de agendamento, que enviava para um Apps Script vinculado a uma
+planilha do Google do consultório. Saiu da página, mas o código ficou, como
+plano B: o script está em `planilha-pedidos.gs`, na raiz; o bloco em
+`docs/assets/js/main.js` só roda se existir `#form-agendar` na página; o HTML
+do formulário está no commit `7dfcc13`. Com `URL_PEDIDOS` vazio, ele abre o
+WhatsApp com a mensagem montada, em vez de gravar na planilha. `BLOQUEIOS`
+(dias sem atendimento) só importa se ele voltar — a agenda da Clinovi já
+sabe dos feriados.
+
+A planilha tem duas abas: `Pedidos`, com nome e telefone, de uso interno, e
+`Estatísticas`, sem dado pessoal. Nenhum campo de queixa ou sintoma: é dado
+de saúde e não deve trafegar por formulário público.
 
 **Ao alterar o script:** a mudança não entra no ar sozinha. É preciso ir em
 *Implantar → Gerenciar implantações*, editar a implantação existente e
@@ -522,16 +536,41 @@ plataforma vinculada ao cadastro, um endpoint somente-leitura de horários
 livres, ou um feed iCal da agenda. Qualquer uma delas permitiria mostrar
 disponibilidade real no site.
 
+### Entregue em 7 de dezembro — com um defeito
+
+A Clinovi respondeu e mandou o código de `iframe` da agenda online. A agenda
+funciona quando aberta direto, mas **não pode aparecer dentro de outro site**
+(cabeçalhos na seção 9). O site passou a abrir a agenda em outra aba no
+mesmo dia, e uma mensagem foi enviada pedindo:
+
+1. liberar o domínio `caiowandenkolk.com.br` para o `iframe`
+   (`frame-ancestors https://caiowandenkolk.com.br`);
+2. mudar as cores (fundo claro), mostrar as datas como dia/mês/ano e deixar
+   a unidade já escolhida;
+3. autorização para o site ter uma tela de agendamento própria, usando os
+   mesmos endereços que a agenda deles usa, com aviso prévio se mudarem;
+4. confirmar se o retorno também custa R$ 800,00, como a agenda mostra.
+
+**Os endereços que a agenda usa**, caso a autorização do item 3 venha. Base
+`https://sites.clinovi.com.br/_api/embed`, sempre com `s=caiowandenkolk.com.br`
+e `unidade=1`: `act=tipo` (tipos de consulta), `act=formas&tipo=…` (só
+"Particular"), `act=datas&tipo=…` (datas — inclui véspera de feriado, que
+`act=horarios` depois recusa), `act=horarios&tipo=…&forma=…&data=AAAA-MM-DD`
+(horários com `status` "Livre"). O agendamento é um POST com `act=agendar` e
+nome, e-mail, celular e data de nascimento obrigatórios. Não enviam
+cabeçalhos CORS: o navegador do paciente não consegue chamá-los a partir do
+site, então uma versão própria teria de passar por um Apps Script
+intermediário. Não usar sem a autorização por escrito.
+
 ---
 
 ## 11. Pendências em aberto
 
-O formulário de agendamento está **em operação desde 4 de dezembro de 2026**,
-testado ponta a ponta: envio pelo site, gravação nas duas abas, aviso por
-e-mail e link do WhatsApp montado a partir do telefone informado.
+O agendamento é feito pela agenda online da Clinovi, aberta em outra aba,
+**desde 7 de dezembro de 2026** (seção 9).
 
 
-- [ ] Cobrar a Clinovi de novo, se não houver resposta ao e-mail de 02/12 (seção 10)
+- [ ] Acompanhar a resposta da Clinovi à mensagem de 07/12: liberação do `iframe`, cores, unidade já escolhida, autorização dos endereços, preço do retorno (seção 10)
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
 - [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)
@@ -540,10 +579,6 @@ e-mail e link do WhatsApp montado a partir do telefone informado.
 - [ ] Colocar o site no campo "Home page" do Lattes (seção 5)
 - [ ] Tirar o `www` do link da bio do Instagram (seção 6)
 - [ ] Confirmar com o CRM-SP antes de qualquer rotina de pedir avaliações (seção 7)
-- [ ] Manter `BLOQUEIOS`, no topo do bloco do formulário em
-      `docs/assets/js/main.js`, com os dias sem atendimento — feriados,
-      férias, congressos. Sem isso o site oferece horário com o consultório
-      fechado. Começou com 24 e 31 de dezembro de 2026
 
 ### Ideias avaliadas e não aplicadas
 
