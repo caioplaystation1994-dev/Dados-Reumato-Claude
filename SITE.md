@@ -252,6 +252,13 @@ A moldura dupla (borda externa dourada + filete interno claro) é o motivo visua
 recorrente, vindo do impresso. Aparece no monograma, nos retratos, no mapa, nos
 ícones dos cartões e no botão de voltar ao topo.
 
+**Navegação rápida no celular.** Logo abaixo do herói, só até 760 px de
+largura, há três atalhos em coluna (`nav.atalhos` no `index.html`, "Navegação
+rápida" no `style.css`): *Atuação e formação* (`#sobre`), *Como posso te
+ajudar* (`#atuacao`) e *Agendar consulta* (`#agendar`, o mesmo destino do botão
+do herói). No desktop o bloco não aparece. Se um desses IDs mudar, o atalho
+tem que mudar junto.
+
 ---
 
 ## 4. Indexação — liberada em 5 de dezembro de 2026
