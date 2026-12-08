@@ -1,4 +1,4 @@
-# Dados-Reumato-Claude
+# site-consultorio
 
 Site do consultório do Dr. Caio Wandenkolk, publicado em
 **https://caiowandenkolk.com.br** a partir da pasta `docs/`.
@@ -6,6 +6,7 @@ Site do consultório do Dr. Caio Wandenkolk, publicado em
 **Leia o `SITE.md` antes de mexer**: é a memória do projeto — como o site é
 publicado, o agendamento, o domínio e o que está pendente.
 
+Este repositório se chamava `Dados-Reumato-Claude` até 8 de dezembro de 2026.
 Os outros projetos que viviam aqui foram para repositórios próprios em
 8 de dezembro de 2026:
 
