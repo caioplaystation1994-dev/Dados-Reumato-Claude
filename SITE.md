@@ -252,12 +252,17 @@ A moldura dupla (borda externa dourada + filete interno claro) é o motivo visua
 recorrente, vindo do impresso. Aparece no monograma, nos retratos, no mapa, nos
 ícones dos cartões e no botão de voltar ao topo.
 
-**Navegação rápida no celular.** Logo abaixo do herói, só até 760 px de
-largura, há três atalhos em coluna (`nav.atalhos` no `index.html`, "Navegação
-rápida" no `style.css`): *Atuação e formação* (`#sobre`), *Como posso te
-ajudar* (`#atuacao`) e *Agendar consulta* (`#agendar`, o mesmo destino do botão
-do herói). No desktop o bloco não aparece. Se um desses IDs mudar, o atalho
-tem que mudar junto.
+**Herói e navegação rápida no celular.** Até 760 px de largura, a primeira
+tela é uma coluna só, pensada para caber sem rolar num celular comum (testado
+em 390 × 664): foto em faixa, rótulo, título e três atalhos (`nav.atalhos`,
+dentro do herói no `index.html`; "Navegação rápida" no `style.css`). O texto
+de apoio e os selos com CRM e RQE vêm logo abaixo. O botão "Agendar consulta"
+do herói não aparece no celular, porque o terceiro atalho leva ao mesmo
+lugar. Os atalhos: *Atuação e formação* (`#sobre`), *Como posso te ajudar*
+(`#atuacao`) e *Agendar consulta* (`#agendar`). Se um desses IDs mudar, o
+atalho tem que mudar junto. Enquanto os atalhos estão na tela, o botão
+flutuante do WhatsApp se recolhe, para não cobrir o último (`main.js`). No
+desktop nada disso muda.
 
 ---
 

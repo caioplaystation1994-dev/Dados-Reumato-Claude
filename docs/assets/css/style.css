@@ -489,6 +489,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .zap::before{content:"";position:absolute;inset:4px;border:1px solid rgba(239,201,142,.45)}
 .zap:hover{background:var(--ouro);border-color:var(--ouro)}
 .zap svg{width:27px;height:27px;position:relative}
+.zap--recolhido{opacity:0;visibility:hidden;transform:translateY(12px)}
 
 /* ---------- Voltar ao topo ---------- */
 .ao-topo{
@@ -502,7 +503,8 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .ao-topo svg{width:19px;height:19px;position:relative}
 
 /* ---------- Navegação rápida (só no celular) ----------
-   Três atalhos em coluna logo abaixo do herói. Escondidos por padrão; o
+   Três atalhos em coluna dentro do herói, abaixo do título (a ordem do
+   herói no celular está em "max-width:760px"). Escondidos por padrão; o
    bloco aparece em "max-width:760px", o mesmo ponto em que o cabeçalho e as
    seções passam ao layout de celular. O cabeçalho fixo não cobre o destino
    por causa do scroll-padding-top do html. */
@@ -589,7 +591,25 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .grade{gap:40px}
   .faq summary{padding:22px 46px 22px 0}
   .faq .faq__corpo{padding-right:0}
-  .atalhos{display:block;padding:0 0 64px}
+  /* Herói do celular em uma tela: foto em faixa, título e atalhos.
+     O <div> do texto some do layout (display:contents) para que seus
+     filhos possam ser ordenados junto com a foto e os atalhos; o texto de
+     apoio e os selos (CRM e RQE) vêm logo depois dos atalhos. */
+  .heroi{padding:12px 0 56px}
+  .heroi__grade{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .heroi__grade > div:first-child{display:contents}
+  .heroi__retrato{order:1;max-width:none;margin-bottom:16px}
+  .heroi .rotulo{order:2;margin-bottom:8px;font-size:.8125rem}
+  .heroi h1{order:3;font-size:1.875rem;line-height:1.15;margin-bottom:16px}
+  .atalhos{display:block;order:4}
+  .heroi__texto{order:5;margin:28px 0 24px}
+  .heroi__acoes{display:none}
+  .selos{order:6}
+  .retrato{aspect-ratio:16/9;padding:6px}
+  .retrato::before{inset:6px}
+  .atalhos__lista{gap:10px}
+  .atalho{min-height:56px;padding:6px 16px 6px 8px}
+  .atalho__icone{width:40px;height:40px}
 }
 @media (max-width:560px){
   .container{padding:0 20px}
