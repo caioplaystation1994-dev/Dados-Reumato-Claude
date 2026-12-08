@@ -607,6 +607,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .selos{order:6}
   .retrato{aspect-ratio:16/9;padding:6px}
   .retrato::before{inset:6px}
+  .retrato img{object-position:50% 14%}  /* foto de jaleco: rosto e peito */
   .atalhos__lista{gap:10px}
   .atalho{min-height:56px;padding:6px 16px 6px 8px}
   .atalho__icone{width:40px;height:40px}

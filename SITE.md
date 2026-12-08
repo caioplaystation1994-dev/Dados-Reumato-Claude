@@ -254,7 +254,8 @@ recorrente, vindo do impresso. Aparece no monograma, nos retratos, no mapa, nos
 
 **Herói e navegação rápida no celular.** Até 760 px de largura, a primeira
 tela é uma coluna só, pensada para caber sem rolar num celular comum (testado
-em 390 × 664): foto em faixa, rótulo, título e três atalhos (`nav.atalhos`,
+em 390 × 664): foto em faixa (a de jaleco, `sobre.jpg`, a mesma da seção
+Sobre; no desktop continua o retrato de terno), rótulo, título e três atalhos (`nav.atalhos`,
 dentro do herói no `index.html`; "Navegação rápida" no `style.css`). O texto
 de apoio e os selos com CRM e RQE vêm logo abaixo. O botão "Agendar consulta"
 do herói não aparece no celular, porque o terceiro atalho leva ao mesmo

@@ -130,10 +130,15 @@
 
       <div class="heroi__retrato">
         <div class="retrato">
+          <!-- No celular, a foto de jaleco (a mesma da seção Sobre); no
+               desktop, o retrato de terno. O enquadramento de cada uma está
+               em style.css (.retrato img). -->
           <picture>
+            <source media="(max-width:760px)" srcset="assets/img/sobre.webp" type="image/webp">
+            <source media="(max-width:760px)" srcset="assets/img/sobre.jpg" type="image/jpeg">
             <source srcset="assets/img/retrato.webp" type="image/webp">
             <img src="assets/img/retrato.jpg" width="1000" height="1250"
-                 alt="Dr. Caio Wandenkolk, reumatologista, em seu consultório na Avenida Paulista">
+                 alt="Dr. Caio Wandenkolk, reumatologista">
           </picture>
         </div>
       </div>
