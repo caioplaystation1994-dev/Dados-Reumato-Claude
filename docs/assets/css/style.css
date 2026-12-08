@@ -387,7 +387,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 .rodape__aviso{text-align:right}
 
-/* ---------- Pedido de agendamento ---------- */
+/* ---------- Agendamento ---------- */
 /* O agendamento passou a ser o bloco de fecho da página, absorvendo a antiga
    chamada final — que convidava a agendar logo abaixo de um formulário de
    agendamento, com os mesmos dois canais. */
@@ -407,12 +407,6 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   color:var(--tinta-suave);max-width:none;margin:0;font-size:var(--t-auxiliar);line-height:1.55;
 }
 .chamada--agendar .agendar__form .campo__erro{color:#9a3412;font-weight:600}
-.chamada--agendar .agendar__form .campo__feito{color:var(--tinta);font-size:var(--t-controle);padding:14px 16px}
-/* O cartão do formulário é claro: o botão não pode herdar o branco que
-   .chamada .btn--verde impõe aos botões do bloco escuro. */
-.chamada--agendar .agendar__form .btn--verde{background:var(--ouro);color:#fff;border-color:var(--ouro)}
-.chamada--agendar .agendar__form .btn--verde:hover,
-.chamada--agendar .agendar__form .btn--verde:focus-visible{background:#5f4b21;border-color:#5f4b21;color:#fff}
 .agendar{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start;
 }
@@ -433,46 +427,22 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;
   letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);line-height:1.4;
 }
-.campo input,.campo select{
+.campo input{
   width:100%;min-height:48px;padding:11px 14px;
   font-family:var(--sans);font-size:var(--t-controle);color:var(--tinta);
   background:var(--branco);border:1px solid var(--linha-forte);border-radius:0;
   transition:var(--transicao);
 }
-.campo select{
-  appearance:none;cursor:pointer;padding-right:40px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2379602d' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center;background-size:16px;
-}
 .campo input::placeholder{color:#8d8679}
-.campo input:hover,.campo select:hover{border-color:var(--ouro-medio)}
-.campo input:focus,.campo select:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro-veu)}
+.campo input:hover{border-color:var(--ouro-medio)}
+.campo input:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro-veu)}
 .campo input[aria-invalid="true"]{border-color:#9a3412;box-shadow:0 0 0 3px #f6e3dc}
 .campo__erro{
   grid-column:1 / -1;margin:0;
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;color:#9a3412;line-height:1.5;
 }
-/* Painel dos horários: nomeia o dia escolhido, de modo que a dependência
-   entre as duas escolhas fique escrita em vez de deduzida. */
-.painel{
-  margin-top:12px;padding:15px 16px 16px;
-  background:var(--ouro-veu);border:1px solid var(--ouro-claro);
-}
-.painel__titulo{
-  display:block;margin-bottom:11px;
-  font-family:var(--sans);font-size:.8125rem;font-weight:600;
-  letter-spacing:.07em;text-transform:uppercase;color:var(--ouro);
-}
-.painel .horarios__horas{margin-top:0}
-.painel .opcao{background:var(--branco)}
-/* Trocar o dia reescreve os horários de uma vez, o que parece um pisca.
-   O esmaecimento mostra que a mudança foi consequência do clique.
-   A regra global de prefers-reduced-motion já neutraliza a animação. */
-@keyframes painelTrocou{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.painel--trocou{animation:painelTrocou .18s ease-out}
-
 /* O WhatsApp vive na coluna escura, sobre o vazio que havia sob a nota. */
-.agendar__alternativa{margin-top:34px;max-width:360px}
+.agendar__alternativa{margin-top:0;max-width:360px;font-family:var(--sans);font-size:var(--t-auxiliar);color:var(--tinta-suave);line-height:1.55}
 /* A coluna é bem mais curta que o formulário. Em vez de deixar o vazio,
    ela acompanha a rolagem: o título e o WhatsApp seguem à vista enquanto
    a pessoa preenche. Só no desktop — empilhado não faria sentido. */
@@ -499,62 +469,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 .chamada--agendar .agendar__ligar a{color:var(--ouro-claro)}
 
-.horarios{border:0;margin:0;padding:0;min-width:0}
-.horarios legend{
-  padding:0;margin-bottom:11px;
-  font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);line-height:1.4;
-}
-.horarios__dias{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.horarios__dias .opcao{min-height:48px;justify-content:center}
-/* Os seis horários cabem numa fileira só: com auto-fit, os dias de cinco
-   esticam para preencher, de modo que terça e quinta ocupam a mesma altura. */
-.horarios__horas{display:grid;grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:8px;margin-top:11px}
-.horarios__horas:empty{display:none}
-
-/* .campo label (0-1-1) vence .opcao (0-1-0) e impunha o versalete dos rótulos
-   de campo às datas. Daí o seletor descendente, que empata em especificidade
-   e ganha por vir depois. */
-.horarios .opcao{text-transform:none;letter-spacing:normal}
-.opcao{
-  display:flex;flex-direction:column;gap:2px;cursor:pointer;position:relative;
-  padding:11px 14px;background:var(--branco);border:1px solid var(--linha-forte);
-  text-transform:none;letter-spacing:normal;transition:var(--transicao);
-}
-.opcao input{position:absolute;opacity:0;width:0;height:0}
-.opcao__titulo{font-family:var(--sans);font-size:var(--t-controle);font-weight:600;color:var(--tinta);line-height:1.3}
-.opcao__detalhe{font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:400;color:var(--tinta-suave);line-height:1.4}
-.opcao:hover{border-color:var(--ouro-medio);background:var(--ouro-veu)}
-.opcao:has(input:checked){border-color:var(--ouro);background:var(--ouro-veu);box-shadow:inset 0 0 0 1px var(--ouro)}
-.opcao:has(input:checked) .opcao__detalhe{color:var(--ouro)}
-.opcao:has(input:focus-visible){outline:3px solid var(--ouro);outline-offset:3px}
-
-.horarios__horas .opcao{
-  min-width:70px;align-items:center;padding:10px 16px;
-}
-
-@media (max-width:560px){
-  .horarios__dias{grid-template-columns:1fr}
-  .horarios__horas{grid-template-columns:repeat(3,1fr)}
-}
-
-/* #8d8679 dava 3.49:1 sobre o cartão — abaixo do mínimo para texto normal */
-.campo__opcional{
-  font-weight:400;letter-spacing:normal;text-transform:none;color:var(--tinta-suave);
-}
 .armadilha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.agendar__enviar{grid-column:1 / -1;justify-self:start}
-.campo__feito{
-  grid-column:1 / -1;margin:0;padding:14px 16px;
-  background:var(--ouro-veu);border-left:2px solid var(--ouro);
-  font-family:var(--sans);font-size:var(--t-controle);color:var(--tinta);line-height:1.55;
-}
-.campo__feito strong{display:block;font-weight:600;margin-bottom:3px}
-.agendar__alternativa{
-  grid-column:1 / -1;margin:0;
-  font-family:var(--sans);font-size:var(--t-auxiliar);color:var(--tinta-suave);line-height:1.55;
-}
-.agendar__enviar[aria-busy="true"]{opacity:.65;pointer-events:none}
 
 @media (max-width:900px){
   .chamada--agendar{padding:48px 26px}
@@ -563,7 +478,6 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 @media (max-width:560px){
   .agendar__form{grid-template-columns:1fr;padding:24px;gap:18px}
-  .agendar__enviar{justify-self:stretch}
 }
 
 /* ---------- WhatsApp flutuante ---------- */
@@ -692,11 +606,135 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   body{background:#fff;font-size:12pt}
 }
 
-/* ---------- Agendamento pela agenda online da Clinovi ---------- */
-.chamada__acoes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.chamada__acoes .btn svg{width:19px;height:19px}
-.chamada p.chamada__detalhe{margin:32px auto 0;font-size:var(--t-auxiliar);line-height:1.6}
-.chamada__detalhe a{color:var(--ouro-claro)}
+/* ---------- Agenda em etapas (Google Agenda do consultório) ----------
+   O seletor .agendar__form.ag vence .chamada--agendar .agendar__form p,
+   que pinta todo parágrafo do cartão. */
+.agendar__form.ag{display:block;padding:30px}
+.ag-etapa{display:flex;flex-direction:column;gap:18px}
+.ag-etapa[hidden]{display:none}
+.agendar__form.ag p{margin:0}
+.agendar__form.ag p.ag-passo{
+  font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ouro);
+}
+
+/* Tipos de consulta */
+.ag-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;border:0;min-width:0}
+.ag-tipo{
+  position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;cursor:pointer;
+  border:1px solid var(--linha-forte);background:var(--branco);text-align:center;transition:var(--transicao);
+}
+.ag-tipo input{position:absolute;opacity:0;width:0;height:0}
+.ag-tipo__nome{font-family:var(--sans);font-size:var(--t-controle);font-weight:600;color:var(--tinta);line-height:1.25}
+.ag-tipo:hover{border-color:var(--ouro-medio)}
+.ag-tipo:has(input:checked){border-color:var(--ouro);background:var(--ouro-veu)}
+.ag-tipo:has(input:focus-visible){outline:3px solid var(--ouro);outline-offset:3px}
+.agendar__form.ag p.ag-tipo-info{
+  margin-top:-6px;font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.5;color:var(--tinta-suave);
+}
+.ag-tipo-info strong{font-weight:600;color:var(--tinta)}
+
+/* Rótulos de seção */
+.ag-rotulo,.agendar__form.ag p.ag-rotulo{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:-8px;
+  font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta-suave);
+}
+.ag-atalho{
+  padding:0;background:none;border:0;cursor:pointer;
+  font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;letter-spacing:normal;text-transform:none;color:var(--ouro);
+  text-decoration:underline;text-decoration-color:var(--ouro-claro);text-underline-offset:3px;
+}
+.ag-atalho:hover{text-decoration-color:var(--ouro)}
+
+/* Calendário: sem moldura, dias livres em bege, escolhido em ouro */
+.cal__topo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal__mes{font-family:var(--serif);font-size:1.375rem;font-weight:600;color:var(--tinta);white-space:nowrap}
+.cal__seta{
+  display:grid;place-items:center;width:40px;height:40px;cursor:pointer;
+  background:none;border:0;color:var(--tinta);transition:var(--transicao);
+}
+.cal__seta:hover:not(:disabled){color:var(--ouro)}
+.cal__seta:disabled{opacity:.25;cursor:default}
+.cal__seta svg{width:18px;height:18px}
+.cal__grade{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px}
+.cal__sem{
+  padding:4px 0 8px;text-align:center;
+  font-family:var(--sans);font-size:.8125rem;font-weight:400;color:var(--tinta-suave);
+}
+.cal__dia{
+  display:grid;place-items:center;height:44px;padding:0;
+  font-family:var(--sans);font-size:var(--t-controle);color:#b3ab9e;
+  background:none;border:0;
+}
+.cal__dia--livre{cursor:pointer;font-weight:600;color:var(--tinta);background:var(--areia-escura);transition:var(--transicao)}
+.cal__dia--livre:hover{background:var(--ouro-veu);box-shadow:inset 0 0 0 1px var(--ouro-claro)}
+.cal__dia--livre:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.cal__dia[aria-pressed="true"]{background:var(--ouro);color:#fff;box-shadow:none}
+/* Enquanto os horários chegam, o calendário aparece em cinza, pulsando. */
+.cal--carregando .cal__mes{color:transparent;background:#ece7de;min-width:190px}
+.cal--carregando .cal__dia{color:transparent;background:#efeae2;animation:calPulso 1.2s ease-in-out infinite alternate}
+@keyframes calPulso{from{opacity:1}to{opacity:.45}}
+.agendar__form.ag p.ag-aviso{
+  padding:14px 16px;background:var(--areia);border:1px solid var(--linha);
+  font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.5;color:var(--tinta-suave);
+}
+.ag-aviso a{color:var(--ouro)}
+
+/* Horários */
+#ag-horarios{display:flex;flex-direction:column;gap:18px}
+#ag-horarios[hidden]{display:none}
+.ag-horas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ag-hora{
+  position:relative;display:grid;place-items:center;height:50px;cursor:pointer;
+  border:1px solid var(--linha-forte);background:var(--branco);transition:var(--transicao);
+  font-family:var(--sans);font-size:1.0625rem;font-weight:600;color:var(--tinta);
+}
+.ag-hora input{position:absolute;opacity:0;width:0;height:0}
+.ag-hora:hover{border-color:var(--ouro-medio)}
+.ag-hora:has(input:checked){border-color:var(--ouro);background:var(--ouro-veu);box-shadow:inset 0 0 0 1px var(--ouro)}
+.ag-hora:has(input:focus-visible){outline:3px solid var(--ouro);outline-offset:3px}
+
+/* Botão escuro de avançar */
+.ag-continuar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:0 20px;
+  cursor:pointer;border:0;background:var(--tinta);color:var(--areia);
+  font-family:var(--sans);font-size:var(--t-controle);font-weight:600;transition:var(--transicao);
+}
+.ag-continuar:hover:not(:disabled),.ag-continuar:focus-visible{background:#000}
+.ag-continuar:disabled{background:var(--linha);color:var(--tinta-suave);cursor:default}
+.ag-continuar[aria-busy="true"]{opacity:.7;pointer-events:none}
+
+/* Etapa 2 */
+.ag-resumo{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:14px 16px;background:var(--areia);border-left:2px solid var(--ouro);
+  font-family:var(--sans);font-size:var(--t-controle);line-height:1.5;color:var(--tinta);
+}
+.ag-resumo strong,.ag-resumo span{display:block}
+.ag-resumo strong{font-weight:600}
+.ag-resumo__valor{font-size:var(--t-auxiliar);color:var(--tinta-suave)}
+.ag-voltar{
+  flex:none;padding:0;background:none;border:0;cursor:pointer;
+  font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;color:var(--ouro);
+  text-decoration:underline;text-underline-offset:3px;
+}
+.ag-campos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.agendar__form.ag p.campo__erro{font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;line-height:1.5;color:#9a3412}
+.agendar__form.ag p.ag-privacidade{font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.55;color:var(--tinta-suave)}
+
+/* Etapa 3 */
+.agendar__form.ag p.ag-feito{
+  padding:16px 18px;background:var(--ouro-veu);border-left:2px solid var(--ouro);
+  font-family:var(--sans);font-size:var(--t-controle);line-height:1.6;color:var(--tinta);
+}
+.ag-feito strong{display:block;font-size:1.125rem;font-weight:600;margin-bottom:4px}
+.ag-feito:focus{outline:none}
+
 @media (max-width:560px){
-  .chamada__acoes .btn{width:100%;justify-content:center}
+  .agendar__form.ag{padding:22px 18px}
+  .ag-tipo{min-height:56px;padding:8px 6px}
+  .ag-tipo__nome{font-size:.9375rem}
+  .ag-horas{grid-template-columns:repeat(3,1fr)}
+  .ag-campos{grid-template-columns:1fr}
+  .cal__mes{font-size:1.1875rem}
+  .cal__dia{height:42px}
 }

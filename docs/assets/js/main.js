@@ -1,4 +1,4 @@
-/* Interações do site: menu mobile, sombra do cabeçalho, revelação ao rolar e ano do rodapé. */
+/* Interações do site: menu mobile, sombra do cabeçalho, revelação ao rolar, agenda e ano do rodapé. */
 (function () {
   'use strict';
 
@@ -71,245 +71,286 @@
     });
   }
 
-  // Pedido de agendamento.
-  //
-  // Enquanto URL_PEDIDOS estiver vazio, o formulário abre o WhatsApp do
-  // consultório com a mensagem montada — o comportamento original.
-  // Preenchido com o endereço do Apps Script, o pedido passa a ser enviado
-  // na própria página: o paciente não sai do site, e a linha cai na planilha.
-  var ZAP_CONSULTORIO = '5511994558543';
-  var URL_PEDIDOS = 'https://script.google.com/macros/s/AKfycbxSHZ_BLCG5YI_p2uAcNdSiZL0P986g5ReeJ8A5hD8Tzs3jhOO9jnpNEZzr_Kp78AAU/exec';
+  // Agenda em etapas: tipo, dia e horário → dados → confirmação.
+  (function () {
+    // Endereço do Apps Script (agenda-google.gs), que termina em /exec.
+    var URL_AGENDA = 'https://script.google.com/macros/s/AKfycbzqA0jGW2CF5jFkGjdG0kw2Kw3RM51FUG87trDA1rddkFiWxcmXN3CyuFRYGLasDM23/exec';
+    var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    var SEMANA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+    var INICIAIS = ['D','S','T','Q','Q','S','S'];
 
-  // Dias de atendimento e seus horários. A consulta dura cerca de uma hora,
-  // então cada horário é um começo possível.
-  var ATENDIMENTO = {
-    2: { nome: 'Terça',  horas: ['14h', '15h', '16h', '17h', '18h', '19h'] },
-    4: { nome: 'Quinta', horas: ['15h', '16h', '17h', '18h', '19h'] }
-  };
+    // Nome e explicação de cada tipo. {valor} vira o preço que o programa informa.
+    var TIPOS = {
+      primeira:   { nome: 'Primeira consulta', info: 'Consulta particular: <strong>{valor}</strong>.' },
+      retorno:    { nome: 'Retorno', info: '<strong>Sem custo</strong> em até 30 dias após a última consulta paga, para mostrar exames e ajustar o tratamento. Depois desse prazo, escolha Seguimento.' },
+      seguimento: { nome: 'Seguimento', info: 'Para quem já é paciente: reavaliação dos sintomas, dos exames e do tratamento, quando a última consulta paga foi há mais de 30 dias. Consulta particular: <strong>{valor}</strong>.' }
+    };
 
-  // Datas em que NÃO há atendimento — feriados, férias, congressos.
-  // Formato AAAA-MM-DD. Mantenha atualizado: sem isto o site oferece
-  // alegremente um horário em que o consultório está fechado.
-  var BLOQUEIOS = ['2026-12-24', '2026-12-31'];
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('ag-form');
+    if (!form) { return; }
 
-  var QUANTOS_DIAS = 4;   // quantas datas oferecer adiante
-  var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho',
-               'agosto','setembro','outubro','novembro','dezembro'];
+    var etapa1 = $('ag-etapa1'), etapa2 = $('ag-etapa2'), etapa3 = $('ag-etapa3');
+    var cal = $('ag-cal'), grade = $('ag-cal-grade'), rotuloMes = $('ag-cal-mes');
+    var antes = $('ag-cal-antes'), depois = $('ag-cal-depois'), aviso = $('ag-aviso');
+    var blocoHoras = $('ag-horarios'), caixaHoras = $('ag-horas'), atalho = $('ag-atalho');
+    var continuar = $('ag-continuar'), erro = $('ag-erro'), enviar = $('ag-enviar');
 
-  function proximasDatas() {
-    var datas = [];
-    var d = new Date();
-    d.setHours(0, 0, 0, 0);
-    for (var i = 1; i <= 60 && datas.length < QUANTOS_DIAS; i++) {
-      d.setDate(d.getDate() + 1);
-      var dia = ATENDIMENTO[d.getDay()];
-      if (!dia) { continue; }
-      var iso = d.getFullYear() + '-' +
-                String(d.getMonth() + 1).padStart(2, '0') + '-' +
-                String(d.getDate()).padStart(2, '0');
-      if (BLOQUEIOS.indexOf(iso) !== -1) { continue; }
-      datas.push({ iso: iso, nome: dia.nome, horas: dia.horas,
-                   rotulo: dia.nome + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()] });
+    var agenda = null;       // resposta do Apps Script: { tipos: { primeira: { preco, dias } ... } }
+    var livres = {};         // 'AAAA-MM-DD' → [{ inicio, fim }] do tipo escolhido
+    var meses = [];          // [ano, mês] com algum dia livre
+    var mesAtual = 0;
+    var escolha = { data: null, hora: null };
+    var avisoPendente = '';
+
+    // ---------- textos ----------
+    function partes(iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+    function rotuloDia(iso) { var d = partes(iso); return SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
+    function maiuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+    function rotuloHora(h) { return h.replace(/^0/, '').replace(':00', 'h').replace(':', 'h'); }
+    function iso(a, m, d) { return a + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+    function tipoEscolhido() { return form.querySelector('input[name=tipo]:checked').value; }
+    function suave() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+    // '800,00' → 'R$ 800'; '0,00' → 'sem custo'
+    function valor(preco) {
+      if (!preco) { return ''; }
+      var n = Number(preco.replace(/\./g, '').replace(',', '.'));
+      if (!n) { return 'sem custo'; }
+      return 'R$ ' + (n % 1 ? preco : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
     }
-    return datas;
-  }
+    function precoDoTipo(t) { return agenda && agenda.tipos[t] ? valor(agenda.tipos[t].preco) : ''; }
 
-  function opcao(grupo, valor, titulo, detalhe, marcada) {
-    var l = document.createElement('label');
-    l.className = 'opcao';
-    l.innerHTML = '<input type="radio" name="' + grupo + '" value="' + valor + '"' +
-                  (marcada ? ' checked' : '') + '>' +
-                  '<span class="opcao__titulo"></span>' +
-                  (detalhe ? '<span class="opcao__detalhe"></span>' : '');
-    l.querySelector('.opcao__titulo').textContent = titulo;
-    if (detalhe) { l.querySelector('.opcao__detalhe').textContent = detalhe; }
-    return l;
-  }
+    function mostrarInfo() {
+      var t = tipoEscolhido(), v = precoDoTipo(t);
+      $('ag-tipo-info').innerHTML = TIPOS[t].info.replace('{valor}', v || 'consulte o consultório');
+    }
 
-  function montarHorarios() {
-    var caixaDias = document.getElementById('ag-dias');
-    var caixaHoras = document.getElementById('ag-horas');
-    if (!caixaDias) { return null; }
+    // ---------- calendário ----------
+    function desenharMes() {
+      grade.innerHTML = '';
+      INICIAIS.forEach(function (s) {
+        var c = document.createElement('span'); c.className = 'cal__sem'; c.textContent = s; c.setAttribute('aria-hidden', 'true');
+        grade.appendChild(c);
+      });
+      var hoje = new Date();
+      var ano = meses.length ? meses[mesAtual][0] : hoje.getFullYear();
+      var mes = meses.length ? meses[mesAtual][1] : hoje.getMonth();
+      rotuloMes.textContent = maiuscula(MESES[mes]) + ' de ' + ano;
+      var primeiro = new Date(ano, mes, 1).getDay();
+      var total = new Date(ano, mes + 1, 0).getDate();
+      for (var i = 0; i < primeiro; i++) { grade.appendChild(document.createElement('span')); }
+      for (var d = 1; d <= total; d++) {
+        var chave = iso(ano, mes, d);
+        var livre = !!livres[chave];
+        var b = document.createElement(livre ? 'button' : 'span');
+        b.className = 'cal__dia' + (livre ? ' cal__dia--livre' : '');
+        b.textContent = d;
+        if (livre) {
+          b.type = 'button';
+          b.dataset.data = chave;
+          b.setAttribute('aria-label', rotuloDia(chave) + ', com horário livre');
+          b.setAttribute('aria-pressed', chave === escolha.data ? 'true' : 'false');
+        } else {
+          b.setAttribute('aria-hidden', 'true');
+        }
+        grade.appendChild(b);
+      }
+      antes.disabled = !meses.length || mesAtual === 0;
+      depois.disabled = !meses.length || mesAtual === meses.length - 1;
+    }
 
-    var datas = proximasDatas();
+    grade.addEventListener('click', function (e) {
+      var b = e.target.closest('.cal__dia--livre');
+      if (b) { escolherDia(b.dataset.data); }
+    });
+    antes.addEventListener('click', function () { mesAtual--; desenharMes(); });
+    depois.addEventListener('click', function () { mesAtual++; desenharMes(); });
 
-    datas.forEach(function (dt, i) {
-      caixaDias.appendChild(opcao('dia', dt.iso, dt.rotulo, '', i === 0));
+    // ---------- horários ----------
+    function escolherDia(data) {
+      escolha = { data: data, hora: null };
+      var p = partes(data);
+      meses.forEach(function (m, i) { if (m[0] === p.getFullYear() && m[1] === p.getMonth()) { mesAtual = i; } });
+      desenharMes();
+      $('ag-horarios-titulo').textContent = 'Horários de ' + rotuloDia(data);
+      caixaHoras.innerHTML = '';
+      livres[data].forEach(function (h) {
+        var l = document.createElement('label');
+        l.className = 'ag-hora';
+        l.innerHTML = '<input type="radio" name="hora"><span></span>';
+        l.querySelector('input').value = h.inicio;
+        l.querySelector('span').textContent = rotuloHora(h.inicio);
+        caixaHoras.appendChild(l);
+      });
+      blocoHoras.hidden = false;
+      continuar.disabled = true;
+    }
+
+    caixaHoras.addEventListener('change', function (e) { escolha.hora = e.target.value; continuar.disabled = false; });
+
+    // ---------- etapas ----------
+    function irPara(n) {
+      etapa1.hidden = n !== 1; etapa2.hidden = n !== 2; etapa3.hidden = n !== 3;
+      erro.hidden = true;
+      var alvo = n === 1 ? etapa1 : n === 2 ? etapa2 : etapa3;
+      var topo = form.getBoundingClientRect().top;
+      if (topo < 0) { form.scrollIntoView({ behavior: suave(), block: 'start' }); }
+      if (n === 2) { setTimeout(function () { $('ag-nome').focus({ preventScroll: true }); }, 50); }
+      if (n === 3) { $('ag-feito').focus({ preventScroll: true }); }
+      return alvo;
+    }
+
+    continuar.addEventListener('click', function () {
+      if (!escolha.data || !escolha.hora) { return; }
+      var t = tipoEscolhido();
+      $('ag-resumo-tipo').textContent = TIPOS[t].nome;
+      $('ag-resumo-quando').textContent = maiuscula(rotuloDia(escolha.data)) + ', às ' + rotuloHora(escolha.hora);
+      var v = precoDoTipo(t);
+      $('ag-resumo-valor').textContent = v ? (v === 'sem custo' ? 'Sem custo' : 'Consulta particular: ' + v) : '';
+      irPara(2);
+    });
+    $('ag-voltar').addEventListener('click', function () { irPara(1); });
+
+    // ---------- carregar a agenda ----------
+    function carregar(forcar) {
+      escolha = { data: null, hora: null };
+      blocoHoras.hidden = true; atalho.hidden = true; aviso.hidden = true; continuar.disabled = true;
+      cal.hidden = false;
+      if (agenda && !forcar) { montar(); return; }
+      livres = {}; meses = []; mesAtual = 0;
+      cal.classList.add('cal--carregando'); cal.setAttribute('aria-busy', 'true');
+      desenharMes();
+      if (!URL_AGENDA) { falhar(); return; }
+      fetch(URL_AGENDA).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r || !r.ok || !r.tipos) { throw new Error('agenda'); }
+        agenda = r;
+        montar();
+      })['catch'](falhar);
+    }
+
+    function falhar() {
+      cal.hidden = true;
+      aviso.innerHTML = 'Não consegui carregar os horários agora. Recarregue a página ou fale pelo WhatsApp.';
+      aviso.hidden = false;
+    }
+
+    function montar() {
+      mostrarInfo();
+      cal.classList.remove('cal--carregando'); cal.removeAttribute('aria-busy');
+      var dados = agenda.tipos[tipoEscolhido()] || { dias: [] };
+      livres = {}; meses = []; mesAtual = 0;
+      dados.dias.forEach(function (d) {
+        livres[d.data] = d.horas;
+        var p = partes(d.data);
+        if (!meses.some(function (m) { return m[0] === p.getFullYear() && m[1] === p.getMonth(); })) { meses.push([p.getFullYear(), p.getMonth()]); }
+      });
+      if (!meses.length) {
+        cal.hidden = true;
+        aviso.textContent = 'Não há horários livres nas próximas semanas. Fale pelo WhatsApp para entrar na lista de espera.';
+        aviso.hidden = false;
+        return;
+      }
+      var primeiro = dados.dias[0];
+      var pd = partes(primeiro.data);
+      atalho.textContent = 'Próximo livre: ' + SEMANA[pd.getDay()] + ', ' + pd.getDate() + '/' + (pd.getMonth() + 1) + ', às ' + rotuloHora(primeiro.horas[0].inicio) + ' →';
+      atalho.hidden = false;
+      escolherDia(primeiro.data);
+      if (avisoPendente) { aviso.textContent = avisoPendente; aviso.hidden = false; avisoPendente = ''; }
+    }
+
+    // Atalho: escolhe de uma vez o primeiro dia e o primeiro horário livres.
+    atalho.addEventListener('click', function () {
+      var dias = agenda.tipos[tipoEscolhido()].dias;
+      escolherDia(dias[0].data);
+      var r = caixaHoras.querySelector('input');
+      r.checked = true; escolha.hora = r.value; continuar.disabled = false;
+      continuar.focus();
     });
 
-    var desenharHoras = function (animar) {
-      var escolhido = caixaDias.querySelector('input:checked').value;
-      caixaHoras.innerHTML = '';
-      var titulo = document.getElementById('ag-painel-titulo');
-      var dt = datas.filter(function (x) { return x.iso === escolhido; })[0];
-      titulo.textContent = 'Horários de ' + dt.rotulo.toLowerCase();
-      dt.horas.forEach(function (h) { caixaHoras.appendChild(opcao('hora', h, h, '', false)); });
-      if (animar) {
-        var painel = document.getElementById('ag-painel');
-        painel.classList.remove('painel--trocou');
-        void painel.offsetWidth;          // reinicia a animação
-        painel.classList.add('painel--trocou');
-      }
-    };
+    form.addEventListener('change', function (e) { if (e.target.name === 'tipo') { carregar(false); } });
 
-    caixaDias.addEventListener('change', function () { desenharHoras(true); });
-    desenharHoras(false);
+    // ---------- máscaras: 11973203905 → (11) 97320-3905; 05031990 → 05/03/1990 ----------
+    var celular = $('ag-celular'), nascimento = $('ag-nascimento');
+    celular.addEventListener('input', function () {
+      var d = celular.value.replace(/\D/g, '').slice(0, 11);
+      var f = d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+      if (d.length > 6) { f = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4); }
+      celular.value = f;
+    });
+    nascimento.addEventListener('input', function () {
+      var d = nascimento.value.replace(/\D/g, '').slice(0, 8);
+      nascimento.value = d.length > 4 ? d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4)
+                       : d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+    });
 
-    return function escolha() {
-      var dia = caixaDias.querySelector('input:checked');
-      var hora = caixaHoras.querySelector('input:checked');
-      if (!hora) { return null; }
-      var dt = datas.filter(function (x) { return x.iso === dia.value; })[0];
-      return { dataISO: dt.iso, data: dt.rotulo, hora: hora.value };
-    };
-  }
-
-  // Telefone escrito como no Brasil, enquanto a pessoa digita:
-  // 11973203905 vira (11) 97320-3905, e 1133821525 vira (11) 3382-1525.
-  function formatarTelefone(valor) {
-    var d = valor.replace(/\D/g, '');
-    // colado com o código do país — 5511973203905
-    if (d.length > 11 && d.slice(0, 2) === '55') { d = d.slice(2); }
-    d = d.slice(0, 11);
-    if (!d) { return ''; }
-    if (d.length <= 2) { return '(' + d; }
-    var resto = d.slice(2);
-    if (!resto) { return '(' + d.slice(0, 2) + ') '; }
-    if (resto.length <= 4) { return '(' + d.slice(0, 2) + ') ' + resto; }
-    // nove dígitos é celular; oito, fixo
-    var corte = resto.length > 8 ? 5 : 4;
-    return '(' + d.slice(0, 2) + ') ' + resto.slice(0, corte) + '-' + resto.slice(corte);
-  }
-
-  // Reescrever o campo joga o cursor para o fim. Para quem edita no meio,
-  // o cursor é devolvido depois da mesma quantidade de dígitos que tinha antes.
-  function aplicarMascara(campo) {
-    var digitosAntes = campo.value.slice(0, campo.selectionStart).replace(/\D/g, '').length;
-    var formatado = formatarTelefone(campo.value);
-    if (formatado === campo.value) { return; }
-    campo.value = formatado;
-    var pos = 0, contados = 0;
-    while (pos < formatado.length && contados < digitosAntes) {
-      if (/\d/.test(formatado[pos])) { contados++; }
-      pos++;
-    }
-    // não gruda no separador que vem logo depois do dígito
-    while (pos < formatado.length && !/[\d]/.test(formatado[pos]) && contados === digitosAntes) { pos++; }
-    campo.setSelectionRange(pos, pos);
-  }
-
-  var form = document.getElementById('form-agendar');
-  if (form) {
-    var escolhaHorario = montarHorarios();
-    var erro = document.getElementById('ag-erro');
-    var feito = document.getElementById('ag-feito');
-    var botao = form.querySelector('.agendar__enviar');
-    var rotulo = form.querySelector('[data-rotulo-envio]');
-    var alternativa = document.getElementById('ag-alternativa');
-    var naPagina = URL_PEDIDOS !== '';
-
-    if (naPagina) {
-      rotulo.textContent = 'Enviar pedido';
-      botao.querySelector('svg').remove();
-      alternativa.hidden = false;
-      document.getElementById('ag-intro').textContent =
-        'O pedido chega direto ao consultório, e o contato é feito para confirmar a data e o horário disponíveis.';
-      document.getElementById('ag-nota').innerHTML =
-        'Este formulário envia um <strong>pedido</strong>, não confirma horário. A equipe entra em contato para confirmar, e a consulta é reconfirmada <strong>na véspera</strong>.';
+    function nascimentoISO() {
+      var m = nascimento.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!m) { return null; }
+      var d = new Date(+m[3], +m[2] - 1, +m[1]);
+      if (d.getDate() !== +m[1] || d.getMonth() !== +m[2] - 1 || d > new Date() || +m[3] < 1900) { return null; }
+      return m[3] + '-' + m[2] + '-' + m[1];
     }
 
-    var mostrarErro = function (texto, campo) {
-      erro.textContent = texto;
-      erro.hidden = false;
+    function mostrarErro(texto, campo) {
+      erro.textContent = texto; erro.hidden = false;
       if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
-    };
+    }
 
-    var limpar = function () {
-      erro.hidden = true; erro.textContent = '';
+    // ---------- envio ----------
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (etapa2.hidden) { return; }
+      erro.hidden = true;
       form.querySelectorAll('[aria-invalid]').forEach(function (c) { c.removeAttribute('aria-invalid'); });
-    };
 
-    var campoTel = document.getElementById('ag-tel');
-    campoTel.addEventListener('input', function () { aplicarMascara(campoTel); });
+      var nome = $('ag-nome'), email = $('ag-email');
+      if (nome.value.trim().split(/\s+/).length < 2) { return mostrarErro('Escreva o nome completo.', nome); }
+      if (!nascimentoISO()) { return mostrarErro('Confira a data de nascimento (dia/mês/ano).', nascimento); }
+      if (!/^\d{10,11}$/.test(celular.value.replace(/\D/g, ''))) { return mostrarErro('Confira o celular, com DDD.', celular); }
+      if (!/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(email.value.trim())) { return mostrarErro('Confira o e-mail.', email); }
 
-    form.addEventListener('input', limpar);
+      var tipo = tipoEscolhido();
+      var quando = $('ag-resumo-quando').textContent;
+      var rotulo = enviar.querySelector('span');
+      enviar.setAttribute('aria-busy', 'true');
+      rotulo.textContent = 'Marcando…';
+      var pronto = function () { enviar.removeAttribute('aria-busy'); rotulo.textContent = 'Confirmar agendamento'; };
 
-    var coletar = function () {
-      var nome = document.getElementById('ag-nome');
-      var tel = document.getElementById('ag-tel');
-
-      if (nome.value.trim().length < 3) {
-        mostrarErro('Por favor, informe o seu nome completo.', nome); return null;
-      }
-      // 10 dígitos (fixo com DDD) ou 11 (celular com DDD)
-      var digitos = tel.value.replace(/\D/g, '');
-      if (digitos.length < 10 || digitos.length > 11) {
-        mostrarErro('Informe um telefone com DDD — 10 ou 11 dígitos.', tel); return null;
-      }
-      var quando = escolhaHorario();
-      if (!quando) {
-        mostrarErro('Escolha um horário.');
-        return null;
-      }
-      return {
-        nome: nome.value.trim(),
-        telefone: tel.value.trim(),
-        tipo: document.getElementById('ag-tipo').value,
-        dataISO: quando.dataISO,
-        data: quando.data,
-        hora: quando.hora,
-        origem: document.getElementById('ag-origem').value,
-        website: document.getElementById('ag-site').value
-      };
-    };
-
-    var abrirZap = function (d) {
-      var texto = [
-        'Olá! Gostaria de agendar uma consulta.', '',
-        'Nome: ' + d.nome,
-        'Telefone: ' + d.telefone,
-        'Tipo: ' + d.tipo,
-        'Horário desejado: ' + d.data + ', às ' + d.hora, '',
-        'Pedido enviado pelo site caiowandenkolk.com.br'
-      ].join('\n');
-      var url = 'https://wa.me/' + ZAP_CONSULTORIO + '?text=' + encodeURIComponent(texto);
-      if (!window.open(url, '_blank', 'noopener')) { window.location.href = url; }
-    };
-
-    form.addEventListener('submit', function (evento) {
-      evento.preventDefault();
-      limpar();
-      var dados = coletar();
-      if (!dados) { return; }
-
-      if (!naPagina) { abrirZap(dados); return; }
-
-      botao.setAttribute('aria-busy', 'true');
-      rotulo.textContent = 'Enviando…';
-
-      // text/plain evita a requisição de verificação prévia, que o Apps Script não responde
-      fetch(URL_PEDIDOS, {
+      // text/plain evita a verificação prévia, que o Apps Script não responde.
+      fetch(URL_AGENDA, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(dados)
-      }).then(function (r) {
-        return r.json();
-      }).then(function (resposta) {
-        if (!resposta || !resposta.ok) { throw new Error('recusado'); }
-        form.querySelectorAll('.campo, .agendar__enviar').forEach(function (e) { e.hidden = true; });
-        feito.innerHTML = '<strong>Pedido enviado.</strong>Você receberá o contato pelo telefone informado. Se o horário escolhido já estiver ocupado, oferecemos outras opções — e a consulta é confirmada com 24 horas de antecedência.';
-        feito.hidden = false;
-        feito.setAttribute('tabindex', '-1');
-        feito.focus({ preventScroll: true });
-        var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        feito.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'center' });
+        body: JSON.stringify({
+          tipo: tipo, data: escolha.data, hora: escolha.hora,
+          nome: nome.value.trim(), nascimento: nascimentoISO(),
+          celular: celular.value, email: email.value.trim(),
+          website: $('ag-site').value
+        })
+      }).then(function (r) { return r.json(); }).then(function (r) {
+        pronto();
+        if (r && r.ok) {
+          var feito = $('ag-feito');
+          feito.innerHTML = '<strong>' + TIPOS[tipo].nome + '</strong>';
+          feito.appendChild(document.createTextNode(quando +
+            ', na Av. Paulista, 1048 — 18º andar. Mandamos a confirmação para o seu e-mail e um lembrete na véspera. Se precisar remarcar, fale pelo WhatsApp.'));
+          irPara(3);
+          return;
+        }
+        if (r && r.erro === 'ocupado') {
+          avisoPendente = 'Esse horário acabou de ser ocupado. Escolha outro, por favor.';
+          irPara(1); carregar(true);
+          return;
+        }
+        if (r && r.erro === 'dados') { return mostrarErro('Confira os dados: nome completo, data de nascimento, celular com DDD e e-mail.'); }
+        mostrarErro('Não consegui marcar agora. Tente de novo ou fale pelo WhatsApp. (código: ' + ((r && r.erro) || 'sem resposta') + ')');
       })['catch'](function () {
-        botao.removeAttribute('aria-busy');
-        rotulo.textContent = 'Enviar pedido';
-        mostrarErro('Não consegui enviar agora. Tente novamente ou fale pelo WhatsApp, no link abaixo.');
+        pronto();
+        mostrarErro('Não consegui marcar agora. Tente de novo ou fale pelo WhatsApp. (código: conexão)');
       });
     });
-  }
+
+    carregar(true);
+  })();
 
   // Ano corrente no rodapé
   var ano = document.querySelector('[data-ano]');

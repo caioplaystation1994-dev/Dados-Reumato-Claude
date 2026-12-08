@@ -27,7 +27,7 @@ docs/
     ├── css/style.css             Estilos — paleta e tipografia no :root
     ├── css/fonts.css             Os quatro @font-face
     ├── fonts/*.woff2             Fontes hospedadas aqui, não no Google
-    ├── js/main.js                Menu, revelação ao rolar, voltar ao topo
+    ├── js/main.js                Menu, revelação ao rolar, voltar ao topo, agenda
     └── img/                      Retratos, capa social e ícones
 ```
 
@@ -448,49 +448,75 @@ levado para o laudo principal antes de a cópia sair do ar.
 
 ## 9. Agendamento pelo site
 
-**Desde 7 de dezembro de 2026, o agendamento é feito na agenda online da
-Clinovi.** A seção `#agendar` do `docs/index.html` tem dois botões: "Ver
-horários e agendar", que abre
-`https://sites.clinovi.com.br/_api/embed?s=caiowandenkolk.com.br` **em outra
-aba**, e "Falar pelo WhatsApp". Abaixo, o preço da primeira consulta
-particular (R$ 800,00, o mesmo que a agenda da Clinovi mostra) e o telefone
-fixo. A consulta marcada ali entra direto na agenda do consultório.
+**Desde 8 de dezembro de 2026, o paciente marca a consulta no próprio site,
+e a agenda é um Google Agenda do consultório.** A Clinovi não participa mais
+do agendamento (o histórico está na seção 10).
 
-**Por que em outra aba e não dentro do site:** o servidor da Clinovi envia
-`Content-Security-Policy: frame-ancestors 'none'` e `X-Frame-Options:
-SAMEORIGIN`, que proíbem a agenda de aparecer dentro de qualquer outro site.
-O código de `iframe` que a Clinovi mandou fica em branco em qualquer
-navegador. Foi pedido a eles que liberem o domínio (seção 10). Se liberarem,
-a versão já desenhada é uma janela em tela cheia sobre o site — o `iframe` de
-320 px que eles sugerem é baixo demais para o formulário deles, que tem cerca
-de 970 px. O código dessa janela está no commit `55c75ca`
-(`docs/teste-agenda/index.html`, apagada no commit seguinte).
+### Como funciona
 
-Quanto às cores: a agenda é uma página da Clinovi, e o site não consegue
-mudar o visual dela nem de dentro de um `iframe`. Ela abre com quatro listas
-soltas e exige escolher a unidade primeiro; os pedidos de ajuste foram
-feitos à Clinovi.
+- A seção `#agendar` do `docs/index.html` tem uma tela em três etapas: tipo
+  de consulta, dia e horário (calendário); dados do paciente; confirmação.
+  O código está em `docs/assets/js/main.js` (bloco "Agenda em etapas") e o
+  visual no fim de `docs/assets/css/style.css`.
+- Os horários livres e a marcação vêm de um **Apps Script**,
+  `agenda-google.gs` na raiz deste repositório, instalado como projeto
+  **"Agenda do site"** em script.google.com, na conta Google do consultório.
+  O endereço publicado (termina em `/exec`) está em `URL_AGENDA`, no início
+  do bloco da agenda em `main.js`.
+- O script usa a agenda **"Consultório — Agendamentos"**, que ele mesmo criou
+  nessa conta. Os horários de atendimento são fixos no script (`GRADE`:
+  terça 14h–20h, quinta 15h–20h, consultas de 1 hora). O site mostra as
+  próximas 8 semanas (`SEMANAS`) e não aceita marcar com menos de 4 horas de
+  antecedência (`ANTECEDENCIA_HORAS`).
+- **Qualquer evento nessa agenda tira o horário do site** em até 1 minuto:
+  consulta marcada pelo site, consulta marcada por telefone, férias,
+  congresso, feriado. Para liberar, basta apagar o evento. Compromissos em
+  outras agendas da conta **não** bloqueiam.
+- Ao marcar, o script cria o evento (título "Tipo — Nome", com nascimento,
+  celular e e-mail na descrição), manda a confirmação ao paciente e um aviso
+  para `contato@caiowandenkolk.com.br`. Todo dia às 9h, manda um lembrete a
+  quem tem consulta no dia seguinte (só para consultas marcadas pelo site e
+  que ainda existem na agenda). Os e-mails saem da conta do consultório; as
+  respostas vão para o `contato`.
+- Tipos e preços ficam em `TIPOS` no script: Primeira consulta (R$ 800),
+  Retorno (sem custo em até 30 dias da última consulta paga) e Seguimento
+  (R$ 800, quando já passaram mais de 30 dias). As explicações que o paciente
+  lê ficam em `TIPOS` no `main.js`.
+- Os feriados nacionais e de São Paulo, mais as vésperas de Natal e Ano
+  Novo, foram lançados na agenda como eventos de dia inteiro **até o fim de
+  2027** (lista `FERIADOS` no script). Para atender num deles, apague o
+  evento.
 
-### O formulário antigo — fora da página, código mantido
+**Dados de saúde (LGPD):** nome, nascimento, celular e e-mail ficam só nos
+eventos da agenda, na conta do consultório — que deve ter verificação em duas
+etapas, e a agenda só deve ser compartilhada com a equipe. O site não guarda
+nada; o texto sob o formulário diz isso ao paciente.
 
-De 4 a 7 de dezembro de 2026, a seção `#agendar` tinha um formulário de
-**pedido** de agendamento, que enviava para um Apps Script vinculado a uma
-planilha do Google do consultório. Saiu da página, mas o código ficou, como
-plano B: o script está em `planilha-pedidos.gs`, na raiz; o bloco em
-`docs/assets/js/main.js` só roda se existir `#form-agendar` na página; o HTML
-do formulário está no commit `7dfcc13`. Com `URL_PEDIDOS` vazio, ele abre o
-WhatsApp com a mensagem montada, em vez de gravar na planilha. `BLOQUEIOS`
-(dias sem atendimento) só importa se ele voltar — a agenda da Clinovi já
-sabe dos feriados.
+### Ao alterar o script
 
-A planilha tem duas abas: `Pedidos`, com nome e telefone, de uso interno, e
-`Estatísticas`, sem dado pessoal. Nenhum campo de queixa ou sintoma: é dado
-de saúde e não deve trafegar por formulário público.
+Editar em script.google.com, salvar e ir em *Implantar → Gerenciar
+implantações → lápis → Versão: Nova versão → Implantar*. **Criar uma
+implantação nova muda o endereço**, e aí `URL_AGENDA` no `main.js` precisa
+mudar junto. A função `instalar` pode ser rodada de novo sem duplicar nada
+(recria o lembrete diário e completa os feriados que faltarem).
+`testarConsulta` mostra os dias livres sem marcar nada.
 
-**Ao alterar o script:** a mudança não entra no ar sozinha. É preciso ir em
-*Implantar → Gerenciar implantações*, editar a implantação existente e
-publicar uma nova versão. Criar uma implantação nova gera outro endereço, e
-aí `URL_PEDIDOS` precisa mudar junto.
+### Por que não a Clinovi
+
+Em 7 de dezembro a Clinovi autorizou por escrito o uso dos endereços da
+agenda online dela, e uma primeira versão desta mesma tela funcionou ligada à
+Clinovi por um Apps Script intermediário. Foi abandonada no dia seguinte:
+cada consulta à Clinovi levava de 12 segundos a mais de 1 minuto (marcar
+exigia duas, então o paciente esperava até meio minuto no botão), e o tipo
+Seguimento nunca apareceu na agenda online deles ("Não foram localizados
+dias"), nem na página da própria Clinovi. O código dessa versão
+(`agenda-clinovi.gs` e a página de teste) está no commit `d2a7bc5`.
+
+Antes disso, de 4 a 7 de dezembro, a seção tinha um formulário de **pedido**
+de agendamento gravado numa planilha (`planilha-pedidos.gs`, removido; o
+formulário está no commit `7dfcc13`) e, em 7 de dezembro, um botão que abria
+a agenda da Clinovi em outra aba — ela não pode aparecer dentro de outro
+site (`frame-ancestors 'none'`).
 
 ---
 
@@ -562,15 +588,24 @@ cabeçalhos CORS: o navegador do paciente não consegue chamá-los a partir do
 site, então uma versão própria teria de passar por um Apps Script
 intermediário. Não usar sem a autorização por escrito.
 
+**Desfecho.** Em 7 de dezembro a Clinovi autorizou por escrito a tela
+própria (item 3), comprometendo-se a avisar antes de mudar os endereços, e
+recusou liberar o `iframe` (item 1). A tela própria ligada à Clinovi
+funcionou, mas era lenta demais e o tipo Seguimento não aparecia; em 8 de
+dezembro o agendamento passou para o Google Agenda do consultório (seção 9).
+
 ---
 
 ## 11. Pendências em aberto
 
-O agendamento é feito pela agenda online da Clinovi, aberta em outra aba,
-**desde 7 de dezembro de 2026** (seção 9).
+O agendamento é feito no próprio site, com o Google Agenda do consultório,
+**desde 8 de dezembro de 2026** (seção 9).
 
-
-- [ ] Acompanhar a resposta da Clinovi à mensagem de 07/12: liberação do `iframe`, cores, unidade já escolhida, autorização dos endereços, preço do retorno (seção 10)
+- [ ] Lançar na agenda "Consultório — Agendamentos" as consultas já marcadas na Clinovi, antes de divulgar (seção 9)
+- [ ] A equipe passa a marcar as consultas por telefone nessa mesma agenda (seção 9)
+- [ ] Apagar o acionador e o projeto antigo do Apps Script ligado à Clinovi, e o projeto de teste "Agenda consultório" (seção 9)
+- [ ] Confirmar a verificação em duas etapas da conta Google do consultório (seção 9)
+- [ ] Em dezembro de 2027, acrescentar os feriados de 2028 em `FERIADOS` e rodar `instalar` (seção 9)
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
 - [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)

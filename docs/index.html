@@ -400,23 +400,114 @@
   </section>
 
   <!-- ============ AGENDAMENTO ============ -->
-  <!-- O agendamento é feito na agenda online da Clinovi, que abre em outra aba:
-       a Clinovi não permite que a agenda apareça dentro de outro site. O
-       formulário antigo (pedido pela planilha/WhatsApp) saiu da página; o
-       código dele continua em main.js e só roda se o #form-agendar voltar. -->
+  <!-- Agendamento: tela própria em três etapas (tipo, dia e horário; dados;
+       confirmação). Os horários livres e a marcação vêm do Apps Script
+       agenda-google.gs, que usa o Google Agenda do consultório. O código está
+       em main.js e o visual em style.css ("Agenda em etapas"). -->
   <section class="secao" id="agendar">
     <div class="container">
-      <div class="chamada revelar">
-        <h2>Vamos avaliar o seu caso</h2>
-        <p>Escolha o dia e o horário na agenda online do consultório. A consulta fica marcada na hora e é reconfirmada na véspera.</p>
-        <div class="chamada__acoes">
-          <a class="btn btn--verde" href="https://sites.clinovi.com.br/_api/embed?s=caiowandenkolk.com.br" target="_blank" rel="noopener">Ver horários e agendar</a>
-          <a class="btn btn--contorno" href="https://wa.me/5511994558543" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.8-5.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.1l-.7 1c-.1.2-.3.2-.5.1-1.1-.5-2-1.1-2.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.1-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 1.7.7 2.4.8 3.2.7.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4Z"/></svg>
-            Falar pelo WhatsApp
-          </a>
+      <div class="chamada chamada--agendar revelar">
+      <div class="agendar">
+        <div class="agendar__texto">
+          <h2>Vamos avaliar o seu caso</h2>
+          <p>Escolha o dia e o horário entre os que estão livres na agenda do consultório. A consulta fica marcada na hora.</p>
+          <p class="agendar__nota">Você recebe a confirmação por e-mail na hora e um lembrete <strong>na véspera</strong>. Atendimento particular.</p>
+
+          <div class="agendar__alternativa">
+            <span class="ou"><span>ou, se preferir conversar</span></span>
+            <a class="btn agendar__zap" href="https://wa.me/5511994558543" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.8-5.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.1l-.7 1c-.1.2-.3.2-.5.1-1.1-.5-2-1.1-2.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.1-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 1.7.7 2.4.8 3.2.7.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4Z"/></svg>
+              Falar pelo WhatsApp
+            </a>
+            <p class="agendar__ligar">ou ligue para <a href="tel:+551133821525">(11) 3382-1525</a></p>
+          </div>
         </div>
-        <p class="chamada__detalhe">Primeira consulta particular: R$ 800,00. A agenda abre na página da Clinovi, onde fica o consultório.<br>Prefere telefone? Ligue para <a href="tel:+551133821525">(11) 3382-1525</a>.</p>
+
+        <form class="agendar__form ag" id="ag-form" novalidate>
+
+          <!-- Etapa 1: tipo, dia e horário -->
+          <div class="ag-etapa" id="ag-etapa1">
+            <p class="ag-passo">Etapa 1 de 2 · Dia e horário</p>
+
+            <fieldset class="ag-tipos">
+              <legend class="sr">Tipo de consulta</legend>
+              <label class="ag-tipo"><input type="radio" name="tipo" value="primeira" checked><span class="ag-tipo__nome">Primeira consulta</span></label>
+              <label class="ag-tipo"><input type="radio" name="tipo" value="retorno"><span class="ag-tipo__nome">Retorno</span></label>
+              <label class="ag-tipo"><input type="radio" name="tipo" value="seguimento"><span class="ag-tipo__nome">Seguimento</span></label>
+            </fieldset>
+            <p class="ag-tipo-info" id="ag-tipo-info" aria-live="polite"></p>
+
+            <div class="ag-rotulo">
+              <span id="ag-rotulo-data">Escolha uma data</span>
+              <button class="ag-atalho" type="button" id="ag-atalho" hidden></button>
+            </div>
+            <div class="cal cal--carregando" id="ag-cal" aria-busy="true" aria-labelledby="ag-rotulo-data">
+              <div class="cal__topo">
+                <button class="cal__seta" type="button" id="ag-cal-antes" aria-label="Mês anterior" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <span class="cal__mes" id="ag-cal-mes" aria-live="polite">&nbsp;</span>
+                <button class="cal__seta" type="button" id="ag-cal-depois" aria-label="Próximo mês" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+              <div class="cal__grade" id="ag-cal-grade"></div>
+            </div>
+            <p class="ag-aviso" id="ag-aviso" role="status" hidden></p>
+
+            <div id="ag-horarios" hidden>
+              <p class="ag-rotulo" id="ag-horarios-titulo">Horários</p>
+              <div class="ag-horas" id="ag-horas" role="radiogroup" aria-labelledby="ag-horarios-titulo"></div>
+            </div>
+
+            <button class="ag-continuar" type="button" id="ag-continuar" disabled>
+              <span>Continuar com este horário</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Etapa 2: dados do paciente -->
+          <div class="ag-etapa" id="ag-etapa2" hidden>
+            <p class="ag-passo">Etapa 2 de 2 · Seus dados</p>
+            <div class="ag-resumo">
+              <div>
+                <strong id="ag-resumo-tipo"></strong>
+                <span id="ag-resumo-quando"></span>
+                <span class="ag-resumo__valor" id="ag-resumo-valor"></span>
+              </div>
+              <button class="ag-voltar" type="button" id="ag-voltar">← Trocar</button>
+            </div>
+
+            <div class="ag-campos">
+              <div class="campo campo--largo">
+                <label for="ag-nome">Nome completo</label>
+                <input type="text" id="ag-nome" autocomplete="name" autocapitalize="words" spellcheck="false" required>
+              </div>
+              <div class="campo">
+                <label for="ag-nascimento">Data de nascimento</label>
+                <input type="text" id="ag-nascimento" autocomplete="bday" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required>
+              </div>
+              <div class="campo">
+                <label for="ag-celular">Celular com DDD</label>
+                <input type="tel" id="ag-celular" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required>
+              </div>
+              <div class="campo campo--largo">
+                <label for="ag-email">E-mail</label>
+                <input type="email" id="ag-email" autocomplete="email" spellcheck="false" required>
+              </div>
+              <div class="armadilha" aria-hidden="true">
+                <label for="ag-site">Não preencha este campo</label>
+                <input type="text" id="ag-site" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+
+            <p class="campo__erro" id="ag-erro" role="alert" hidden></p>
+            <button class="ag-continuar" type="submit" id="ag-enviar"><span>Confirmar agendamento</span><span aria-hidden="true">→</span></button>
+            <p class="ag-privacidade">Seus dados ficam só na agenda do consultório, para marcar a consulta e mandar a confirmação e o lembrete.</p>
+          </div>
+
+          <!-- Etapa 3: confirmação -->
+          <div class="ag-etapa" id="ag-etapa3" hidden>
+            <p class="ag-passo">Consulta marcada</p>
+            <p class="ag-feito" id="ag-feito" role="status" tabindex="-1"></p>
+          </div>
+        </form>
+      </div>
       </div>
     </div>
   </section>
