@@ -278,7 +278,7 @@ Ela leva `noindex, follow`, que continua transmitindo autoridade para o site.
 
 ---
 
-## 5. Google — PENDENTE
+## 5. Google
 
 ### Search Console
 
@@ -325,6 +325,9 @@ busca, usar *Remover conteúdo desatualizado*
 (`search.google.com/search-console/remove-outdated-content`).
 
 ### Perfil da Empresa no Google
+
+**Criado em dezembro de 2026.** Em 08/12 já aparecia no Google Maps como
+"Dr. Caio Wandenkolk", com o botão de avaliar e sem avaliações.
 
 É o que gera a estrela, o painel lateral e o link de avaliação. É separado do
 site e gratuito. Os dados precisam bater **exatamente** com os do site e com o
@@ -647,7 +650,7 @@ O agendamento é feito no próprio site, com o Google Agenda do consultório,
 - [x] Confirmar a resposta do suporte do GitHub ao pedido de limpeza de 08/12 e testar se os commits antigos ainda abrem — resolvido em 08/12 (seção 12)
 - [x] Conferir no Registro.br quem consta como contato administrativo do domínio — resolvido em 08/12 (seção 10)
 - [x] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço — resolvido em 08/12 (seção 5)
-- [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)
+- [x] Criar e verificar o Perfil da Empresa no Google — resolvido em 08/12 (seção 5)
 - [x] Conferir a resposta do Dr. Consulta ao pedido de exclusão de 07/12; reenviar se não houver até 21/12 — resolvido em 08/12 (seção 5)
 - [x] Conferir os dados do perfil da Rede D'Or (Hospital Bartira?) antes de declará-lo no `sameAs` — resolvido em 08/12 (seção 5)
 - [x] Colocar o site no campo "Home page" do Lattes — resolvido em 08/12 (seção 5)
