@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Opções visuais da agenda</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  body{background:var(--areia);padding:40px}
+  .mural{display:grid;grid-template-columns:repeat(auto-fill,460px);gap:40px;justify-content:center}
+  .opcao-vis{display:flex;flex-direction:column;gap:12px}
+  .opcao-vis h3{margin:0;font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--tinta)}
+  .opcao-vis h3 span{color:var(--ouro);margin-right:6px}
+  .opcao-vis p.desc{margin:0;font-family:var(--sans);font-size:.875rem;color:var(--tinta-suave);line-height:1.45;min-height:40px}
+
+  /* ===== base comum ===== */
+  .card{font-family:var(--sans);color:var(--tinta);background:var(--branco);padding:28px;display:flex;flex-direction:column;gap:18px}
+  .card button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .tit{font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:-8px}
+  .tipos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tipos button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:600;text-align:left}
+  .tipos small{font-size:.875rem;font-weight:400;color:var(--tinta-suave)}
+  .atalho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+  .atalho span{font-size:.75rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ouro)}
+  .atalho b{font-weight:600}
+  .topo{display:flex;align-items:center;justify-content:space-between}
+  .topo b{font-family:var(--serif);font-size:1.1875rem;font-weight:600}
+  .seta{width:36px;height:36px;display:grid!important;place-items:center;font-size:1.25rem!important;color:var(--tinta)}
+  .seta.off{opacity:.3}
+  .grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+  .sem{font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);text-align:center;padding-bottom:4px}
+  .d{display:grid;place-items:center;height:40px;font-size:.9375rem;color:#b3ab9e}
+  .d.l{color:var(--tinta);font-weight:600;cursor:pointer}
+  .horas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .horas button{height:42px;font-weight:600}
+
+  /* 1 — Cartão leve: sem moldura no calendário, livres com fundo bege, escolhido em ouro */
+  .v1 .tipos button{padding:11px 14px;border:1px solid var(--linha-forte)}
+  .v1 .tipos .on{border-color:var(--ouro);background:var(--ouro-veu)}
+  .v1 .atalho{padding:11px 14px;background:var(--areia)}
+  .v1 .d.l{background:var(--ouro-veu)}
+  .v1 .d.on{background:var(--ouro);color:#fff}
+  .v1 .horas button{border:1px solid var(--linha-forte)}
+
+  /* 2 — Abas e círculos: tipo como abas sublinhadas, dias livres em círculo */
+  .v2 .tipos{display:flex;gap:28px;border-bottom:1px solid var(--linha)}
+  .v2 .tipos button{flex-direction:row;align-items:baseline;gap:8px;padding:0 0 10px;color:var(--tinta-suave);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .v2 .tipos .on{color:var(--tinta);border-color:var(--ouro)}
+  .v2 .atalho{flex-direction:row;align-items:baseline;gap:8px}
+  .v2 .atalho b{text-decoration:underline;text-decoration-color:var(--ouro-claro);text-underline-offset:4px}
+  .v2 .d{width:40px;justify-self:center;border-radius:50%}
+  .v2 .d.l{box-shadow:inset 0 0 0 1px var(--ouro-claro)}
+  .v2 .d.on{background:var(--ouro);color:#fff;box-shadow:none}
+  .v2 .horas button{border-radius:999px;box-shadow:inset 0 0 0 1px var(--linha-forte)}
+
+  /* 3 — Ponto indicador: todos os dias iguais, os livres com um ponto ouro embaixo */
+  .v3 .tipos button{padding:11px 14px;border:1px solid var(--linha)}
+  .v3 .tipos .on{border-color:var(--tinta)}
+  .v3 .atalho{padding-left:14px;border-left:2px solid var(--ouro)}
+  .v3 .d{position:relative;color:#c4bdb1}
+  .v3 .d.l{color:var(--tinta)}
+  .v3 .d.l::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--ouro)}
+  .v3 .d.on{background:var(--tinta);color:#fff}
+  .v3 .d.on::after{background:var(--ouro-claro)}
+  .v3 .horas button{border:1px solid var(--linha)}
+
+  /* 4 — Semana útil: em vez do mês inteiro, só as terças e quintas, semana a semana */
+  .v4 .tipos button{padding:11px 14px;border:1px solid var(--linha-forte)}
+  .v4 .tipos .on{border-color:var(--ouro);background:var(--ouro-veu)}
+  .v4 .atalho{display:none}
+  .v4 .grade{grid-template-columns:1fr 1fr;gap:8px}
+  .v4 .sem{text-align:left}
+  .v4 .d{place-items:center start;padding:0 14px;height:48px;border:1px solid var(--linha);font-size:.9375rem}
+  .v4 .d.l{border-color:var(--linha-forte)}
+  .v4 .d.on{background:var(--ouro);border-color:var(--ouro);color:#fff}
+  .v4 .d.x{border-style:dashed;color:#b3ab9e;font-weight:400}
+  .v4 .horas button{border:1px solid var(--linha-forte)}
+
+  /* 5 — Papel de agenda: só linhas finas horizontais, números em serif */
+  .v5 .tipos{gap:0;border:1px solid var(--linha-forte)}
+  .v5 .tipos button{padding:11px 14px}
+  .v5 .tipos .on{background:var(--tinta);color:var(--areia)}
+  .v5 .tipos .on small{color:var(--tinta-clara)}
+  .v5 .atalho{flex-direction:row;gap:8px;align-items:baseline}
+  .v5 .grade{gap:0}
+  .v5 .d{font-family:var(--serif);font-size:1.0625rem;border-top:1px solid var(--linha);height:44px}
+  .v5 .d.l{color:var(--ouro)}
+  .v5 .d.on{color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--ouro)}
+  .v5 .horas{gap:0;border:1px solid var(--linha-forte)}
+  .v5 .horas button{border-left:1px solid var(--linha-forte);font-family:var(--serif);font-size:1.0625rem}
+  .v5 .horas button:first-child{border-left:0}
+
+  /* 6 — Integrada ao bloco escuro: sem cartão branco, tudo sobre o fundo do site */
+  .v6{background:var(--tinta);color:var(--areia)}
+  .v6 .tit{color:var(--tinta-clara)}
+  .v6 .tipos button{padding:11px 14px;border:1px solid rgba(239,201,142,.3)}
+  .v6 .tipos .on{border-color:var(--ouro-claro)}
+  .v6 .tipos small{color:var(--tinta-clara)}
+  .v6 .atalho span{color:var(--ouro-claro)}
+  .v6 .seta{color:var(--areia)}
+  .v6 .sem{color:var(--tinta-clara)}
+  .v6 .d{color:#6b665d}
+  .v6 .d.l{color:var(--areia);box-shadow:inset 0 0 0 1px rgba(239,201,142,.35)}
+  .v6 .d.on{background:var(--ouro-claro);color:var(--tinta);box-shadow:none}
+  .v6 .horas button{border:1px solid rgba(239,201,142,.35)}
+
+  /* 7 — Contorno fino: tudo em linha de 1px, nada preenchido até escolher */
+  .v7 .tipos button{padding:11px 14px;border:1px solid var(--linha-forte)}
+  .v7 .tipos .on{border-color:var(--ouro);box-shadow:inset 0 0 0 1px var(--ouro)}
+  .v7 .atalho{padding:11px 14px;border:1px solid var(--linha)}
+  .v7 .d.l{box-shadow:inset 0 0 0 1px var(--ouro-medio)}
+  .v7 .d.on{box-shadow:inset 0 0 0 2px var(--ouro);color:var(--ouro)}
+  .v7 .horas button{border:1px solid var(--linha-forte)}
+
+  /* 8 — Datas em fileira: sem calendário, as próximas datas lado a lado, como cartões */
+  .v8 .tipos button{padding:11px 14px;border:1px solid var(--linha-forte)}
+  .v8 .tipos .on{border-color:var(--ouro);background:var(--ouro-veu)}
+  .v8 .atalho{display:none}
+  .v8 .grade{grid-template-columns:repeat(4,1fr);gap:8px}
+  .v8 .d{height:auto;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:0;border:1px solid var(--linha-forte);color:var(--tinta);font-weight:400;font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em}
+  .v8 .d b{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:0;line-height:1.2}
+  .v8 .d.on{background:var(--ouro);border-color:var(--ouro);color:#fff}
+  .v8 .horas button{border:1px solid var(--linha-forte)}
+
+  /* 9 — Escolhido em tinta: o mesmo cartão, com o preto do site no lugar do ouro */
+  .v9 .tipos button{padding:11px 14px;border:1px solid var(--linha)}
+  .v9 .tipos .on{background:var(--tinta);border-color:var(--tinta);color:var(--areia)}
+  .v9 .tipos .on small{color:var(--tinta-clara)}
+  .v9 .atalho{flex-direction:row;gap:8px;align-items:baseline}
+  .v9 .d.l{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--ouro-claro);text-underline-offset:5px}
+  .v9 .d.on{background:var(--tinta);color:var(--areia);text-decoration:none}
+  .v9 .horas button{border:1px solid var(--linha)}
+
+  /* 10 — Uma pergunta por vez: só o calendário à vista; o resto aparece resumido */
+  .v10 .tipos{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--linha);padding-bottom:12px}
+  .v10 .tipos button{flex-direction:row;gap:8px;align-items:baseline}
+  .v10 .tipos button:not(.on){font-weight:400;font-size:.875rem;color:var(--ouro);text-decoration:underline;text-underline-offset:3px}
+  .v10 .tipos button:not(.on) small{display:none}
+  .v10 .atalho{display:none}
+  .v10 .tit{display:none}
+  .v10 .d.l{background:var(--ouro-veu)}
+  .v10 .d.on{background:var(--ouro);color:#fff}
+  .v10 .horas button{border:1px solid var(--linha-forte)}
+</style>
+</head>
+<body>
+<div class="mural" id="mural"></div>
+<script>
+var OPCOES = [
+  ['Cartão leve', 'Como hoje, sem molduras: o calendário solto no cartão, dias livres em bege, escolhido em ouro.'],
+  ['Abas e círculos', 'Tipo de consulta como abas sublinhadas; dias livres em círculo; horários em pílula.'],
+  ['Ponto indicador', 'Todos os dias com o mesmo peso; os livres ganham um ponto ouro embaixo. O mais discreto.'],
+  ['Semana útil', 'Em vez do mês inteiro, só terças e quintas, semana a semana. Dias sem vaga tracejados.'],
+  ['Papel de agenda', 'Só linhas finas horizontais e números em serif, como uma agenda impressa.'],
+  ['Integrada ao bloco escuro', 'Sem o cartão branco: o calendário fica direto sobre o fundo escuro do bloco.'],
+  ['Contorno fino', 'Tudo em linha de 1 px, nada preenchido; o escolhido ganha contorno ouro mais grosso.'],
+  ['Datas em fileira', 'Sem calendário: as próximas quatro datas como cartões grandes, lado a lado.'],
+  ['Escolhido em tinta', 'O preto do site marca o que foi escolhido; o ouro fica só nos detalhes.'],
+  ['Uma pergunta por vez', 'Tipo resumido numa linha com “trocar”, sem atalho e sem rótulos: só o calendário à vista.']
+];
+var LIVRES = [8, 10, 15, 17, 22, 29];
+function cal(v) {
+  var h = '';
+  if (v === 4) {
+    h += '<span class="sem">Terça</span><span class="sem">Quinta</span>';
+    [[1,3],[8,10],[15,17],[22,24],[29,31]].forEach(function (s) {
+      s.forEach(function (d, i) {
+        var livre = LIVRES.indexOf(d) !== -1, on = d === 10;
+        var cls = 'd' + (livre ? ' l' : ' x') + (on ? ' on' : '');
+        h += '<button class="' + cls + '">' + (i ? 'Qui' : 'Ter') + ', ' + d + ' dez' + (livre ? '' : ' · sem vaga') + '</button>';
+      });
+    });
+    return h;
+  }
+  if (v === 8) {
+    [['Ter',8],['Qui',10],['Ter',15],['Qui',17]].forEach(function (x) {
+      h += '<button class="d l' + (x[1] === 10 ? ' on' : '') + '">' + x[0] + '<b>' + x[1] + '</b>dez</button>';
+    });
+    return h;
+  }
+  ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(function (s) { h += '<span class="sem">' + s + '</span>'; });
+  h += '<span></span><span></span>';
+  for (var d = 1; d <= 31; d++) {
+    var livre = LIVRES.indexOf(d) !== -1;
+    h += '<span class="d' + (livre ? ' l' : '') + (d === 10 ? ' on' : '') + '">' + d + '</span>';
+  }
+  return h;
+}
+var mural = document.getElementById('mural');
+OPCOES.forEach(function (o, i) {
+  var v = i + 1;
+  var topo = v === 4 || v === 8 ? '' :
+    '<div class="topo"><button class="seta off">‹</button><b>Dezembro de 2026</b><button class="seta">›</button></div>';
+  var tipos = v === 10
+    ? '<div class="tipos"><button class="on">Primeira consulta <small>R$ 800,00</small></button><button>trocar para retorno</button></div>'
+    : '<div class="tipos"><button class="on">Primeira consulta <small>R$ 800,00</small></button><button>Retorno <small>R$ 800,00</small></button></div>';
+  var el = document.createElement('div');
+  el.className = 'opcao-vis';
+  el.id = 'op' + v;
+  el.innerHTML = '<h3><span>' + v + '.</span>' + o[0] + '</h3><p class="desc">' + o[1] + '</p>' +
+    '<div class="card v' + v + '">' +
+      '<div class="tit">Tipo de consulta</div>' + tipos +
+      '<button class="atalho"><span>Próximo horário livre</span><b>Terça, 8 de dezembro, às 14h</b></button>' +
+      '<div class="tit">' + (v === 8 ? 'Próximas datas' : 'Escolha o dia') + '</div>' +
+      '<div class="cal">' + topo + '<div class="grade">' + cal(v) + '</div></div>' +
+      '<div class="tit">Horários de quinta, 10 de dezembro</div>' +
+      '<div class="horas"><button>15h</button><button>16h</button><button>17h</button><button>18h</button><button>19h</button></div>' +
+    '</div>';
+  mural.appendChild(el);
+});
+</script>
+</body>
+</html>
