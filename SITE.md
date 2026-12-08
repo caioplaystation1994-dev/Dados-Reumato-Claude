@@ -22,7 +22,7 @@ docs/
 ├── sitemap.xml                   Mapa do site
 ├── CNAME                         Domínio próprio
 ├── .nojekyll                     Impede o processamento Jekyll
-├── app/                          Ferramentas clínicas (ver seção 8)
+├── app/                          Montada na publicação, não versionada (seção 8)
 └── assets/
     ├── css/style.css             Estilos — paleta e tipografia no :root
     ├── css/fonts.css             Os quatro @font-face
@@ -38,19 +38,21 @@ docs/
 **Todo push na `main` publica no domínio, em poucos minutos.** Não há ambiente
 de teste nem etapa de aprovação. O que for enviado vai ao ar.
 
-Tudo vive na `main`:
-
 | Caminho | O que é |
 |---|---|
 | `docs/` | O site publicado — a raiz do domínio |
-| `docs/app/` | As ferramentas servidas, geradas no deploy |
-| Raiz do repositório | As ferramentas em desenvolvimento, sem a tela de senha |
-| `scripts/publicar-apps.js` | Copia as ferramentas da raiz para `docs/app/` |
 | `.github/workflows/pages.yml` | O workflow que monta e publica |
+| `agenda-google.gs` | O programa da agenda (seção 9) |
 
-O workflow roda o script, confere o resultado e publica `docs/`. O que vai ao ar
-é sempre gerado na hora, a partir da raiz — `docs/app/` no repositório é só uma
-cópia de conferência.
+**As ferramentas clínicas de `/app/` não moram aqui** desde 8 de dezembro de
+2026: estão no repositório privado `ferramentas-clinicas` (seção 8). Na hora
+de publicar, o workflow busca esse repositório com o segredo
+`FERRAMENTAS_TOKEN`, roda o script dele, que monta `docs/app/` com a tela de
+senha, confere o resultado e publica `docs/`. `docs/app/` não é versionado
+aqui.
+
+O workflow roda a cada push na `main`, à mão (*Actions → Deploy GitHub Pages
+→ Run workflow*) e quando o `ferramentas-clinicas` avisa que mudou.
 
 ### A origem em Settings → Pages precisa ser "GitHub Actions"
 
@@ -405,9 +407,11 @@ clientela). Confirmar com o CRM-SP antes de montar qualquer rotina.
 
 ---
 
-## 8. Ferramentas clínicas (`docs/app/`)
+## 8. Ferramentas clínicas (`/app/`)
 
-Uso interno, publicadas junto ao site:
+Uso interno, publicadas junto ao site. **O código está no repositório privado
+`ferramentas-clinicas`**, que tem o seu próprio README; aqui fica só o resumo.
+
 
 | Endereço | Ferramenta |
 |---|---|
@@ -419,11 +423,11 @@ Não são indexadas: cada arquivo tem `noindex` e o `robots.txt` bloqueia `/app/
 
 ### Acesso por senha
 
-Todas passam por uma tela de senha (`docs/app/gate.js`), que guarda apenas o
+Todas passam por uma tela de senha (`portal/gate.js` no `ferramentas-clinicas`), que guarda apenas o
 hash SHA-256 — nunca a senha. O acesso vale 12 horas por navegador.
 
 Para trocar: entre em `/app/`, use **"Gerar hash de uma nova senha"** no rodapé,
-cole o valor em `HASH_SENHA` dentro de `docs/app/gate.js` e publique.
+cole o valor em `HASH_SENHA` dentro de `portal/gate.js`, no `ferramentas-clinicas`, e faça o commit.
 
 É uma porta, não um cofre: como o site é estático, quem abrir o código-fonte vê
 o conteúdo sem digitar a senha. Ela impede o uso casual por quem esbarre no
@@ -434,9 +438,24 @@ enviado ao servidor. Para proteção real seria preciso trocar de hospedagem
 
 ### Atualizar as ferramentas
 
-Desenvolvidas na raiz do repositório, sem a tela de senha. Um push em `main`
-dispara o workflow, que as republica em `/app/` com `noindex` e o gate
-injetados, sem tocar na raiz do site.
+Um commit na `main` do `ferramentas-clinicas` avisa este repositório
+(segredo `SITE_TOKEN`, lá), que se publica de novo e as põe em `/app/` com
+`noindex` e a tela de senha, sem tocar no resto do site.
+
+**As duas chaves (`FERRAMENTAS_TOKEN` aqui, `SITE_TOKEN` lá) são a mesma chave
+de acesso do GitHub e expiram.** Quando vencer, as mudanças nas ferramentas
+param de chegar ao site, e o push na `main` daqui falha na etapa "Buscar as
+ferramentas clínicas" — o site continua no ar com a última versão. Renovar:
+GitHub → Settings → Developer settings → Fine-grained tokens → regenerar, e
+colar o novo valor nos dois segredos.
+
+**As ferramentas precisam continuar em `caiowandenkolk.com.br/app/`.** Elas
+guardam no navegador (localStorage) os dados do médico, exames e receitas
+personalizados, perfis de pacientes e laudos salvos, e isso fica preso ao
+endereço: mudar de domínio ou subdomínio faz tudo sumir da vista.
+
+A coleta de dados da pesquisa de adesão ao tratamento está no repositório
+privado `pesquisa-adesao` e não é publicada.
 
 O laudo para convênio foi aposentado em outubro de 2026: era uma cópia de junho
 do mesmo gerador, parada desde então. O que ela tinha de próprio — o cálculo do

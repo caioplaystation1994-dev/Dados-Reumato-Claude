@@ -1,17 +1,18 @@
 # Dados-Reumato-Claude
 
-Aplicativos independentes, cada um em **um único arquivo HTML**, que rodam direto no navegador sem
-instalação, sem servidor e sem build. Os dados ficam apenas no navegador de quem usa
-(`localStorage`); nada é enviado para servidores.
+Site do consultório do Dr. Caio Wandenkolk, publicado em
+**https://caiowandenkolk.com.br** a partir da pasta `docs/`.
 
-O site do consultório (`docs/`) tem a sua própria memória em `SITE.md`.
+**Leia o `SITE.md` antes de mexer**: é a memória do projeto — como o site é
+publicado, o agendamento, o domínio e o que está pendente.
 
-| Arquivo | O que é |
+Os outros projetos que viviam aqui foram para repositórios próprios em
+8 de dezembro de 2026:
+
+| Repositório | O que é |
 |---|---|
-| `index.html` | Portal das ferramentas clínicas |
-| `documentos_ambulatorio.html` | Relatório, receita e solicitação de exames |
-| `laudo_imunobiologicos.html` | Laudos de autorização de imunobiológicos (DUT 65/ANS) |
-| `coleta_dados_reumatologia.html` | Formulário de coleta de dados de pesquisa em reumatologia (adesão ao tratamento) |
+| `ferramentas-clinicas` (privado) | Documentos do ambulatório, laudos de imunobiológicos e o portal de `/app/` — continuam publicados no site, atrás de senha |
+| `pesquisa-adesao` (privado) | Coleta de dados da pesquisa de adesão ao tratamento |
 
-As ferramentas clínicas são publicadas no site pelo workflow `.github/workflows/pages.yml`, que
-copia os arquivos da `main` para `docs/app/` injetando `noindex` e a tela de senha.
+O histórico antigo desses arquivos continua neste repositório, nos commits
+anteriores à separação.

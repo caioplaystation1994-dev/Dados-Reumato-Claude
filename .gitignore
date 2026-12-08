@@ -3,3 +3,6 @@
 # Backups da carteira: dados financeiros pessoais, nunca versionados.
 # O app exporta com este nome (Configurações → Exportar backup).
 carteira_backup*.json
+
+# Montada na publicação a partir do repositório ferramentas-clinicas.
+docs/app/

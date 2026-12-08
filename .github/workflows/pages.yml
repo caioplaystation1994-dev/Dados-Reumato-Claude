@@ -1,21 +1,25 @@
 name: Deploy GitHub Pages
 
-# Tudo vive nesta branch:
+# O que vai ao ar:
 #
-#   raiz/            as ferramentas clínicas (fonte, sem senha)
-#   docs/            o site publicado — raiz do domínio = site pessoal
-#   docs/app/        as ferramentas servidas, geradas da raiz por
-#                    scripts/publicar-apps.js com noindex + tela de senha
+#   docs/            o site, deste repositório — raiz do domínio = site pessoal
+#   docs/app/        as ferramentas clínicas, montadas aqui na hora a partir do
+#                    repositório privado ferramentas-clinicas (segredo
+#                    FERRAMENTAS_TOKEN), com noindex + tela de senha
 #
-# O que vai ao ar é sempre gerado aqui, na hora. Antes o site morava em outra
-# branch e qualquer push nesta republicava a raiz do repositório, o que já
-# derrubou o site pessoal uma vez, colocando o portal de documentos — sem
-# senha — no endereço principal. Daí a verificação antes do deploy.
+# Publica a cada push na main deste repositório, à mão (workflow_dispatch) e
+# quando o ferramentas-clinicas avisa que mudou (repository_dispatch).
+#
+# Antes o site e as ferramentas moravam juntos, e um push errado já derrubou
+# o site pessoal uma vez, colocando o portal de documentos — sem senha — no
+# endereço principal. Daí a verificação antes do deploy.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [ferramentas]
 
 permissions:
   contents: read
@@ -44,13 +48,21 @@ jobs:
         with:
           node-version: 20
 
-      - name: Gerar docs/app/ a partir da raiz
-        run: node scripts/publicar-apps.js
+      - name: Buscar as ferramentas clínicas
+        uses: actions/checkout@v4
+        with:
+          repository: caioplaystation1994-dev/ferramentas-clinicas
+          token: ${{ secrets.FERRAMENTAS_TOKEN }}
+          path: ferramentas
+
+      - name: Montar docs/app/
+        run: node ferramentas/scripts/publicar-apps.js docs/app
 
       - name: Conferir o site antes de publicar
         run: |
           for f in docs/app/documentos_ambulatorio.html \
-                   docs/app/laudo_imunobiologicos.html; do
+                   docs/app/laudo_imunobiologicos.html \
+                   docs/app/index.html; do
             grep -q 'src="gate.js"' "$f" || { echo "::error::$f sem a tela de senha"; exit 1; }
           done
           if grep -q 'Sistema de Documentos' docs/index.html; then
