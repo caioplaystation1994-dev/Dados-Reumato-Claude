@@ -27,7 +27,7 @@ var SITE = 'caiowandenkolk.com.br';
 var UNIDADE = '1';
 var FORMA = 'Particular';
 
-// O site fala em "primeira" e "retorno"; a Clinovi espera os nomes dela.
+// O site usa estas chaves; a Clinovi espera os nomes dela, à direita.
 var TIPOS = { primeira: '1ª Consulta', retorno: 'Retorno', seguimento: 'Seguimento' };
 
 // Teto de agendamentos pelo site por hora, contra robôs e cliques repetidos.
