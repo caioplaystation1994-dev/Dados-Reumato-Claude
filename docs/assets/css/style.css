@@ -599,14 +599,16 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .heroi{padding:0 0 56px;background:none}
   .heroi__grade{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .heroi__grade > div:first-child{display:contents}
-  .heroi__retrato{order:1;max-width:none;margin:0 -24px 22px}  /* anula a margem do .container */
-  .heroi h1{order:2;font-size:2rem;line-height:1.12;margin-bottom:20px}
+  .heroi__retrato{order:1;max-width:none;margin:0 -24px 18px}  /* anula a margem do .container */
+  .heroi h1{order:2;font-size:1.875rem;line-height:1.12;margin-bottom:16px}
   .atalhos{display:block;order:3}
   .heroi .rotulo{order:4;margin:36px 0 10px;font-size:.8125rem}
   .heroi__texto{order:5;margin:0 0 24px}
   .heroi__acoes{display:none}
+  .atalhos__lista{gap:10px}
+  .atalho{min-height:58px;padding:10px 20px}
   .selos{order:6}
-  .retrato{aspect-ratio:auto;height:clamp(190px,32svh,290px);padding:0;border:0;background:none}
+  .retrato{aspect-ratio:auto;height:clamp(220px,38svh,340px);padding:0;border:0;background:none}
   .retrato::before{display:none}
   .retrato img{object-position:50% 14%}  /* foto de jaleco: rosto e peito */
 }
