@@ -13,6 +13,10 @@ senha das ferramentas internas. Não deve ficar
 acessível em `caiowandenkolk.com.br/README.md` — era o que acontecia até
 novembro de 2026, quando ele ainda morava em `docs/`.
 
+O repositório se chama **`site-consultorio`** desde 8 de dezembro de 2026; antes
+era `Dados-Reumato-Claude`. Os outros repositórios e a regra sobre dados de
+pacientes estão na seção 12.
+
 ```
 docs/
 ├── index.html                    Página principal — todas as seções
@@ -627,6 +631,7 @@ O agendamento é feito no próprio site, com o Google Agenda do consultório,
 - [x] Apagar o projeto de teste "Agenda consultório" no script.google.com — feito em 08/12 (seção 9)
 - [ ] Confirmar a verificação em duas etapas da conta Google do consultório (seção 9)
 - [ ] Em dezembro de 2027, acrescentar os feriados de 2028 em `FERIADOS` e rodar `instalar` (seção 9)
+- [ ] Confirmar a resposta do suporte do GitHub ao pedido de limpeza de 08/12 e testar se os commits antigos ainda abrem (seção 12)
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
 - [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)
@@ -662,3 +667,47 @@ Ficam registradas para não serem rediscutidas do zero:
   doenças / serviços). Não aplicado.
 - **Fotos da clínica** vindas de `clinovi.com.br` para a seção de localização.
   Dependem de autorização da Clinovi e dos arquivos originais.
+
+---
+
+## 12. Repositórios e dados de pacientes
+
+**Nunca colocar dados de pacientes em nenhum repositório**, nem nos privados:
+nome, RGHC, data de nascimento, diagnóstico, planilhas, backups do
+localStorage ou mensagens de commit que citem alguém. Os dados ficam no
+navegador (as ferramentas) ou nos sistemas do hospital. Um repositório privado
+pode virar público, ser copiado ou ser lido por quem tiver acesso à conta.
+
+### Os repositórios (todos da conta `caioplaystation1994-dev`)
+
+| Repositório | Visibilidade | Conteúdo |
+|---|---|---|
+| `site-consultorio` | público | Este site (`docs/`), o script da agenda e esta memória |
+| `ferramentas-clinicas` | privado | Documentos, laudo e portal publicados em `/app/` (seção 8) |
+| `pesquisa-adesao` | privado | Coleta de dados da pesquisa de adesão, não publicada |
+| `arquivo-projetos` | privado | Os 25 ramos antigos, guardados sem dados de pacientes |
+
+A separação foi feita em 8 de dezembro de 2026, levando junto o histórico de
+cada arquivo. A carteira de investimentos foi apagada no mesmo dia, a pedido,
+e não foi para nenhum repositório.
+
+Aqui ficam só dois ramos: `main`, que publica, e o ramo de trabalho do Claude.
+Ramos de trabalho novos devem ser apagados depois de mesclados.
+
+### Dados de pacientes expostos (junho a dezembro de 2026)
+
+Ao separar os repositórios, em 8 de dezembro de 2026, apareceram em ramos
+antigos deste repositório, que é **público**, arquivos de backup com dados de
+pacientes da pesquisa, enviados a partir de junho de 2026, e um commit cuja
+mensagem citava um paciente. A `main` nunca os teve, e o repositório não tem
+cópias (forks). O que foi feito em 08/12:
+
+1. Os 25 ramos antigos foram copiados para `arquivo-projetos` com esses
+   arquivos removidos de todo o histórico e os nomes nas mensagens trocados
+   por "[paciente]".
+2. Os 24 ramos foram apagados daqui (sobraram `main` e o ramo de trabalho).
+3. Foi pedido ao suporte do GitHub que apague a cópia oculta dos commits.
+   Sem isso eles continuam abrindo para quem souber o código. A lista de
+   arquivos e commits está no chamado, e não aqui, de propósito: este
+   repositório é público.
+4. O responsável pelos dados foi avisado.
