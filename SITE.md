@@ -604,7 +604,7 @@ O agendamento é feito no próprio site, com o Google Agenda do consultório,
 - [ ] Lançar na agenda "Consultório — Agendamentos" as consultas já marcadas na Clinovi, antes de divulgar (seção 9)
 - [ ] A equipe passa a marcar as consultas por telefone nessa mesma agenda (seção 9)
 - [x] Apagar o projeto antigo do Apps Script ligado à Clinovi, com o acionador de 5 minutos — feito em 08/12 (seção 9)
-- [ ] Apagar o projeto de teste "Agenda consultório" no script.google.com, se ainda existir (seção 9)
+- [x] Apagar o projeto de teste "Agenda consultório" no script.google.com — feito em 08/12 (seção 9)
 - [ ] Confirmar a verificação em duas etapas da conta Google do consultório (seção 9)
 - [ ] Em dezembro de 2027, acrescentar os feriados de 2028 em `FERIADOS` e rodar `instalar` (seção 9)
 - [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
