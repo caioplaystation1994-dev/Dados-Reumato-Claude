@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teste da agenda — Dr. Caio Wandenkolk</title>
-<!-- Página de teste da tela de agendamento própria, ligada à agenda da
-     Clinovi pelo Apps Script em agenda-clinovi.gs. Não é linkada em lugar
+<!-- Página de teste da tela de agendamento própria, ligada ao Google Agenda
+     do consultório pelo Apps Script em agenda-google.gs. Não é linkada em lugar
      nenhum, não está no sitemap e não deve ser indexada. Sai do ar quando a
      versão definitiva for para o index.html. -->
 <meta name="robots" content="noindex, nofollow">
@@ -21,7 +21,7 @@
   }
   .teste-topo{padding:28px 0 0}
 
-  /* ---- Agenda em etapas, ligada à agenda da Clinovi ----
+  /* ---- Agenda em etapas, ligada ao Google Agenda do consultório ----
      O seletor .agendar__form.ag vence .chamada--agendar .agendar__form p,
      que pinta todo parágrafo do cartão. */
   .agendar__form.ag{display:block;padding:30px}
@@ -159,7 +159,7 @@
 
 <div class="teste-aviso">
   <strong>Página de teste, não divulgada.</strong>
-  Os horários são os reais da agenda da Clinovi, e uma consulta marcada aqui é marcada de verdade.
+  Os horários são os reais da agenda do consultório, e uma consulta marcada aqui é marcada de verdade.
 </div>
 
 <header class="teste-topo">
@@ -182,7 +182,7 @@
         <div class="agendar__texto">
           <h2>Vamos avaliar o seu caso</h2>
           <p>Escolha o dia e o horário entre os que estão livres na agenda do consultório. A consulta fica marcada na hora.</p>
-          <p class="agendar__nota">Os horários são os da agenda da Clinovi, onde fica o consultório, e a consulta é reconfirmada <strong>na véspera</strong>. Atendimento particular.</p>
+          <p class="agendar__nota">Você recebe a confirmação por e-mail na hora e um lembrete <strong>na véspera</strong>. Atendimento particular.</p>
 
           <div class="agendar__alternativa">
             <span class="ou"><span>ou, se preferir conversar</span></span>
@@ -269,7 +269,7 @@
 
             <p class="campo__erro" id="ag-erro" role="alert" hidden></p>
             <button class="ag-continuar" type="submit" id="ag-enviar"><span>Confirmar agendamento</span><span aria-hidden="true">→</span></button>
-            <p class="ag-privacidade">Seus dados vão direto para a agenda da Clinovi, só para marcar a consulta. O site não guarda nada.</p>
+            <p class="ag-privacidade">Seus dados ficam só na agenda do consultório, para marcar a consulta e mandar a confirmação e o lembrete.</p>
           </div>
 
           <!-- Etapa 3: confirmação -->
@@ -286,14 +286,13 @@
 
 <script>
 (function () {
-  // Endereço do Apps Script (agenda-clinovi.gs), que termina em /exec.
+  // Endereço do Apps Script (agenda-google.gs), que termina em /exec.
   var URL_AGENDA = 'https://script.google.com/macros/s/AKfycbwiDoqh5f0znjiIy9ipr9SuOibgem69SqKunQv-f-mQpOXvJ16T8xxrCbX-m5nRfJg0/exec';
-  var AGENDA_CLINOVI = 'https://sites.clinovi.com.br/_api/embed?s=caiowandenkolk.com.br';
   var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   var SEMANA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
   var INICIAIS = ['D','S','T','Q','Q','S','S'];
 
-  // Nome e explicação de cada tipo. {valor} vira o preço que a Clinovi informa.
+  // Nome e explicação de cada tipo. {valor} vira o preço que o programa informa.
   var TIPOS = {
     primeira:   { nome: 'Primeira consulta', info: 'Consulta particular: <strong>{valor}</strong>.' },
     retorno:    { nome: 'Retorno', info: '<strong>Sem custo</strong> em até 30 dias após a última consulta paga, para mostrar exames e ajustar o tratamento. Depois desse prazo, escolha Seguimento.' },
@@ -444,8 +443,7 @@
 
   function falhar() {
     cal.hidden = true;
-    aviso.innerHTML = 'Não consegui carregar os horários agora. <a href="' + AGENDA_CLINOVI +
-      '" target="_blank" rel="noopener">Abra a agenda da Clinovi</a> ou fale pelo WhatsApp.';
+    aviso.innerHTML = 'Não consegui carregar os horários agora. Recarregue a página ou fale pelo WhatsApp.';
     aviso.hidden = false;
   }
 
@@ -547,7 +545,7 @@
         var feito = $('ag-feito');
         feito.innerHTML = '<strong>' + TIPOS[tipo].nome + '</strong>';
         feito.appendChild(document.createTextNode(quando +
-          ', na Av. Paulista, 1048 — 18º andar. A equipe reconfirma na véspera. Se precisar remarcar, fale pelo WhatsApp.'));
+          ', na Av. Paulista, 1048 — 18º andar. Mandamos a confirmação para o seu e-mail e um lembrete na véspera. Se precisar remarcar, fale pelo WhatsApp.'));
         irPara(3);
         return;
       }
@@ -557,9 +555,7 @@
         return;
       }
       if (r && r.erro === 'dados') { return mostrarErro('Confira os dados: nome completo, data de nascimento, celular com DDD e e-mail.'); }
-      // A Clinovi explica a recusa (feriado, horário, cadastro): mostra a explicação dela.
-      var motivo = r && r.mensagem ? ' A agenda respondeu: “' + r.mensagem + '”.' : '';
-      mostrarErro('Não consegui marcar agora.' + motivo + ' Tente de novo ou fale pelo WhatsApp. (código: ' + ((r && r.erro) || 'sem resposta') + ')');
+      mostrarErro('Não consegui marcar agora. Tente de novo ou fale pelo WhatsApp. (código: ' + ((r && r.erro) || 'sem resposta') + ')');
     })['catch'](function () {
       pronto();
       mostrarErro('Não consegui marcar agora. Tente de novo ou fale pelo WhatsApp. (código: conexão)');
