@@ -443,11 +443,13 @@ Um commit na `main` do `ferramentas-clinicas` avisa este repositório
 `noindex` e a tela de senha, sem tocar no resto do site.
 
 **As duas chaves (`FERRAMENTAS_TOKEN` aqui, `SITE_TOKEN` lá) são a mesma chave
-de acesso do GitHub e expiram.** Quando vencer, as mudanças nas ferramentas
-param de chegar ao site, e o push na `main` daqui falha na etapa "Buscar as
-ferramentas clínicas" — o site continua no ar com a última versão. Renovar:
-GitHub → Settings → Developer settings → Fine-grained tokens → regenerar, e
-colar o novo valor nos dois segredos.
+de acesso do GitHub**, a *publicacao-site* (fine-grained, criada em 08/12/2026,
+sem vencimento, "Contents: Read and write" só nestes dois repositórios). Se
+ela for apagada ou regenerada sem atualizar os segredos, as mudanças nas
+ferramentas param de chegar ao site e o push na `main` daqui falha na etapa
+"Buscar as ferramentas clínicas" — o site continua no ar com a última versão.
+Para trocar: GitHub → Settings → Developer settings → Fine-grained tokens →
+*publicacao-site* → Regenerate, e colar o novo valor nos dois segredos.
 
 **As ferramentas precisam continuar em `caiowandenkolk.com.br/app/`.** Elas
 guardam no navegador (localStorage) os dados do médico, exames e receitas
