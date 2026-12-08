@@ -373,7 +373,7 @@ header > div:last-child{flex-wrap:wrap;row-gap:8px;justify-content:flex-end;flex
 }
 
 /* Páginas especiais (HLA-B27 / IGRA) — só aparecem na impressão */
-#print-hlab27,#print-igra{display:none}
+#print-hlab27,#print-igra,#print-masei{display:none}
 .print-field-val{font-size:13px;border-bottom:1px solid #ccc;padding:2px 0;min-height:18px;color:#1a202c}
 
 /* Tela: esconder lista plana (só aparece na impressão) */
@@ -1461,7 +1461,7 @@ header > div:last-child{flex-wrap:wrap;row-gap:8px;justify-content:flex-end;flex
 
     <div class="doc-tail-block">
     <div id="hlab27-aviso" class="no-print" style="display:none;background:#fffbeb;border:1.5px solid #f6ad55;border-radius:8px;padding:12px 14px;margin-top:4px;font-size:12px;color:#7b341e">
-      ⚠️ <strong>HLA-B27</strong> selecionado — será gerado um <strong>arquivo .docx separado</strong> com a solicitação e justificativa específica.
+      ⚠️ <strong>HLA-B27</strong> selecionado — sai em <strong>folha separada</strong> na impressão, com a solicitação e a justificativa específica.
       <div style="margin-top:10px">
         <label style="display:block;font-size:11px;font-weight:700;color:#7b341e;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px">Justificativa (editável antes de baixar)</label>
         <textarea id="hlab27-justificativa" rows="3" style="width:100%;padding:8px;border:1px solid #e2b87f;border-radius:6px;font-size:12px;font-family:inherit;background:#fffef5;resize:none;overflow-y:hidden;color:#2d3748"></textarea>
@@ -1469,7 +1469,7 @@ header > div:last-child{flex-wrap:wrap;row-gap:8px;justify-content:flex-end;flex
     </div>
 
     <div id="igra-aviso" class="no-print" style="display:none;background:#fffbeb;border:1.5px solid #f6ad55;border-radius:8px;padding:12px 14px;margin-top:4px;font-size:12px;color:#7b341e">
-      ⚠️ <strong>IGRA (Quantiferon)</strong> selecionado — será gerado um <strong>arquivo .docx separado</strong> com a solicitação e justificativa específica.
+      ⚠️ <strong>IGRA (Quantiferon)</strong> selecionado — sai em <strong>folha separada</strong> na impressão, com a solicitação e a justificativa específica.
       <div style="margin-top:10px">
         <label style="display:block;font-size:11px;font-weight:700;color:#7b341e;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px">Diagnóstico do paciente</label>
         <input type="text" id="igra-diagnostico" placeholder="Ex: Artrite Reumatoide" oninput="atualizarJustIgra()" style="width:100%;padding:7px 10px;border:1px solid #e2b87f;border-radius:6px;font-size:12px;background:#fffef5;color:#2d3748">
@@ -1568,6 +1568,45 @@ header > div:last-child{flex-wrap:wrap;row-gap:8px;justify-content:flex-end;flex
   </div>
 </div>
 
+<!-- ======================== PÁGINA IMPRESSÃO MASEI ======================== -->
+<div id="print-masei" class="page" style="display:none">
+  <div class="doc-wrapper">
+    <div class="doc-header">
+      <div class="doc-header-logo"><img class="doc-logo" src="" alt=""></div>
+      <div class="doc-header-text">
+        <div class="doc-title">SOLICITAÇÃO DE EXAME DE IMAGEM</div>
+        <div class="doc-subtitle local-nome"></div>
+        <div class="doc-subtitle local-endereco" style="display:none"></div>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-group"><label>Nome do Paciente</label><div id="ph-masei-nome" class="print-field-val"></div></div>
+      <div class="field-group w-auto" style="flex:0 0 160px"><label>Data</label><div id="ph-masei-data" class="print-field-val"></div></div>
+    </div>
+    <div class="field-row">
+      <div class="field-group"><label>Diagnóstico / CID</label><div id="ph-masei-cid" class="print-field-val"></div></div>
+    </div>
+    <div style="margin-top:18px;font-weight:700;font-size:13px;color:#1a56a0;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:10px">Exame Solicitado</div>
+    <div style="font-size:13px;padding:3px 0">• Ultrassonografia musculo-esquelética - Protocolo MASEI (TUSS 40901211)</div>
+    <div style="margin-top:18px;font-weight:700;font-size:13px;color:#1a56a0;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:10px">Êntases a avaliar — bilateralmente, com power Doppler</div>
+    <div style="font-size:13px;line-height:1.7">
+      <div>• Tríceps distal</div>
+      <div>• Quadríceps distal</div>
+      <div>• Tendão patelar proximal e distal</div>
+      <div>• Tendão calcâneo</div>
+      <div>• Fáscia plantar</div>
+    </div>
+    <div style="margin-top:18px;font-weight:700;font-size:13px;color:#1a56a0;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:10px">Indicação Clínica</div>
+    <div id="ph-masei-just" style="font-size:13px;white-space:pre-line;line-height:1.6"></div>
+    <div class="field-row no-print" style="margin-top:24px">
+      <div class="field-group"><label>Médico(a) Responsável</label><div id="ph-masei-medico" class="print-field-val"></div></div>
+      <div class="field-group" style="flex:0 0 200px"><label>CRM</label><div id="ph-masei-crm" class="print-field-val"></div></div>
+    </div>
+    <div class="signature-line">Assinatura e Carimbo</div>
+    <div class="print-rodape"></div>
+  </div>
+</div>
+
 <!-- ======================== EXAMES DE IMAGEM ======================== -->
 <div id="exames-img" class="page">
   <div class="doc-wrapper">
@@ -1616,6 +1655,14 @@ header > div:last-child{flex-wrap:wrap;row-gap:8px;justify-content:flex-end;flex
     <div class="section-label">Exames Adicionais (texto livre)</div>
     <div class="field-group print-adicional-group">
       <textarea id="img-adicional" class="short" placeholder="Outros exames de imagem, com especificação do segmento/lado... (um por linha)"></textarea>
+    </div>
+
+    <div id="masei-aviso" class="no-print" style="display:none;background:#fffbeb;border:1.5px solid #f6ad55;border-radius:8px;padding:12px 14px;margin-top:4px;font-size:12px;color:#7b341e">
+      ⚠️ <strong>Protocolo MASEI</strong> selecionado — sai em <strong>folha separada</strong>, com os sítios a avaliar e a indicação clínica.
+      <div style="margin-top:10px">
+        <label style="display:block;font-size:11px;font-weight:700;color:#7b341e;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px">Indicação clínica (editável antes de imprimir)</label>
+        <textarea id="masei-justificativa" rows="4" style="width:100%;padding:8px;border:1px solid #e2b87f;border-radius:6px;font-size:12px;font-family:inherit;background:#fffef5;resize:none;overflow-y:hidden;color:#2d3748"></textarea>
+      </div>
     </div>
 
     <div class="section-label print-se-preenchido divisor-indicacao" data-textarea="img-indicacao">Justificativa</div>
@@ -1989,6 +2036,14 @@ const PACOTES_IMG = [
     exames: ['RM de articulações sacroilíacas','RM de coluna lombar','RM de coluna dorsal','RM de coluna cervical','AngioRM arterial de tórax','AngioRM arterial de crânio','AngioRM venosa de crânio','RM de crânio','AngioRM de aorta torácica','AngioRM de aorta abdominal','RM de coxa direita','RM de coxa esquerda']
   },
   {
+    // Protocolo MASEI: sai em folha própria, como HLA-B27 e IGRA nos
+    // laboratoriais — a ultrassonografia de êntases precisa dizer quais sítios
+    // avaliar e por quê, o que não cabe numa linha de lista.
+    id: 'ipkg-masei', titulo: 'USG de Êntases — Protocolo MASEI',
+    exames: ['Ultrassonografia musculo-esquelética - Protocolo MASEI (TUSS 40901211)'],
+    relatorio: 'Paciente com espondiloartrite em investigação de entesite periférica. Solicito ultrassonografia musculoesquelética bilateral com power Doppler, segundo o protocolo MASEI (Madrid Sonographic Enthesitis Index), para avaliação de espessura, estrutura, calcificações e entesófitos, erosões, bursite e sinal ao power Doppler das êntases listadas, com cálculo do índice.\n\nCÓDIGO TUSS 40901211'
+  },
+  {
     id: 'ipkg-outros', titulo: 'Densitometria e Outros',
     exames: ['Densitometria óssea (coluna e fêmur)','Densitometria óssea de corpo total','Cintilografia óssea','PET-CT','Capilaroscopia periungueal','Manometria esofágica']
   }
@@ -2147,6 +2202,21 @@ function atualizarAvisosEspeciais() {
       if (justEl) {
         if (!justEl.value.trim()) {
           justEl.value = PACOTES_LAB.find(p => p.id === 'pkg-hlab27')?.relatorio || '';
+        }
+        autoResizeTA(justEl);
+      }
+    }
+  }
+  // MASEI (imagem)
+  const maseiAviso = document.getElementById('masei-aviso');
+  if (maseiAviso) {
+    const maseiAtivo = [...document.querySelectorAll('#ipkg-masei-items .exam-item')].some(el => el.classList.contains('checked'));
+    maseiAviso.style.display = maseiAtivo ? '' : 'none';
+    if (maseiAtivo) {
+      const justEl = document.getElementById('masei-justificativa');
+      if (justEl) {
+        if (!justEl.value.trim()) {
+          justEl.value = PACOTES_IMG.find(p => p.id === 'ipkg-masei')?.relatorio || '';
         }
         autoResizeTA(justEl);
       }
@@ -2326,6 +2396,10 @@ function clearForm(pageId) {
   }
   // pacotes de imagem
   if (pageId === 'exames-img') {
+    const maseiJust = document.getElementById('masei-justificativa');
+    if (maseiJust) maseiJust.value = '';
+    const maseiAviso = document.getElementById('masei-aviso');
+    if (maseiAviso) maseiAviso.style.display = 'none';
     PACOTES_IMG.forEach(pkg => {
       const pkgEl = document.getElementById(pkg.id);
       if (!pkgEl) return;
@@ -2375,7 +2449,7 @@ function clearForm(pageId) {
 }
 
 // ─── Preparar / limpar estado de impressão ────────────────────────────────────
-const ESPECIAIS_PRINT = ['print-hlab27','print-igra'];
+const ESPECIAIS_PRINT = ['print-hlab27','print-igra','print-masei'];
 
 // Altura útil (px, a 96dpi) reservada para os itens de exame dentro de cada
 // página de uma lista impressa: altura de uma via de A4 (mesma referência
@@ -3053,6 +3127,7 @@ function prepararImpressao(ids) {
   if (imgFlat) {
     const entradasImg = [];
     PACOTES_IMG.forEach(pkg => {
+      if (pkg.id === 'ipkg-masei') return; // sai em folha própria
       const itens = [];
       pkg.exames.forEach((nome, i) => {
         const el = document.getElementById(pkg.id + '-exam-' + i);
@@ -3073,6 +3148,38 @@ function prepararImpressao(ids) {
       }
     }
     paginarListaExames('exames-img', 'img-print-flat', entradasImg);
+
+    // Se só o MASEI foi marcado, a folha geral de "Solicitação de Exames de
+    // Imagem" sairia praticamente em branco — nesse caso imprime só a folha
+    // do protocolo, como já é feito com HLA-B27 e IGRA.
+    const semOutroImg = entradasImg.length === 0 && !(document.getElementById('img-indicacao')?.value || '').trim();
+    if (semOutroImg) {
+      document.getElementById('exames-img')?.classList.remove('print-selected');
+    }
+  }
+
+  // ── Folha do protocolo MASEI ──
+  if (ids.includes('exames-img')) {
+    const maseiAtivo = document.querySelectorAll('#ipkg-masei-items .exam-item.checked').length > 0;
+    const maseiPage  = document.getElementById('print-masei');
+    if (maseiPage) {
+      if (maseiAtivo) {
+        const localImg = localAtual();
+        maseiPage.classList.add('print-selected');
+        maseiPage.querySelectorAll('.local-nome').forEach(el => el.textContent = localImg);
+        aplicarLocalEndereco(maseiPage, localImg);
+        document.getElementById('ph-masei-nome').textContent   = document.getElementById('img-nome')?.value || '';
+        document.getElementById('ph-masei-data').textContent   = fmtDataBR(document.getElementById('img-data')?.value || '');
+        document.getElementById('ph-masei-cid').textContent    = document.getElementById('img-cid')?.value || '';
+        document.getElementById('ph-masei-medico').textContent = document.getElementById('img-medico')?.value || '';
+        document.getElementById('ph-masei-crm').textContent    = document.getElementById('img-crm')?.value || '';
+        document.getElementById('ph-masei-just').textContent =
+          document.getElementById('masei-justificativa')?.value.trim()
+          || PACOTES_IMG.find(p => p.id === 'ipkg-masei')?.relatorio || '';
+      } else {
+        maseiPage.classList.remove('print-selected');
+      }
+    }
   }
 
   // ── Lista de vacinas ──
@@ -3111,6 +3218,7 @@ function prepararImpressao(ids) {
     'exames-img': ['img-medico', 'img-crm'],
     'print-hlab27': ['lab-medico', 'lab-crm'],
     'print-igra': ['lab-medico', 'lab-crm'],
+    'print-masei': ['img-medico', 'img-crm'],
     vacinas: ['vac-medico', 'vac-crm'],
     atestado: ['atestado-medico', 'atestado-crm'],
   };
