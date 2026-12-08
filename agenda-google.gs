@@ -19,7 +19,8 @@
  *  2. Configurações do projeto (engrenagem) → Fuso horário: (GMT-03:00) São Paulo.
  *  3. Preencher EMAIL_EQUIPE abaixo e salvar.
  *  4. No editor, escolher a função instalar e clicar em Executar. Ela cria a
- *     agenda, os feriados até o fim de 2027 e o lembrete diário, e pede as
+ *     agenda, os feriados deste ano e do seguinte, o lembrete diário e o
+ *     acionador mensal que lança os feriados dos anos seguintes, e pede as
  *     autorizações (Agenda e Gmail).
  *  5. Implantar → Nova implantação → App da Web, "Executar como: eu",
  *     "Quem pode acessar: qualquer pessoa". O endereço que terminar em /exec
@@ -277,37 +278,98 @@ function enviarLembretes() {
 /** Rode uma vez, à mão, no editor. Pode rodar de novo sem duplicar nada. */
 function instalar() {
   var ag = agenda();
-  criarFeriados(ag);
+  lancarFeriados();
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'enviarLembretes') { ScriptApp.deleteTrigger(t); }
+    var f = t.getHandlerFunction();
+    if (f === 'enviarLembretes' || f === 'lancarFeriados') { ScriptApp.deleteTrigger(t); }
   });
   ScriptApp.newTrigger('enviarLembretes').timeBased().everyDays(1).atHour(9).inTimezone(FUSO).create();
+  ScriptApp.newTrigger('lancarFeriados').timeBased().onMonthDay(1).atHour(6).inTimezone(FUSO).create();
   Logger.log('Pronto. Agenda: ' + ag.getName() + '. Dias livres agora: ' + diasLivres().length);
 }
 
-// Feriados nacionais e de São Paulo até o fim de 2027, como eventos de dia
-// inteiro. Para atender num deles, apague o evento.
-var FERIADOS = [
-  ['2026-12-24', 'Véspera de Natal'], ['2026-12-25', 'Natal'],
-  ['2026-12-31', 'Véspera de Ano Novo'], ['2027-01-01', 'Ano Novo'],
-  ['2027-01-25', 'Aniversário de São Paulo'],
-  ['2027-02-08', 'Carnaval'], ['2027-02-09', 'Carnaval'],
-  ['2027-03-26', 'Sexta-feira Santa'], ['2027-04-21', 'Tiradentes'],
-  ['2027-05-01', 'Dia do Trabalho'], ['2027-05-27', 'Corpus Christi'],
-  ['2027-07-09', 'Revolução Constitucionalista'], ['2027-09-07', 'Independência'],
-  ['2027-10-12', 'Nossa Senhora Aparecida'], ['2027-11-02', 'Finados'],
-  ['2027-11-15', 'Proclamação da República'], ['2027-11-20', 'Consciência Negra'],
-  ['2027-12-24', 'Véspera de Natal'], ['2027-12-25', 'Natal'],
-  ['2027-12-31', 'Véspera de Ano Novo']
-];
+// ---------------------------------------------------------------- feriados
 
-function criarFeriados(ag) {
-  FERIADOS.forEach(function (f) {
-    var dia = momento(f[0], '12:00');
-    var titulo = 'Feriado: ' + f[1];
-    var jaTem = ag.getEventsForDay(dia).some(function (ev) { return ev.getTitle() === titulo; });
-    if (!jaTem) { ag.createAllDayEvent(titulo, dia); }
+/**
+ * Feriados nacionais e de São Paulo, mais as vésperas de Natal e Ano Novo,
+ * como eventos de dia inteiro. Roda no dia 1º de cada mês e lança o ano
+ * corrente e o seguinte; cada ano é lançado uma única vez e fica anotado, de
+ * modo que apagar um feriado (para atender nele) não o faz voltar.
+ *
+ * Feriado criado ou mudado por lei nova não entra sozinho: acrescente-o em
+ * feriadosDoAno e apague a anotação do ano em Configurações do projeto →
+ * Propriedades do script (feriados-AAAA) para ele ser lançado de novo; os
+ * que já existem não se duplicam.
+ */
+function lancarFeriados() {
+  var ag = agenda();
+  var props = PropertiesService.getScriptProperties();
+  marcarAnosLancadosAMao(ag, props);
+  var hoje = Utilities.formatDate(new Date(), FUSO, 'yyyy-MM-dd');
+  var ano = Number(hoje.slice(0, 4));
+  [ano, ano + 1].forEach(function (a) {
+    if (props.getProperty('feriados-' + a)) { return; }
+    feriadosDoAno(a).forEach(function (f) {
+      if (f[0] < hoje) { return; }
+      var dia = momento(f[0], '12:00');
+      var titulo = 'Feriado: ' + f[1];
+      var jaTem = ag.getEventsForDay(dia).some(function (ev) { return ev.getTitle() === titulo; });
+      if (!jaTem) { ag.createAllDayEvent(titulo, dia); }
+    });
+    props.setProperty('feriados-' + a, 'lançado');
   });
+}
+
+/** [['AAAA-MM-DD', nome], ...] do ano, em ordem de data. */
+function feriadosDoAno(ano) {
+  var pascoa = domingoDePascoa(ano);
+  function fixo(mes, dia) { return ano + '-' + dois(mes) + '-' + dois(dia); }
+  function movel(dias) {
+    var d = new Date(Date.UTC(ano, pascoa[0] - 1, pascoa[1] + dias));
+    return d.toISOString().slice(0, 10);
+  }
+  return [
+    [fixo(1, 1), 'Ano Novo'],
+    [fixo(1, 25), 'Aniversário de São Paulo'],
+    [movel(-48), 'Carnaval'], [movel(-47), 'Carnaval'],
+    [movel(-2), 'Sexta-feira Santa'],
+    [fixo(4, 21), 'Tiradentes'],
+    [fixo(5, 1), 'Dia do Trabalho'],
+    [movel(60), 'Corpus Christi'],
+    [fixo(7, 9), 'Revolução Constitucionalista'],
+    [fixo(9, 7), 'Independência'],
+    [fixo(10, 12), 'Nossa Senhora Aparecida'],
+    [fixo(11, 2), 'Finados'],
+    [fixo(11, 15), 'Proclamação da República'],
+    [fixo(11, 20), 'Consciência Negra'],
+    [fixo(12, 24), 'Véspera de Natal'],
+    [fixo(12, 25), 'Natal'],
+    [fixo(12, 31), 'Véspera de Ano Novo']
+  ].sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+}
+
+/** [mês, dia] do domingo de Páscoa (algoritmo de Meeus/Jones/Butcher, calendário gregoriano). */
+function domingoDePascoa(ano) {
+  var a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
+  var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  var i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  var m = Math.floor((a + 11 * h + 22 * l) / 451);
+  return [Math.floor((h + l - 7 * m + 114) / 31), ((h + l - 7 * m + 114) % 31) + 1];
+}
+
+/**
+ * Até dezembro de 2026 os feriados de 2026 e 2027 eram lançados por uma lista
+ * fixa. Se a agenda já os tem, anota esses anos como lançados, para não
+ * recriar algum que tenha sido apagado de propósito.
+ */
+function marcarAnosLancadosAMao(ag, props) {
+  if (props.getProperty('feriados-2027')) { return; }
+  var natal = ag.getEventsForDay(momento('2027-12-25', '12:00'));
+  if (natal.some(function (ev) { return ev.getTitle() === 'Feriado: Natal'; })) {
+    props.setProperty('feriados-2026', 'lançado');
+    props.setProperty('feriados-2027', 'lançado');
+  }
 }
 
 // ---------------------------------------------------------------- utilidades
