@@ -270,6 +270,17 @@ atalho tem que mudar junto. Enquanto os atalhos estão na tela, o botão
 flutuante do WhatsApp se recolhe, para não cobrir o último (`main.js`). No
 desktop nada disso muda.
 
+**Telas do celular.** Até 760 px, a página inicial mostra só o herói e, abaixo
+dele, um resumo de cada seção com "Saiba mais" (`section.resumos`), no modelo
+de luiz-adsuara.com.br, que o Caio mandou como exemplo. Cada seção abre
+sozinha, como uma página, com a barra "Início" no topo (`.tela-voltar`). Tudo
+sai do endereço (`#atuacao`, `#consulta`, `#sobre`, `#duvidas`, `#contato`,
+`#agendar`), então o botão de voltar do celular, o menu e os links diretos
+(`caiowandenkolk.com.br/#agendar`) funcionam. O conteúdo continua todo no
+HTML, então o Google lê tudo. Sem JavaScript, ou no desktop, a página continua
+inteira. Código em "Telas do celular", em `main.js` e `style.css`. Os textos
+dos resumos ficam no `index.html`: ao mudar uma seção, confira o resumo dela.
+
 ---
 
 ## 4. Indexação — liberada em 5 de dezembro de 2026

@@ -527,6 +527,44 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .atalho__seta{width:24px;height:24px;flex-shrink:0;transition:var(--transicao)}
 .atalho:hover .atalho__seta,.atalho:focus-visible .atalho__seta{transform:translateX(3px)}
 
+/* ---------- Telas do celular ----------
+   No celular, main.js põe a classe .telas no <html>: a página inicial mostra
+   só o herói e os resumos, e cada seção abre sozinha, como uma página
+   (.tela-aberta no <html>, .tela-atual na seção), com a barra "Início" no
+   topo. Sem JavaScript, ou no desktop, nada disto vale e a página continua
+   inteira. */
+.tela-voltar,.resumos{display:none}
+.telas main > .secao{display:none}
+.telas main > .secao.tela-atual{display:block}
+.telas.tela-aberta .heroi,.telas.tela-aberta .resumos{display:none}
+.telas .resumos{display:block;padding:8px 0 64px}
+.telas.tela-aberta .tela-voltar{display:block}
+.telas.tela-aberta .secao.tela-atual{padding-top:24px}
+.telas .secao h2[tabindex="-1"]:focus{outline:none}
+.tela-voltar{padding:14px 0 0}
+.tela-voltar a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;
+  font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--tinta);text-decoration:none;
+}
+.tela-voltar svg{width:20px;height:20px}
+.resumos__lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.resumo{
+  display:flex;flex-direction:column;gap:6px;padding:20px 20px 18px;
+  background:var(--branco);border-radius:14px;box-shadow:var(--sombra);
+  text-decoration:none;color:var(--tinta-media);transition:var(--transicao);
+}
+.resumo:hover,.resumo:focus-visible,.resumo:active{background:var(--ouro-veu)}
+.resumo__titulo{font-family:var(--serif);font-size:1.375rem;font-weight:500;line-height:1.25;color:var(--tinta)}
+.resumo__texto{font-family:var(--sans);font-size:1rem;line-height:1.5}
+.resumo__mais{
+  display:inline-flex;align-items:center;gap:6px;margin-top:6px;
+  font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--ouro);
+}
+.resumo__mais svg{width:18px;height:18px}
+.resumo--principal{background:var(--tinta);color:var(--tinta-clara)}
+.resumo--principal .resumo__titulo,.resumo--principal .resumo__mais{color:var(--areia)}
+.resumo--principal:hover,.resumo--principal:focus-visible,.resumo--principal:active{background:#000}
+
 /* ---------- Página de erro ---------- */
 .erro{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 0}
 .erro__codigo{font-family:var(--serif);font-size:clamp(6rem,18vw,11rem);line-height:1;color:var(--ouro-claro);margin:0 0 .1em}

@@ -109,6 +109,16 @@
 
 <main id="conteudo">
 
+  <!-- Telas do celular: no celular, cada seção abaixo abre sozinha, como uma
+       página, e a inicial mostra só o herói e os resumos. Esta barra aparece
+       no topo de cada tela. Ver "Telas do celular" em main.js e style.css;
+       sem JavaScript, ou no desktop, a página continua inteira. -->
+  <div class="tela-voltar">
+    <div class="container">
+      <a href="#topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Início</a>
+    </div>
+  </div>
+
   <!-- ============ HERÓI ============ -->
   <section class="heroi" id="topo">
     <span class="heroi__monograma" aria-hidden="true">W</span>
@@ -173,6 +183,59 @@
           </li>
         </ul>
       </nav>
+    </div>
+  </section>
+
+  <!-- ============ RESUMOS (só nas telas do celular) ============
+       Um cartão por seção, como na página inicial de um site com páginas
+       separadas: título, uma frase e "Saiba mais", que abre a tela. -->
+  <section class="resumos" aria-labelledby="resumos-titulo">
+    <div class="container">
+      <h2 class="sr" id="resumos-titulo">Conheça o consultório</h2>
+      <ul class="resumos__lista">
+        <li>
+          <a class="resumo" href="#atuacao">
+            <span class="resumo__titulo">Quando procurar</span>
+            <span class="resumo__texto">Dores persistentes, FAN positivo, doenças autoimunes, artrose, osteoporose, gota e segunda opinião.</span>
+            <span class="resumo__mais">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="resumo" href="#consulta">
+            <span class="resumo__titulo">Como é a consulta</span>
+            <span class="resumo__texto">Tempo para ouvir a sua história, revisão do que já foi feito e um plano que faça sentido para você.</span>
+            <span class="resumo__mais">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="resumo" href="#sobre">
+            <span class="resumo__titulo">Atuação e formação</span>
+            <span class="resumo__texto">Santa Casa de São Paulo, corpo clínico do Einstein, do Samaritano e da Rede D’Or, e doutorado em andamento na USP.</span>
+            <span class="resumo__mais">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="resumo" href="#duvidas">
+            <span class="resumo__titulo">Dúvidas frequentes</span>
+            <span class="resumo__texto">Valor, reembolso, estacionamento, teleconsulta e o que levar na primeira consulta.</span>
+            <span class="resumo__mais">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="resumo" href="#contato">
+            <span class="resumo__titulo">Localização e contato</span>
+            <span class="resumo__texto">Av. Paulista, 1048, 18º andar. Terças e quintas à tarde, telefone e WhatsApp.</span>
+            <span class="resumo__mais">Saiba mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="resumo resumo--principal" href="#agendar">
+            <span class="resumo__titulo">Agendar consulta</span>
+            <span class="resumo__texto">Escolha o dia e o horário livres; a consulta fica marcada na hora.</span>
+            <span class="resumo__mais">Agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
