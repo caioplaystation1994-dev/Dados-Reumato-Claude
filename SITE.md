@@ -631,15 +631,15 @@ O agendamento é feito no próprio site, com o Google Agenda do consultório,
 - [x] Apagar o projeto de teste "Agenda consultório" no script.google.com — feito em 08/12 (seção 9)
 - [ ] Confirmar a verificação em duas etapas da conta Google do consultório (seção 9)
 - [ ] Em dezembro de 2027, acrescentar os feriados de 2028 em `FERIADOS` e rodar `instalar` (seção 9)
-- [ ] Confirmar a resposta do suporte do GitHub ao pedido de limpeza de 08/12 e testar se os commits antigos ainda abrem (seção 12)
-- [ ] Conferir no Registro.br quem consta como contato administrativo do domínio (seção 10)
+- [x] Confirmar a resposta do suporte do GitHub ao pedido de limpeza de 08/12 e testar se os commits antigos ainda abrem — resolvido em 08/12 (seção 12)
+- [x] Conferir no Registro.br quem consta como contato administrativo do domínio — resolvido em 08/12 (seção 10)
 - [ ] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço (seção 5)
 - [ ] Criar e verificar o Perfil da Empresa no Google (seção 5)
 - [ ] Conferir a resposta do Dr. Consulta ao pedido de exclusão de 07/12; reenviar se não houver até 21/12 (seção 5)
 - [ ] Conferir os dados do perfil da Rede D'Or (Hospital Bartira?) antes de declará-lo no `sameAs` (seção 5)
-- [ ] Colocar o site no campo "Home page" do Lattes (seção 5)
-- [ ] Tirar o `www` do link da bio do Instagram (seção 6)
-- [ ] Confirmar com o CRM-SP antes de qualquer rotina de pedir avaliações (seção 7)
+- [x] Colocar o site no campo "Home page" do Lattes — resolvido em 08/12 (seção 5)
+- [x] Tirar o `www` do link da bio do Instagram — resolvido em 08/12 (seção 6)
+- [x] Confirmar com o CRM-SP antes de qualquer rotina de pedir avaliações — resolvido em 08/12 (seção 7)
 
 ### Ideias avaliadas e não aplicadas
 
