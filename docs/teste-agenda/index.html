@@ -21,82 +21,137 @@
   }
   .teste-topo{padding:28px 0 0}
 
-  /* ---- Tela de agendamento ligada à agenda da Clinovi ---- */
-  .tipos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-
-  /* Atalho para o primeiro horário livre */
-  .ag-atalho{
-    grid-column:1 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-    width:100%;padding:12px 16px;cursor:pointer;text-align:left;
-    background:var(--branco);border:1px dashed var(--ouro-medio);transition:var(--transicao);
+  /* ---- Agenda em etapas, ligada à agenda da Clinovi ----
+     O seletor .agendar__form.ag vence .chamada--agendar .agendar__form p,
+     que pinta todo parágrafo do cartão. */
+  .agendar__form.ag{display:block;padding:30px}
+  .ag-etapa{display:flex;flex-direction:column;gap:18px}
+  .ag-etapa[hidden]{display:none}
+  .agendar__form.ag p{margin:0}
+  .agendar__form.ag p.ag-passo{
+    font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ouro);
   }
-  .ag-atalho:hover,.ag-atalho:focus-visible{border-style:solid;border-color:var(--ouro);background:var(--ouro-veu)}
-  .ag-atalho__rotulo{font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ouro)}
-  .ag-atalho__quando{font-family:var(--sans);font-size:var(--t-controle);font-weight:600;color:var(--tinta)}
 
-  /* Calendário */
-  .cal{border:1px solid var(--linha-forte);background:var(--branco)}
-  .cal__topo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--linha)}
-  .cal__mes{font-family:var(--serif);font-size:1.1875rem;font-weight:600;color:var(--tinta);white-space:nowrap}
+  /* Tipos de consulta */
+  .ag-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;border:0;min-width:0}
+  .ag-tipo{
+    position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 8px;cursor:pointer;
+    border:1px solid var(--linha-forte);background:var(--branco);text-align:center;transition:var(--transicao);
+  }
+  .ag-tipo input{position:absolute;opacity:0;width:0;height:0}
+  .ag-tipo__nome{font-family:var(--sans);font-size:var(--t-controle);font-weight:600;color:var(--tinta);line-height:1.25}
+  .ag-tipo:hover{border-color:var(--ouro-medio)}
+  .ag-tipo:has(input:checked){border-color:var(--ouro);background:var(--ouro-veu)}
+  .ag-tipo:has(input:focus-visible){outline:3px solid var(--ouro);outline-offset:3px}
+  .agendar__form.ag p.ag-tipo-info{
+    margin-top:-6px;font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.5;color:var(--tinta-suave);
+  }
+  .ag-tipo-info strong{font-weight:600;color:var(--tinta)}
+
+  /* Rótulos de seção */
+  .ag-rotulo,.agendar__form.ag p.ag-rotulo{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:-8px;
+    font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta-suave);
+  }
+  .ag-atalho{
+    padding:0;background:none;border:0;cursor:pointer;
+    font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;letter-spacing:normal;text-transform:none;color:var(--ouro);
+    text-decoration:underline;text-decoration-color:var(--ouro-claro);text-underline-offset:3px;
+  }
+  .ag-atalho:hover{text-decoration-color:var(--ouro)}
+
+  /* Calendário: sem moldura, dias livres em bege, escolhido em ouro */
+  .cal__topo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cal__mes{font-family:var(--serif);font-size:1.375rem;font-weight:600;color:var(--tinta);white-space:nowrap}
   .cal__seta{
     display:grid;place-items:center;width:40px;height:40px;cursor:pointer;
-    background:none;border:1px solid var(--linha-forte);color:var(--tinta);transition:var(--transicao);
+    background:none;border:0;color:var(--tinta);transition:var(--transicao);
   }
-  .cal__seta:hover:not(:disabled){border-color:var(--ouro);color:var(--ouro)}
-  .cal__seta:disabled{opacity:.3;cursor:default}
-  .cal__seta svg{width:16px;height:16px}
-  .cal__grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:10px}
+  .cal__seta:hover:not(:disabled){color:var(--ouro)}
+  .cal__seta:disabled{opacity:.25;cursor:default}
+  .cal__seta svg{width:18px;height:18px}
+  .cal__grade{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px}
   .cal__sem{
-    padding:2px 0 6px;text-align:center;
-    font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);
+    padding:4px 0 8px;text-align:center;
+    font-family:var(--sans);font-size:.8125rem;font-weight:400;color:var(--tinta-suave);
   }
   .cal__dia{
-    display:grid;place-items:center;min-height:42px;padding:0;
-    font-family:var(--sans);font-size:var(--t-controle);color:#a49c8f;
-    background:none;border:1px solid transparent;
+    display:grid;place-items:center;height:44px;padding:0;
+    font-family:var(--sans);font-size:var(--t-controle);color:#b3ab9e;
+    background:none;border:0;
   }
-  .cal__dia--livre{
-    cursor:pointer;font-weight:600;color:var(--tinta);
-    background:var(--ouro-veu);border-color:var(--ouro-claro);transition:var(--transicao);
-  }
-  .cal__dia--livre:hover{border-color:var(--ouro)}
+  .cal__dia--livre{cursor:pointer;font-weight:600;color:var(--tinta);background:var(--areia-escura);transition:var(--transicao)}
+  .cal__dia--livre:hover{background:var(--ouro-veu);box-shadow:inset 0 0 0 1px var(--ouro-claro)}
   .cal__dia--livre:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
-  .cal__dia[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:#fff}
+  .cal__dia[aria-pressed="true"]{background:var(--ouro);color:#fff;box-shadow:none}
   /* Enquanto os horários chegam, o calendário aparece em cinza, pulsando. */
-  .cal--carregando .cal__mes{color:transparent;background:#ece7de;min-width:150px}
-  .cal--carregando .cal__dia{color:transparent;background:#efeae2;border-color:#efeae2;animation:calPulso 1.2s ease-in-out infinite alternate}
+  .cal--carregando .cal__mes{color:transparent;background:#ece7de;min-width:190px}
+  .cal--carregando .cal__dia{color:transparent;background:#efeae2;animation:calPulso 1.2s ease-in-out infinite alternate}
   @keyframes calPulso{from{opacity:1}to{opacity:.45}}
-  .ag-aviso{
-    margin:10px 0 0;padding:14px 16px;background:var(--areia);border:1px solid var(--linha);
-    font-family:var(--sans);font-size:var(--t-auxiliar);color:var(--tinta-suave);
+  .agendar__form.ag p.ag-aviso{
+    padding:14px 16px;background:var(--areia);border:1px solid var(--linha);
+    font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.5;color:var(--tinta-suave);
   }
-  .chamada--agendar .agendar__form p.ag-aviso{margin-top:10px;padding:14px 16px}
   .ag-aviso a{color:var(--ouro)}
 
-  /* Horários do dia, logo abaixo do calendário: no máximo seis, cabem sem rolar */
-  .ag-horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .ag-horas .opcao{align-items:center;padding:10px 8px}
-
-  /* Segunda etapa: dados do paciente, só depois de escolher o horário */
-  .ag-dados:not([hidden]){display:contents}
-  .ag-resumo{
-    grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    padding:12px 16px;background:var(--ouro-veu);border-left:2px solid var(--ouro);
-    font-family:var(--sans);line-height:1.5;
+  /* Horários */
+  #ag-horarios{display:flex;flex-direction:column;gap:18px}
+  #ag-horarios[hidden]{display:none}
+  .ag-horas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .ag-hora{
+    position:relative;display:grid;place-items:center;height:50px;cursor:pointer;
+    border:1px solid var(--linha-forte);background:var(--branco);transition:var(--transicao);
+    font-family:var(--sans);font-size:1.0625rem;font-weight:600;color:var(--tinta);
   }
-  .chamada--agendar .agendar__form p.ag-resumo{color:var(--tinta);font-size:var(--t-controle);padding:12px 16px}
+  .ag-hora input{position:absolute;opacity:0;width:0;height:0}
+  .ag-hora:hover{border-color:var(--ouro-medio)}
+  .ag-hora:has(input:checked){border-color:var(--ouro);background:var(--ouro-veu);box-shadow:inset 0 0 0 1px var(--ouro)}
+  .ag-hora:has(input:focus-visible){outline:3px solid var(--ouro);outline-offset:3px}
+
+  /* Botão escuro de avançar */
+  .ag-continuar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:0 20px;
+    cursor:pointer;border:0;background:var(--tinta);color:var(--areia);
+    font-family:var(--sans);font-size:var(--t-controle);font-weight:600;transition:var(--transicao);
+  }
+  .ag-continuar:hover:not(:disabled),.ag-continuar:focus-visible{background:#000}
+  .ag-continuar:disabled{background:var(--linha);color:var(--tinta-suave);cursor:default}
+  .ag-continuar[aria-busy="true"]{opacity:.7;pointer-events:none}
+
+  /* Etapa 2 */
+  .ag-resumo{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+    padding:14px 16px;background:var(--areia);border-left:2px solid var(--ouro);
+    font-family:var(--sans);font-size:var(--t-controle);line-height:1.5;color:var(--tinta);
+  }
+  .ag-resumo strong,.ag-resumo span{display:block}
   .ag-resumo strong{font-weight:600}
-  .ag-trocar{
-    padding:0;background:none;border:0;cursor:pointer;
+  .ag-resumo__valor{font-size:var(--t-auxiliar);color:var(--tinta-suave)}
+  .ag-voltar{
+    flex:none;padding:0;background:none;border:0;cursor:pointer;
     font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;color:var(--ouro);
     text-decoration:underline;text-underline-offset:3px;
   }
-  .ag-privacidade a{color:var(--ouro)}
+  .ag-campos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .agendar__form.ag p.campo__erro{font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;line-height:1.5;color:#9a3412}
+  .agendar__form.ag p.ag-privacidade{font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.55;color:var(--tinta-suave)}
+
+  /* Etapa 3 */
+  .agendar__form.ag p.ag-feito{
+    padding:16px 18px;background:var(--ouro-veu);border-left:2px solid var(--ouro);
+    font-family:var(--sans);font-size:var(--t-controle);line-height:1.6;color:var(--tinta);
+  }
+  .ag-feito strong{display:block;font-size:1.125rem;font-weight:600;margin-bottom:4px}
+  .ag-feito:focus{outline:none}
+
   @media (max-width:560px){
-    .tipos{grid-template-columns:1fr}
-    .cal__grade{gap:3px;padding:8px}
-    .cal__dia{min-height:40px}
-    .cal__mes{font-size:1.0625rem}
+    .agendar__form.ag{padding:22px 18px}
+    .ag-tipo{min-height:56px;padding:8px 6px}
+    .ag-tipo__nome{font-size:.9375rem}
+    .ag-horas{grid-template-columns:repeat(3,1fr)}
+    .ag-campos{grid-template-columns:1fr}
+    .cal__mes{font-size:1.1875rem}
+    .cal__dia{height:42px}
   }
 </style>
 </head>
@@ -139,23 +194,25 @@
           </div>
         </div>
 
-        <form class="agendar__form" id="ag-form" novalidate>
-          <fieldset class="campo campo--largo horarios">
-            <legend>Tipo de consulta</legend>
-            <div class="tipos">
-              <label class="opcao"><input type="radio" name="tipo" value="primeira" checked><span class="opcao__titulo">Primeira consulta</span><span class="opcao__detalhe" data-preco="primeira">&nbsp;</span></label>
-              <label class="opcao"><input type="radio" name="tipo" value="retorno"><span class="opcao__titulo">Retorno</span><span class="opcao__detalhe" data-preco="retorno">&nbsp;</span></label>
+        <form class="agendar__form ag" id="ag-form" novalidate>
+
+          <!-- Etapa 1: tipo, dia e horário -->
+          <div class="ag-etapa" id="ag-etapa1">
+            <p class="ag-passo">Etapa 1 de 2 · Dia e horário</p>
+
+            <fieldset class="ag-tipos">
+              <legend class="sr">Tipo de consulta</legend>
+              <label class="ag-tipo"><input type="radio" name="tipo" value="primeira" checked><span class="ag-tipo__nome">Primeira consulta</span></label>
+              <label class="ag-tipo"><input type="radio" name="tipo" value="retorno"><span class="ag-tipo__nome">Retorno</span></label>
+              <label class="ag-tipo"><input type="radio" name="tipo" value="seguimento"><span class="ag-tipo__nome">Seguimento</span></label>
+            </fieldset>
+            <p class="ag-tipo-info" id="ag-tipo-info" aria-live="polite"></p>
+
+            <div class="ag-rotulo">
+              <span id="ag-rotulo-data">Escolha uma data</span>
+              <button class="ag-atalho" type="button" id="ag-atalho" hidden></button>
             </div>
-          </fieldset>
-
-          <button class="ag-atalho" type="button" id="ag-atalho" hidden>
-            <span class="ag-atalho__rotulo">Próximo horário livre</span>
-            <span class="ag-atalho__quando" id="ag-atalho-quando"></span>
-          </button>
-
-          <fieldset class="campo campo--largo horarios">
-            <legend>Escolha o dia</legend>
-            <div class="cal cal--carregando" id="ag-cal" aria-busy="true">
+            <div class="cal cal--carregando" id="ag-cal" aria-busy="true" aria-labelledby="ag-rotulo-data">
               <div class="cal__topo">
                 <button class="cal__seta" type="button" id="ag-cal-antes" aria-label="Mês anterior" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
                 <span class="cal__mes" id="ag-cal-mes" aria-live="polite">&nbsp;</span>
@@ -164,41 +221,62 @@
               <div class="cal__grade" id="ag-cal-grade"></div>
             </div>
             <p class="ag-aviso" id="ag-aviso" role="status" hidden></p>
-          </fieldset>
 
-          <fieldset class="campo campo--largo horarios" id="ag-horarios" hidden>
-            <legend id="ag-horarios-titulo">Horários</legend>
-            <div class="ag-horas" id="ag-horas"></div>
-          </fieldset>
+            <div id="ag-horarios" hidden>
+              <p class="ag-rotulo" id="ag-horarios-titulo">Horários</p>
+              <div class="ag-horas" id="ag-horas" role="radiogroup" aria-labelledby="ag-horarios-titulo"></div>
+            </div>
 
-          <div class="ag-dados" id="ag-dados" hidden>
-            <p class="ag-resumo"><span id="ag-resumo"></span><button class="ag-trocar" type="button" id="ag-trocar">Trocar horário</button></p>
-            <div class="campo campo--largo">
-              <label for="ag-nome">Nome completo</label>
-              <input type="text" id="ag-nome" autocomplete="name" autocapitalize="words" spellcheck="false" required>
-            </div>
-            <div class="campo">
-              <label for="ag-nascimento">Data de nascimento</label>
-              <input type="text" id="ag-nascimento" autocomplete="bday" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required>
-            </div>
-            <div class="campo">
-              <label for="ag-celular">Celular com DDD</label>
-              <input type="tel" id="ag-celular" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required>
-            </div>
-            <div class="campo campo--largo">
-              <label for="ag-email">E-mail</label>
-              <input type="email" id="ag-email" autocomplete="email" spellcheck="false" required>
-            </div>
-            <div class="armadilha" aria-hidden="true">
-              <label for="ag-site">Não preencha este campo</label>
-              <input type="text" id="ag-site" tabindex="-1" autocomplete="off">
-            </div>
-            <p class="campo__erro" id="ag-erro" role="alert" hidden></p>
-            <button class="btn btn--verde agendar__enviar" type="submit" id="ag-enviar">Confirmar agendamento</button>
-            <p class="agendar__alternativa ag-privacidade">Seus dados vão direto para a agenda da Clinovi, só para marcar a consulta. O site não guarda nada.</p>
+            <button class="ag-continuar" type="button" id="ag-continuar" disabled>
+              <span>Continuar com este horário</span><span aria-hidden="true">→</span>
+            </button>
           </div>
 
-          <p class="campo__feito" id="ag-feito" role="status" hidden></p>
+          <!-- Etapa 2: dados do paciente -->
+          <div class="ag-etapa" id="ag-etapa2" hidden>
+            <p class="ag-passo">Etapa 2 de 2 · Seus dados</p>
+            <div class="ag-resumo">
+              <div>
+                <strong id="ag-resumo-tipo"></strong>
+                <span id="ag-resumo-quando"></span>
+                <span class="ag-resumo__valor" id="ag-resumo-valor"></span>
+              </div>
+              <button class="ag-voltar" type="button" id="ag-voltar">← Trocar</button>
+            </div>
+
+            <div class="ag-campos">
+              <div class="campo campo--largo">
+                <label for="ag-nome">Nome completo</label>
+                <input type="text" id="ag-nome" autocomplete="name" autocapitalize="words" spellcheck="false" required>
+              </div>
+              <div class="campo">
+                <label for="ag-nascimento">Data de nascimento</label>
+                <input type="text" id="ag-nascimento" autocomplete="bday" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required>
+              </div>
+              <div class="campo">
+                <label for="ag-celular">Celular com DDD</label>
+                <input type="tel" id="ag-celular" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required>
+              </div>
+              <div class="campo campo--largo">
+                <label for="ag-email">E-mail</label>
+                <input type="email" id="ag-email" autocomplete="email" spellcheck="false" required>
+              </div>
+              <div class="armadilha" aria-hidden="true">
+                <label for="ag-site">Não preencha este campo</label>
+                <input type="text" id="ag-site" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+
+            <p class="campo__erro" id="ag-erro" role="alert" hidden></p>
+            <button class="ag-continuar" type="submit" id="ag-enviar"><span>Confirmar agendamento</span><span aria-hidden="true">→</span></button>
+            <p class="ag-privacidade">Seus dados vão direto para a agenda da Clinovi, só para marcar a consulta. O site não guarda nada.</p>
+          </div>
+
+          <!-- Etapa 3: confirmação -->
+          <div class="ag-etapa" id="ag-etapa3" hidden>
+            <p class="ag-passo">Consulta marcada</p>
+            <p class="ag-feito" id="ag-feito" role="status" tabindex="-1"></p>
+          </div>
         </form>
       </div>
       </div>
@@ -213,44 +291,65 @@
   var AGENDA_CLINOVI = 'https://sites.clinovi.com.br/_api/embed?s=caiowandenkolk.com.br';
   var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   var SEMANA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
-  var SIGLAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  var INICIAIS = ['D','S','T','Q','Q','S','S'];
+
+  // Nome e explicação de cada tipo. {valor} vira o preço que a Clinovi informa.
+  var TIPOS = {
+    primeira:   { nome: 'Primeira consulta', info: 'Consulta particular: <strong>{valor}</strong>.' },
+    retorno:    { nome: 'Retorno', info: '<strong>Sem custo</strong> em até 30 dias após a última consulta paga, para mostrar exames e ajustar o tratamento. Depois desse prazo, escolha Seguimento.' },
+    seguimento: { nome: 'Seguimento', info: 'Para quem já é paciente: reavaliação dos sintomas, dos exames e do tratamento, quando a última consulta paga foi há mais de 30 dias. Consulta particular: <strong>{valor}</strong>.' }
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $('ag-form');
   if (!form) { return; }
 
+  var etapa1 = $('ag-etapa1'), etapa2 = $('ag-etapa2'), etapa3 = $('ag-etapa3');
   var cal = $('ag-cal'), grade = $('ag-cal-grade'), rotuloMes = $('ag-cal-mes');
   var antes = $('ag-cal-antes'), depois = $('ag-cal-depois'), aviso = $('ag-aviso');
-  var blocoHoras = $('ag-horarios'), caixaHoras = $('ag-horas'), dados = $('ag-dados');
-  var atalho = $('ag-atalho'), erro = $('ag-erro'), feito = $('ag-feito'), enviar = $('ag-enviar');
+  var blocoHoras = $('ag-horarios'), caixaHoras = $('ag-horas'), atalho = $('ag-atalho');
+  var continuar = $('ag-continuar'), erro = $('ag-erro'), enviar = $('ag-enviar');
 
-  var cache = {};          // respostas do Apps Script, por tipo
-  var livres = {};         // 'AAAA-MM-DD' → [{ inicio, fim }]
+  var agenda = null;       // resposta do Apps Script: { tipos: { primeira: { preco, dias } ... } }
+  var livres = {};         // 'AAAA-MM-DD' → [{ inicio, fim }] do tipo escolhido
   var meses = [];          // [ano, mês] com algum dia livre
   var mesAtual = 0;
   var escolha = { data: null, hora: null };
-  var avisoPendente = '';   // recado a mostrar quando a agenda recarregar
+  var avisoPendente = '';
 
   // ---------- textos ----------
   function partes(iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
   function rotuloDia(iso) { var d = partes(iso); return SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
+  function maiuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function rotuloHora(h) { return h.replace(/^0/, '').replace(':00', 'h').replace(':', 'h'); }
   function iso(a, m, d) { return a + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
   function tipoEscolhido() { return form.querySelector('input[name=tipo]:checked').value; }
   function suave() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+  // '800,00' → 'R$ 800'; '0,00' → 'sem custo'
+  function valor(preco) {
+    if (!preco) { return ''; }
+    var n = Number(preco.replace(/\./g, '').replace(',', '.'));
+    if (!n) { return 'sem custo'; }
+    return 'R$ ' + (n % 1 ? preco : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
+  }
+  function precoDoTipo(t) { return agenda && agenda.tipos[t] ? valor(agenda.tipos[t].preco) : ''; }
+
+  function mostrarInfo() {
+    var t = tipoEscolhido(), v = precoDoTipo(t);
+    $('ag-tipo-info').innerHTML = TIPOS[t].info.replace('{valor}', v || 'consulte o consultório');
+  }
 
   // ---------- calendário ----------
-  // Sem dados (carregando), desenha um mês vazio em cinza no lugar.
   function desenharMes() {
     grade.innerHTML = '';
-    SIGLAS.forEach(function (s) {
+    INICIAIS.forEach(function (s) {
       var c = document.createElement('span'); c.className = 'cal__sem'; c.textContent = s; c.setAttribute('aria-hidden', 'true');
       grade.appendChild(c);
     });
     var hoje = new Date();
     var ano = meses.length ? meses[mesAtual][0] : hoje.getFullYear();
     var mes = meses.length ? meses[mesAtual][1] : hoje.getMonth();
-    rotuloMes.textContent = MESES[mes].charAt(0).toUpperCase() + MESES[mes].slice(1) + ' de ' + ano;
+    rotuloMes.textContent = maiuscula(MESES[mes]) + ' de ' + ano;
     var primeiro = new Date(ano, mes, 1).getDay();
     var total = new Date(ano, mes + 1, 0).getDate();
     for (var i = 0; i < primeiro; i++) { grade.appendChild(document.createElement('span')); }
@@ -284,67 +383,63 @@
   // ---------- horários ----------
   function escolherDia(data) {
     escolha = { data: data, hora: null };
+    var p = partes(data);
+    meses.forEach(function (m, i) { if (m[0] === p.getFullYear() && m[1] === p.getMonth()) { mesAtual = i; } });
     desenharMes();
     $('ag-horarios-titulo').textContent = 'Horários de ' + rotuloDia(data);
     caixaHoras.innerHTML = '';
     livres[data].forEach(function (h) {
       var l = document.createElement('label');
-      l.className = 'opcao';
-      l.innerHTML = '<input type="radio" name="hora"><span class="opcao__titulo"></span>';
+      l.className = 'ag-hora';
+      l.innerHTML = '<input type="radio" name="hora"><span></span>';
       l.querySelector('input').value = h.inicio;
-      l.querySelector('.opcao__titulo').textContent = rotuloHora(h.inicio);
+      l.querySelector('span').textContent = rotuloHora(h.inicio);
       caixaHoras.appendChild(l);
     });
     blocoHoras.hidden = false;
-    blocoHoras.classList.remove('painel--trocou'); void blocoHoras.offsetWidth; blocoHoras.classList.add('painel--trocou');
-    mostrarDados(false);
+    continuar.disabled = true;
   }
 
-  caixaHoras.addEventListener('change', function (e) { escolherHora(e.target.value); });
+  caixaHoras.addEventListener('change', function (e) { escolha.hora = e.target.value; continuar.disabled = false; });
 
-  function escolherHora(hora) {
-    escolha.hora = hora;
-    var r = caixaHoras.querySelector('input[value="' + hora + '"]');
-    if (r) { r.checked = true; }
-    var tipo = tipoEscolhido() === 'primeira' ? 'Primeira consulta' : 'Retorno';
-    $('ag-resumo').innerHTML = '';
-    var forte = document.createElement('strong');
-    forte.textContent = tipo;
-    $('ag-resumo').appendChild(forte);
-    $('ag-resumo').appendChild(document.createTextNode(' em ' + rotuloDia(escolha.data) + ', às ' + rotuloHora(hora)));
-    mostrarDados(true);
-  }
-
-  function mostrarDados(sim) {
-    var estava = !dados.hidden;
-    dados.hidden = !sim;
+  // ---------- etapas ----------
+  function irPara(n) {
+    etapa1.hidden = n !== 1; etapa2.hidden = n !== 2; etapa3.hidden = n !== 3;
     erro.hidden = true;
-    if (sim && !estava) {
-      $('ag-resumo').scrollIntoView({ behavior: suave(), block: 'center' });
-    }
+    var alvo = n === 1 ? etapa1 : n === 2 ? etapa2 : etapa3;
+    var topo = form.getBoundingClientRect().top;
+    if (topo < 0) { form.scrollIntoView({ behavior: suave(), block: 'start' }); }
+    if (n === 2) { setTimeout(function () { $('ag-nome').focus({ preventScroll: true }); }, 50); }
+    if (n === 3) { $('ag-feito').focus({ preventScroll: true }); }
+    return alvo;
   }
 
-  $('ag-trocar').addEventListener('click', function () {
-    mostrarDados(false);
-    blocoHoras.scrollIntoView({ behavior: suave(), block: 'center' });
+  continuar.addEventListener('click', function () {
+    if (!escolha.data || !escolha.hora) { return; }
+    var t = tipoEscolhido();
+    $('ag-resumo-tipo').textContent = TIPOS[t].nome;
+    $('ag-resumo-quando').textContent = maiuscula(rotuloDia(escolha.data)) + ', às ' + rotuloHora(escolha.hora);
+    var v = precoDoTipo(t);
+    $('ag-resumo-valor').textContent = v ? (v === 'sem custo' ? 'Sem custo' : 'Consulta particular: ' + v) : '';
+    irPara(2);
   });
+  $('ag-voltar').addEventListener('click', function () { irPara(1); });
 
   // ---------- carregar a agenda ----------
-  function carregar() {
-    var tipo = tipoEscolhido();
+  function carregar(forcar) {
     escolha = { data: null, hora: null };
+    blocoHoras.hidden = true; atalho.hidden = true; aviso.hidden = true; continuar.disabled = true;
+    cal.hidden = false;
+    if (agenda && !forcar) { montar(); return; }
     livres = {}; meses = []; mesAtual = 0;
-    blocoHoras.hidden = true; atalho.hidden = true; aviso.hidden = true; mostrarDados(false);
-    cal.hidden = false; cal.classList.add('cal--carregando'); cal.setAttribute('aria-busy', 'true');
+    cal.classList.add('cal--carregando'); cal.setAttribute('aria-busy', 'true');
     desenharMes();
-    if (cache[tipo]) { montar(cache[tipo]); return; }
     if (!URL_AGENDA) { falhar(); return; }
-    fetch(URL_AGENDA + '?tipo=' + tipo).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r || !r.ok) { throw new Error('agenda'); }
-      cache[tipo] = r;
-      if (tipo === tipoEscolhido()) { montar(r); }
-      precoDoOutro(tipo);
-    })['catch'](function () { if (tipo === tipoEscolhido()) { falhar(); } });
+    fetch(URL_AGENDA).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok || !r.tipos) { throw new Error('agenda'); }
+      agenda = r;
+      montar();
+    })['catch'](falhar);
   }
 
   function falhar() {
@@ -354,24 +449,15 @@
     aviso.hidden = false;
   }
 
-  // Busca em silêncio o outro tipo, só para mostrar o preço dele também.
-  function precoDoOutro(tipo) {
-    var outro = tipo === 'primeira' ? 'retorno' : 'primeira';
-    if (cache[outro] || !URL_AGENDA) { return; }
-    fetch(URL_AGENDA + '?tipo=' + outro).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r || !r.ok) { return; }
-      cache[outro] = r;
-      if (r.preco) { form.querySelector('[data-preco="' + outro + '"]').textContent = 'R$ ' + r.preco; }
-    })['catch'](function () {});
-  }
-
-  function montar(r) {
-    if (r.preco) { form.querySelector('[data-preco="' + tipoEscolhido() + '"]').textContent = 'R$ ' + r.preco; }
+  function montar() {
+    mostrarInfo();
     cal.classList.remove('cal--carregando'); cal.removeAttribute('aria-busy');
-    (r.dias || []).forEach(function (d) {
+    var dados = agenda.tipos[tipoEscolhido()] || { dias: [] };
+    livres = {}; meses = []; mesAtual = 0;
+    dados.dias.forEach(function (d) {
       livres[d.data] = d.horas;
-      var p = partes(d.data), chave = p.getFullYear() * 12 + p.getMonth();
-      if (!meses.some(function (m) { return m[0] * 12 + m[1] === chave; })) { meses.push([p.getFullYear(), p.getMonth()]); }
+      var p = partes(d.data);
+      if (!meses.some(function (m) { return m[0] === p.getFullYear() && m[1] === p.getMonth(); })) { meses.push([p.getFullYear(), p.getMonth()]); }
     });
     if (!meses.length) {
       cal.hidden = true;
@@ -379,9 +465,9 @@
       aviso.hidden = false;
       return;
     }
-    var primeiro = r.dias[0];
-    $('ag-atalho-quando').textContent = rotuloDia(primeiro.data).replace(/^./, function (c) { return c.toUpperCase(); }) +
-      ', às ' + rotuloHora(primeiro.horas[0].inicio);
+    var primeiro = dados.dias[0];
+    var pd = partes(primeiro.data);
+    atalho.textContent = 'Próximo livre: ' + SEMANA[pd.getDay()] + ', ' + pd.getDate() + '/' + (pd.getMonth() + 1) + ', às ' + rotuloHora(primeiro.horas[0].inicio) + ' →';
     atalho.hidden = false;
     escolherDia(primeiro.data);
     if (avisoPendente) { aviso.textContent = avisoPendente; aviso.hidden = false; avisoPendente = ''; }
@@ -389,13 +475,14 @@
 
   // Atalho: escolhe de uma vez o primeiro dia e o primeiro horário livres.
   atalho.addEventListener('click', function () {
-    var dias = cache[tipoEscolhido()].dias;
-    mesAtual = 0;
+    var dias = agenda.tipos[tipoEscolhido()].dias;
     escolherDia(dias[0].data);
-    escolherHora(dias[0].horas[0].inicio);
+    var r = caixaHoras.querySelector('input');
+    r.checked = true; escolha.hora = r.value; continuar.disabled = false;
+    continuar.focus();
   });
 
-  form.addEventListener('change', function (e) { if (e.target.name === 'tipo') { carregar(); } });
+  form.addEventListener('change', function (e) { if (e.target.name === 'tipo') { carregar(false); } });
 
   // ---------- máscaras: 11973203905 → (11) 97320-3905; 05031990 → 05/03/1990 ----------
   var celular = $('ag-celular'), nascimento = $('ag-nascimento');
@@ -427,28 +514,29 @@
   // ---------- envio ----------
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (etapa2.hidden) { return; }
     erro.hidden = true;
     form.querySelectorAll('[aria-invalid]').forEach(function (c) { c.removeAttribute('aria-invalid'); });
 
     var nome = $('ag-nome'), email = $('ag-email');
-    if (!escolha.data || !escolha.hora) { return mostrarErro('Escolha o dia e o horário da consulta.'); }
     if (nome.value.trim().split(/\s+/).length < 2) { return mostrarErro('Escreva o nome completo.', nome); }
     if (!nascimentoISO()) { return mostrarErro('Confira a data de nascimento (dia/mês/ano).', nascimento); }
     if (!/^\d{10,11}$/.test(celular.value.replace(/\D/g, ''))) { return mostrarErro('Confira o celular, com DDD.', celular); }
     if (!/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(email.value.trim())) { return mostrarErro('Confira o e-mail.', email); }
 
-    var resumo = $('ag-resumo').textContent;
+    var tipo = tipoEscolhido();
+    var quando = $('ag-resumo-quando').textContent;
+    var rotulo = enviar.querySelector('span');
     enviar.setAttribute('aria-busy', 'true');
-    enviar.textContent = 'Marcando… pode levar até meio minuto';
-
-    var pronto = function () { enviar.removeAttribute('aria-busy'); enviar.textContent = 'Confirmar agendamento'; };
+    rotulo.textContent = 'Marcando… pode levar até meio minuto';
+    var pronto = function () { enviar.removeAttribute('aria-busy'); rotulo.textContent = 'Confirmar agendamento'; };
 
     // text/plain evita a verificação prévia, que o Apps Script não responde.
     fetch(URL_AGENDA, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
-        tipo: tipoEscolhido(), data: escolha.data, hora: escolha.hora,
+        tipo: tipo, data: escolha.data, hora: escolha.hora,
         nome: nome.value.trim(), nascimento: nascimentoISO(),
         celular: celular.value, email: email.value.trim(),
         website: $('ag-site').value
@@ -456,18 +544,16 @@
     }).then(function (r) { return r.json(); }).then(function (r) {
       pronto();
       if (r && r.ok) {
-        Array.prototype.forEach.call(form.children, function (el) { if (el !== feito) { el.hidden = true; } });
-        feito.innerHTML = '<strong>Consulta marcada.</strong>';
-        feito.appendChild(document.createTextNode(resumo +
+        var feito = $('ag-feito');
+        feito.innerHTML = '<strong>' + TIPOS[tipo].nome + '</strong>';
+        feito.appendChild(document.createTextNode(quando +
           ', na Av. Paulista, 1048 — 18º andar. A equipe reconfirma na véspera. Se precisar remarcar, fale pelo WhatsApp.'));
-        feito.hidden = false;
-        feito.setAttribute('tabindex', '-1'); feito.focus({ preventScroll: true });
-        feito.scrollIntoView({ behavior: suave(), block: 'center' });
+        irPara(3);
         return;
       }
       if (r && r.erro === 'ocupado') {
         avisoPendente = 'Esse horário acabou de ser ocupado. Escolha outro, por favor.';
-        cache = {}; carregar();
+        irPara(1); carregar(true);
         return;
       }
       if (r && r.erro === 'dados') { return mostrarErro('Confira os dados: nome completo, data de nascimento, celular com DDD e e-mail.'); }
@@ -480,7 +566,7 @@
     });
   });
 
-  carregar();
+  carregar(true);
 })();
 </script>
 </body>

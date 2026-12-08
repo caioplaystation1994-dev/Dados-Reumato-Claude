@@ -28,7 +28,7 @@ var UNIDADE = '1';
 var FORMA = 'Particular';
 
 // O site fala em "primeira" e "retorno"; a Clinovi espera os nomes dela.
-var TIPOS = { primeira: '1ª Consulta', retorno: 'Retorno' };
+var TIPOS = { primeira: '1ª Consulta', retorno: 'Retorno', seguimento: 'Seguimento' };
 
 // Teto de agendamentos pelo site por hora, contra robôs e cliques repetidos.
 var LIMITE_POR_HORA = 15;
@@ -41,29 +41,65 @@ var LIMITE_POR_HORA = 15;
 // cópia guardada na hora. Se a cópia faltar, busca na hora mesmo.
 var VALIDADE = 30 * 60;   // segundos que a cópia guardada vale
 
-/** GET ?tipo=primeira|retorno → { ok, preco, dias: [{ data, horas: [{ inicio, fim }] }] } */
+/**
+ * GET → { ok, em, tipos: { primeira|retorno|seguimento: { preco, dias: [{ data, horas: [{ inicio, fim }] }] } } }
+ * GET ?tipo=primeira → só aquele tipo, no formato antigo { ok, preco, dias } (página de teste antiga).
+ */
 function doGet(e) {
   try {
-    var chave = e.parameter.tipo || 'primeira';
-    if (!TIPOS[chave]) { return responder({ ok: false, erro: 'tipo' }); }
-    var texto = CacheService.getScriptCache().get('disp-' + chave) || guardar(chave);
+    var texto = CacheService.getScriptCache().get('disp') || guardar();
+    var chave = e && e.parameter && e.parameter.tipo;
+    if (chave) {
+      var r = JSON.parse(texto), t = r.tipos[chave];
+      if (!t) { return responder({ ok: false, erro: 'tipo' }); }
+      return responder({ ok: true, preco: t.preco, dias: t.dias, em: r.em });
+    }
     return ContentService.createTextOutput(texto).setMimeType(ContentService.MimeType.JSON);
   } catch (erro) {
     return responder({ ok: false, erro: 'clinovi' });
   }
 }
 
-/** Busca na Clinovi e guarda a disponibilidade de um tipo. Devolve o JSON. */
-function guardar(chave) {
-  var tipo = TIPOS[chave];
-  var texto = JSON.stringify({ ok: true, preco: preco(tipo), dias: disponibilidade(tipo), em: new Date().toISOString() });
-  CacheService.getScriptCache().put('disp-' + chave, texto, VALIDADE);
+/**
+ * Busca na Clinovi os três tipos de uma vez e guarda. Devolve o JSON.
+ * As consultas vão em paralelo, em duas rodadas (datas, depois horários),
+ * para caber folgado no limite de tempo do Google mesmo com a Clinovi lenta.
+ */
+function guardar() {
+  var chaves = Object.keys(TIPOS);
+  var precos = precosDosTipos();
+
+  var respDatas = UrlFetchApp.fetchAll(chaves.map(function (k) {
+    return { url: endereco({ act: 'datas', unidade: UNIDADE, tipo: TIPOS[k] }), muteHttpExceptions: true };
+  }));
+  var pedidos = [];
+  chaves.forEach(function (k, i) {
+    var r = JSON.parse(respDatas[i].getContentText());
+    (r.option || []).forEach(function (html) {
+      var m = String(html).match(/value='(\d{4}-\d{2}-\d{2})'/);
+      if (m) { pedidos.push({ chave: k, data: m[1] }); }
+    });
+  });
+
+  var respHoras = UrlFetchApp.fetchAll(pedidos.map(function (p) {
+    return { url: endereco({ act: 'horarios', unidade: UNIDADE, tipo: TIPOS[p.chave], forma: FORMA, data: p.data }), muteHttpExceptions: true };
+  }));
+  var tipos = {};
+  chaves.forEach(function (k) { tipos[k] = { preco: precos[TIPOS[k]] || '', dias: [] }; });
+  pedidos.forEach(function (p, i) {
+    var horas = horasLivres(JSON.parse(respHoras[i].getContentText()));
+    // Datas que a Clinovi lista mas recusa (feriado, dia sem agenda) ficam de fora.
+    if (horas.length) { tipos[p.chave].dias.push({ data: p.data, horas: horas }); }
+  });
+
+  var texto = JSON.stringify({ ok: true, em: new Date().toISOString(), tipos: tipos });
+  CacheService.getScriptCache().put('disp', texto, VALIDADE);
   return texto;
 }
 
 /** Chamada pelo acionador a cada 5 minutos. */
 function atualizarDisponibilidade() {
-  Object.keys(TIPOS).forEach(guardar);
+  guardar();
 }
 
 /** Rode uma vez, à mão, no editor do Apps Script. */
@@ -75,39 +111,15 @@ function instalarAcionador() {
   atualizarDisponibilidade();
 }
 
-function preco(tipo) {
+/** { '1ª Consulta': '800,00', 'Retorno': '0,00', ... } */
+function precosDosTipos() {
   var r = pedir({ act: 'tipo', unidade: UNIDADE });
-  var opcoes = (r.dados && r.dados.option) || [];
-  for (var i = 0; i < opcoes.length; i++) {
-    var html = opcoes[i].option;
-    if (html.indexOf("value='" + tipo + "'") !== -1) {
-      var m = html.match(/-\s*([\d.]+,\d{2})\s*</);
-      return m ? m[1] : '';
-    }
-  }
-  return '';
-}
-
-function disponibilidade(tipo) {
-  var r = pedir({ act: 'datas', unidade: UNIDADE, tipo: tipo });
-  var datas = (r.option || []).map(function (html) {
-    var m = String(html).match(/value='(\d{4}-\d{2}-\d{2})'/);
-    return m ? m[1] : null;
-  }).filter(Boolean);
-
-  // Uma consulta de horários por data, todas ao mesmo tempo.
-  var pedidos = datas.map(function (data) {
-    return { url: endereco({ act: 'horarios', unidade: UNIDADE, tipo: tipo, forma: FORMA, data: data }), muteHttpExceptions: true };
+  var precos = {};
+  ((r.dados && r.dados.option) || []).forEach(function (o) {
+    var m = String(o.option).match(/value='([^']*)'[^>]*>[^<]*-\s*([\d.]+,\d{2})\s*</);
+    if (m) { precos[m[1]] = m[2]; }
   });
-  var respostas = UrlFetchApp.fetchAll(pedidos);
-
-  var dias = [];
-  respostas.forEach(function (resp, i) {
-    var horas = horasLivres(JSON.parse(resp.getContentText()));
-    // Datas que a Clinovi lista mas recusa (feriado, dia sem agenda) ficam de fora.
-    if (horas.length) { dias.push({ data: datas[i], horas: horas }); }
-  });
-  return dias;
+  return precos;
 }
 
 function horasLivres(r) {
@@ -197,19 +209,20 @@ function doPost(e) {
   }
 }
 
-// Tira o horário recém-marcado das cópias guardadas, sem esperar o acionador.
+// Tira o horário recém-marcado da cópia guardada, sem esperar o acionador.
+// A agenda do médico é uma só: o horário sai dos três tipos.
 function tirarDaCopia(data, hora) {
   var cache = CacheService.getScriptCache();
-  Object.keys(TIPOS).forEach(function (chave) {
-    var texto = cache.get('disp-' + chave);
-    if (!texto) { return; }
-    var r = JSON.parse(texto);
-    r.dias = r.dias.map(function (d) {
+  var texto = cache.get('disp');
+  if (!texto) { return; }
+  var r = JSON.parse(texto);
+  Object.keys(r.tipos).forEach(function (k) {
+    r.tipos[k].dias = r.tipos[k].dias.map(function (d) {
       if (d.data === data) { d.horas = d.horas.filter(function (h) { return h.inicio !== hora; }); }
       return d;
     }).filter(function (d) { return d.horas.length; });
-    cache.put('disp-' + chave, JSON.stringify(r), VALIDADE);
   });
+  cache.put('disp', JSON.stringify(r), VALIDADE);
 }
 
 // O formulário da própria Clinovi formata o celular com a máscara
@@ -239,5 +252,5 @@ function responder(objeto) {
 
 /** Rode à mão no editor para testar a consulta sem marcar nada. */
 function testarConsulta() {
-  Logger.log(JSON.stringify({ preco: preco(TIPOS.primeira), dias: disponibilidade(TIPOS.primeira) }, null, 2));
+  Logger.log(guardar());
 }
