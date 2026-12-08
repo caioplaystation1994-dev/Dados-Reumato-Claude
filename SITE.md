@@ -643,7 +643,7 @@ O agendamento é feito no próprio site, com o Google Agenda do consultório,
 - [x] Apagar o projeto antigo do Apps Script ligado à Clinovi, com o acionador de 5 minutos — feito em 08/12 (seção 9)
 - [x] Apagar o projeto de teste "Agenda consultório" no script.google.com — feito em 08/12 (seção 9)
 - [x] Confirmar a verificação em duas etapas da conta Google do consultório — resolvido em 08/12 (seção 9)
-- [ ] Colar o `agenda-google.gs` novo em script.google.com, salvar e rodar `instalar` uma vez, para criar o acionador mensal dos feriados (seção 9)
+- [x] Colar o `agenda-google.gs` novo em script.google.com, salvar e rodar `instalar` uma vez, para criar o acionador mensal dos feriados — feito em 08/12 (seção 9)
 - [x] Confirmar a resposta do suporte do GitHub ao pedido de limpeza de 08/12 e testar se os commits antigos ainda abrem — resolvido em 08/12 (seção 12)
 - [x] Conferir no Registro.br quem consta como contato administrativo do domínio — resolvido em 08/12 (seção 10)
 - [x] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço — resolvido em 08/12 (seção 5)
