@@ -141,8 +141,9 @@ function doPost(e) {
 
     if (!tipo || !/^\d{4}-\d{2}-\d{2}$/.test(data) || !/^\d{2}:\d{2}$/.test(hora) ||
         nome.length < 5 || nome.indexOf(' ') === -1 || nome.length > 120 ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120 ||
+        !/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(email) || email.length > 120 ||
         !/^\d{10,11}$/.test(celular) || !/^\d{4}-\d{2}-\d{2}$/.test(nascimento)) {
+      console.log('Dados recusados pela validação do script');
       return responder({ ok: false, erro: 'dados' });
     }
 
@@ -176,7 +177,11 @@ function doPost(e) {
       muteHttpExceptions: true
     });
 
-    var r = JSON.parse(resposta.getContentText());
+    var bruto = resposta.getContentText();
+    // Registro para diagnóstico, visível só em Execuções no Apps Script.
+    // Só a resposta da Clinovi, cortada: os dados do paciente não entram.
+    console.log('Clinovi respondeu HTTP ' + resposta.getResponseCode() + ': ' + bruto.slice(0, 300));
+    var r = JSON.parse(bruto);
     if (r && r.dados && r.dados.success) {
       cache.put('agendamentos-hora', String(contagem + 1), 3600);
       tirarDaCopia(data, hora);
@@ -185,6 +190,7 @@ function doPost(e) {
     // A mensagem da Clinovi não contém dado do paciente; volta para o site mostrar.
     return responder({ ok: false, erro: 'recusado', mensagem: String((r && r.dados && r.dados.error) || '').slice(0, 200) });
   } catch (erro) {
+    console.log('Falha no agendamento: ' + erro);
     return responder({ ok: false, erro: 'falha' });
   } finally {
     trava.releaseLock();

@@ -290,7 +290,7 @@
     if (nome.value.trim().split(/\s+/).length < 2) { return mostrarErro('Escreva o nome completo.', nome); }
     if (!nascimentoISO()) { return mostrarErro('Confira a data de nascimento (dia/mês/ano).', nascimento); }
     if (!/^\d{10,11}$/.test(celular.value.replace(/\D/g, ''))) { return mostrarErro('Confira o celular, com DDD.', celular); }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { return mostrarErro('Confira o e-mail.', email); }
+    if (!/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(email.value.trim())) { return mostrarErro('Confira o e-mail.', email); }
 
     enviar.setAttribute('aria-busy', 'true');
     enviar.textContent = 'Marcando… pode levar até meio minuto';
@@ -322,11 +322,16 @@
         cache = {}; carregar();
         return mostrarErro('Esse horário acabou de ser ocupado. Escolha outro, por favor.');
       }
-      throw new Error('recusado');
+      enviar.removeAttribute('aria-busy');
+      enviar.textContent = 'Confirmar agendamento';
+      if (r && r.erro === 'dados') { return mostrarErro('Confira os dados: nome completo, data de nascimento, celular com DDD e e-mail.'); }
+      // A Clinovi explica a recusa (feriado, horário, cadastro): mostra a explicação dela.
+      var motivo = r && r.mensagem ? ' A agenda respondeu: “' + r.mensagem + '”.' : '';
+      mostrarErro('Não consegui marcar agora.' + motivo + ' Tente de novo ou fale pelo WhatsApp. (código: ' + ((r && r.erro) || 'sem resposta') + ')');
     })['catch'](function () {
       enviar.removeAttribute('aria-busy');
       enviar.textContent = 'Confirmar agendamento';
-      mostrarErro('Não consegui marcar agora. Tente de novo ou fale pelo WhatsApp.');
+      mostrarErro('Não consegui marcar agora. Tente de novo ou fale pelo WhatsApp. (código: conexão)');
     });
   });
 
