@@ -507,9 +507,19 @@ do agendamento (o histórico está na seção 10).
   (R$ 800, quando já passaram mais de 30 dias). As explicações que o paciente
   lê ficam em `TIPOS` no `main.js`.
 - Os feriados nacionais e de São Paulo, mais as vésperas de Natal e Ano
-  Novo, foram lançados na agenda como eventos de dia inteiro **até o fim de
-  2027** (lista `FERIADOS` no script). Para atender num deles, apague o
-  evento.
+  Novo, entram na agenda como eventos de dia inteiro. **São lançados
+  sozinhos**: no dia 1º de cada mês, a função `lancarFeriados` lança o ano
+  corrente e o seguinte (os de 2028 entram em janeiro de 2027). As datas são
+  calculadas em `feriadosDoAno`, inclusive as que dependem da Páscoa
+  (Carnaval, Sexta-feira Santa, Corpus Christi). Para atender num feriado,
+  apague o evento: cada ano é lançado uma única vez e fica anotado nas
+  propriedades do script (`feriados-AAAA`), então o evento apagado não volta.
+  2026 e 2027 vieram de uma lista fixa, usada até dezembro de 2026, e já
+  estão anotados.
+- **Feriado criado ou mudado por lei nova não entra sozinho.** Acrescente-o
+  em `feriadosDoAno`, apague a anotação `feriados-AAAA` do ano em
+  *Configurações do projeto → Propriedades do script* e rode `lancarFeriados`;
+  os que já existem não se duplicam.
 
 **Dados de saúde (LGPD):** nome, nascimento, celular e e-mail ficam só nos
 eventos da agenda, na conta do consultório — que deve ter verificação em duas
@@ -522,7 +532,10 @@ Editar em script.google.com, salvar e ir em *Implantar → Gerenciar
 implantações → lápis → Versão: Nova versão → Implantar*. **Criar uma
 implantação nova muda o endereço**, e aí `URL_AGENDA` no `main.js` precisa
 mudar junto. A função `instalar` pode ser rodada de novo sem duplicar nada
-(recria o lembrete diário e completa os feriados que faltarem).
+(recria o lembrete diário e o acionador mensal dos feriados, e lança os
+anos que ainda não foram lançados). Os acionadores rodam o código salvo, não
+a implantação: uma mudança só nos feriados ou nos lembretes vale ao salvar,
+sem implantação nova.
 `testarConsulta` mostra os dias livres sem marcar nada.
 
 ### Por que não a Clinovi
@@ -630,7 +643,7 @@ O agendamento é feito no próprio site, com o Google Agenda do consultório,
 - [x] Apagar o projeto antigo do Apps Script ligado à Clinovi, com o acionador de 5 minutos — feito em 08/12 (seção 9)
 - [x] Apagar o projeto de teste "Agenda consultório" no script.google.com — feito em 08/12 (seção 9)
 - [x] Confirmar a verificação em duas etapas da conta Google do consultório — resolvido em 08/12 (seção 9)
-- [ ] Em dezembro de 2027, acrescentar os feriados de 2028 em `FERIADOS` e rodar `instalar` (seção 9)
+- [ ] Colar o `agenda-google.gs` novo em script.google.com, salvar e rodar `instalar` uma vez, para criar o acionador mensal dos feriados (seção 9)
 - [x] Confirmar a resposta do suporte do GitHub ao pedido de limpeza de 08/12 e testar se os commits antigos ainda abrem — resolvido em 08/12 (seção 12)
 - [x] Conferir no Registro.br quem consta como contato administrativo do domínio — resolvido em 08/12 (seção 10)
 - [x] Alinhar com a Clinovi sobre o Perfil da Empresa no mesmo endereço — resolvido em 08/12 (seção 5)
