@@ -51,6 +51,7 @@ var TIPOS = {
 var NOME_AGENDA = 'Consultório — Agendamentos';
 var REMETENTE = 'Consultório Dr. Caio Wandenkolk';
 var ENDERECO = 'Av. Paulista, 1048 — 18º andar — Bela Vista, São Paulo/SP';
+var MAPA = 'https://www.google.com/maps/search/?api=1&query=Av.+Paulista%2C+1048%2C+Bela+Vista%2C+S%C3%A3o+Paulo+-+SP%2C+01310-100';
 var WHATSAPP = '(11) 99455-8543';
 var FUSO = 'America/Sao_Paulo';
 
@@ -205,7 +206,9 @@ function avisarPaciente(nome, email, tipo, ini) {
       tipo.nome + (tipo.preco === '0,00' ? ' (sem custo)' : ' (particular, R$ ' + tipo.preco.replace(',00', '') + ')'),
       quando,
       ENDERECO,
+      'Como chegar: ' + MAPA,
       '',
+      'Chegue 15 minutos antes.',
       'Leve seus exames e a lista dos remédios que usa.',
       'Na véspera, você recebe um lembrete por e-mail.',
       '',
@@ -254,7 +257,9 @@ function enviarLembretes() {
           '',
           quandoPorExtenso(ev.getStartTime()),
           ENDERECO,
+          'Como chegar: ' + MAPA,
           '',
+          'Chegue 15 minutos antes.',
           'Se não puder vir, avise pelo WhatsApp ' + WHATSAPP + ', para o horário ficar livre para outra pessoa.',
           '',
           REMETENTE
