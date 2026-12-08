@@ -22,25 +22,82 @@
   .teste-topo{padding:28px 0 0}
 
   /* ---- Tela de agendamento ligada à agenda da Clinovi ---- */
-  .agendar__form .horarios__dias{grid-template-columns:repeat(2,1fr)}
   .tipos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .ag-carregando{
-    margin:0;padding:14px 16px;background:var(--areia);border:1px dashed var(--linha-forte);
+
+  /* Atalho para o primeiro horário livre */
+  .ag-atalho{
+    grid-column:1 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+    width:100%;padding:12px 16px;cursor:pointer;text-align:left;
+    background:var(--branco);border:1px dashed var(--ouro-medio);transition:var(--transicao);
+  }
+  .ag-atalho:hover,.ag-atalho:focus-visible{border-style:solid;border-color:var(--ouro);background:var(--ouro-veu)}
+  .ag-atalho__rotulo{font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ouro)}
+  .ag-atalho__quando{font-family:var(--sans);font-size:var(--t-controle);font-weight:600;color:var(--tinta)}
+
+  /* Calendário */
+  .cal{border:1px solid var(--linha-forte);background:var(--branco)}
+  .cal__topo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--linha)}
+  .cal__mes{font-family:var(--serif);font-size:1.1875rem;font-weight:600;color:var(--tinta);white-space:nowrap}
+  .cal__seta{
+    display:grid;place-items:center;width:40px;height:40px;cursor:pointer;
+    background:none;border:1px solid var(--linha-forte);color:var(--tinta);transition:var(--transicao);
+  }
+  .cal__seta:hover:not(:disabled){border-color:var(--ouro);color:var(--ouro)}
+  .cal__seta:disabled{opacity:.3;cursor:default}
+  .cal__seta svg{width:16px;height:16px}
+  .cal__grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:10px}
+  .cal__sem{
+    padding:2px 0 6px;text-align:center;
+    font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);
+  }
+  .cal__dia{
+    display:grid;place-items:center;min-height:42px;padding:0;
+    font-family:var(--sans);font-size:var(--t-controle);color:#a49c8f;
+    background:none;border:1px solid transparent;
+  }
+  .cal__dia--livre{
+    cursor:pointer;font-weight:600;color:var(--tinta);
+    background:var(--ouro-veu);border-color:var(--ouro-claro);transition:var(--transicao);
+  }
+  .cal__dia--livre:hover{border-color:var(--ouro)}
+  .cal__dia--livre:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+  .cal__dia[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:#fff}
+  /* Enquanto os horários chegam, o calendário aparece em cinza, pulsando. */
+  .cal--carregando .cal__mes{color:transparent;background:#ece7de;min-width:150px}
+  .cal--carregando .cal__dia{color:transparent;background:#efeae2;border-color:#efeae2;animation:calPulso 1.2s ease-in-out infinite alternate}
+  @keyframes calPulso{from{opacity:1}to{opacity:.45}}
+  .ag-aviso{
+    margin:10px 0 0;padding:14px 16px;background:var(--areia);border:1px solid var(--linha);
     font-family:var(--sans);font-size:var(--t-auxiliar);color:var(--tinta-suave);
   }
-  .ag-mais{
-    margin-top:10px;padding:0;background:none;border:0;cursor:pointer;
+  .chamada--agendar .agendar__form p.ag-aviso{margin-top:10px;padding:14px 16px}
+  .ag-aviso a{color:var(--ouro)}
+
+  /* Horários do dia, logo abaixo do calendário: no máximo seis, cabem sem rolar */
+  .ag-horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ag-horas .opcao{align-items:center;padding:10px 8px}
+
+  /* Segunda etapa: dados do paciente, só depois de escolher o horário */
+  .ag-dados:not([hidden]){display:contents}
+  .ag-resumo{
+    grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:12px 16px;background:var(--ouro-veu);border-left:2px solid var(--ouro);
+    font-family:var(--sans);line-height:1.5;
+  }
+  .chamada--agendar .agendar__form p.ag-resumo{color:var(--tinta);font-size:var(--t-controle);padding:12px 16px}
+  .ag-resumo strong{font-weight:600}
+  .ag-trocar{
+    padding:0;background:none;border:0;cursor:pointer;
     font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;color:var(--ouro);
     text-decoration:underline;text-underline-offset:3px;
   }
-  .ag-resumo{
-    grid-column:1 / -1;margin:0;padding:12px 16px;
-    background:var(--areia);border-left:2px solid var(--ouro-claro);
-    font-family:var(--sans);font-size:var(--t-controle);color:var(--tinta);line-height:1.5;
-  }
-  .chamada--agendar .agendar__form p.ag-resumo{color:var(--tinta);font-size:var(--t-controle)}
   .ag-privacidade a{color:var(--ouro)}
-  @media (max-width:560px){ .tipos{grid-template-columns:1fr} }
+  @media (max-width:560px){
+    .tipos{grid-template-columns:1fr}
+    .cal__grade{gap:3px;padding:8px}
+    .cal__dia{min-height:40px}
+    .cal__mes{font-size:1.0625rem}
+  }
 </style>
 </head>
 <body>
@@ -85,51 +142,63 @@
         <form class="agendar__form" id="ag-form" novalidate>
           <fieldset class="campo campo--largo horarios">
             <legend>Tipo de consulta</legend>
-            <div class="tipos" id="ag-tipos">
+            <div class="tipos">
               <label class="opcao"><input type="radio" name="tipo" value="primeira" checked><span class="opcao__titulo">Primeira consulta</span><span class="opcao__detalhe" data-preco="primeira">&nbsp;</span></label>
               <label class="opcao"><input type="radio" name="tipo" value="retorno"><span class="opcao__titulo">Retorno</span><span class="opcao__detalhe" data-preco="retorno">&nbsp;</span></label>
             </div>
           </fieldset>
 
+          <button class="ag-atalho" type="button" id="ag-atalho" hidden>
+            <span class="ag-atalho__rotulo">Próximo horário livre</span>
+            <span class="ag-atalho__quando" id="ag-atalho-quando"></span>
+          </button>
+
           <fieldset class="campo campo--largo horarios">
-            <legend>Dia e horário</legend>
-            <p class="ag-carregando" id="ag-carregando" role="status">Carregando os horários livres…</p>
-            <div class="horarios__dias" id="ag-dias"></div>
-            <button class="ag-mais" type="button" id="ag-mais" hidden>Ver mais datas</button>
-            <div class="painel" id="ag-painel" hidden>
-              <span class="painel__titulo" id="ag-painel-titulo"></span>
-              <div class="horarios__horas" id="ag-horas"></div>
+            <legend>Escolha o dia</legend>
+            <div class="cal cal--carregando" id="ag-cal" aria-busy="true">
+              <div class="cal__topo">
+                <button class="cal__seta" type="button" id="ag-cal-antes" aria-label="Mês anterior" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <span class="cal__mes" id="ag-cal-mes" aria-live="polite">&nbsp;</span>
+                <button class="cal__seta" type="button" id="ag-cal-depois" aria-label="Próximo mês" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+              <div class="cal__grade" id="ag-cal-grade"></div>
             </div>
+            <p class="ag-aviso" id="ag-aviso" role="status" hidden></p>
           </fieldset>
 
-          <div class="campo campo--largo">
-            <label for="ag-nome">Nome completo</label>
-            <input type="text" id="ag-nome" autocomplete="name" autocapitalize="words" spellcheck="false" required>
-          </div>
-          <div class="campo">
-            <label for="ag-nascimento">Data de nascimento</label>
-            <input type="text" id="ag-nascimento" autocomplete="bday" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required>
-          </div>
-          <div class="campo">
-            <label for="ag-celular">Celular com DDD</label>
-            <input type="tel" id="ag-celular" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required>
-          </div>
-          <div class="campo campo--largo">
-            <label for="ag-email">E-mail</label>
-            <input type="email" id="ag-email" autocomplete="email" spellcheck="false" required>
+          <fieldset class="campo campo--largo horarios" id="ag-horarios" hidden>
+            <legend id="ag-horarios-titulo">Horários</legend>
+            <div class="ag-horas" id="ag-horas"></div>
+          </fieldset>
+
+          <div class="ag-dados" id="ag-dados" hidden>
+            <p class="ag-resumo"><span id="ag-resumo"></span><button class="ag-trocar" type="button" id="ag-trocar">Trocar horário</button></p>
+            <div class="campo campo--largo">
+              <label for="ag-nome">Nome completo</label>
+              <input type="text" id="ag-nome" autocomplete="name" autocapitalize="words" spellcheck="false" required>
+            </div>
+            <div class="campo">
+              <label for="ag-nascimento">Data de nascimento</label>
+              <input type="text" id="ag-nascimento" autocomplete="bday" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required>
+            </div>
+            <div class="campo">
+              <label for="ag-celular">Celular com DDD</label>
+              <input type="tel" id="ag-celular" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" required>
+            </div>
+            <div class="campo campo--largo">
+              <label for="ag-email">E-mail</label>
+              <input type="email" id="ag-email" autocomplete="email" spellcheck="false" required>
+            </div>
+            <div class="armadilha" aria-hidden="true">
+              <label for="ag-site">Não preencha este campo</label>
+              <input type="text" id="ag-site" tabindex="-1" autocomplete="off">
+            </div>
+            <p class="campo__erro" id="ag-erro" role="alert" hidden></p>
+            <button class="btn btn--verde agendar__enviar" type="submit" id="ag-enviar">Confirmar agendamento</button>
+            <p class="agendar__alternativa ag-privacidade">Seus dados vão direto para a agenda da Clinovi, só para marcar a consulta. O site não guarda nada.</p>
           </div>
 
-          <div class="armadilha" aria-hidden="true">
-            <label for="ag-site">Não preencha este campo</label>
-            <input type="text" id="ag-site" tabindex="-1" autocomplete="off">
-          </div>
-
-          <p class="ag-resumo" id="ag-resumo" hidden></p>
-          <p class="campo__erro" id="ag-erro" role="alert" hidden></p>
           <p class="campo__feito" id="ag-feito" role="status" hidden></p>
-
-          <button class="btn btn--verde agendar__enviar" type="submit" id="ag-enviar">Confirmar agendamento</button>
-          <p class="agendar__alternativa ag-privacidade" id="ag-privacidade">Seus dados vão direto para a agenda da Clinovi, só para marcar a consulta. O site não guarda nada.</p>
         </form>
       </div>
       </div>
@@ -141,60 +210,154 @@
 (function () {
   // Endereço do Apps Script (agenda-clinovi.gs), que termina em /exec.
   var URL_AGENDA = 'https://script.google.com/macros/s/AKfycbwiDoqh5f0znjiIy9ipr9SuOibgem69SqKunQv-f-mQpOXvJ16T8xxrCbX-m5nRfJg0/exec';
-
   var AGENDA_CLINOVI = 'https://sites.clinovi.com.br/_api/embed?s=caiowandenkolk.com.br';
-  var DATAS_VISIVEIS = 6;
   var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  var SEMANA = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  var SEMANA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  var SIGLAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('ag-form'), caixaDias = $('ag-dias'), caixaHoras = $('ag-horas');
-  var painel = $('ag-painel'), carregando = $('ag-carregando'), mais = $('ag-mais');
-  var erro = $('ag-erro'), feito = $('ag-feito'), resumo = $('ag-resumo'), enviar = $('ag-enviar');
-  var dias = [], cache = {};
+  var form = $('ag-form');
+  if (!form) { return; }
 
-  function rotuloData(iso, comSemana) {
-    var p = iso.split('-').map(Number);
-    var d = new Date(p[0], p[1] - 1, p[2]);
-    return (comSemana ? SEMANA[d.getDay()] + ', ' : '') + d.getDate() + ' de ' + MESES[d.getMonth()];
-  }
+  var cal = $('ag-cal'), grade = $('ag-cal-grade'), rotuloMes = $('ag-cal-mes');
+  var antes = $('ag-cal-antes'), depois = $('ag-cal-depois'), aviso = $('ag-aviso');
+  var blocoHoras = $('ag-horarios'), caixaHoras = $('ag-horas'), dados = $('ag-dados');
+  var atalho = $('ag-atalho'), erro = $('ag-erro'), feito = $('ag-feito'), enviar = $('ag-enviar');
+
+  var cache = {};          // respostas do Apps Script, por tipo
+  var livres = {};         // 'AAAA-MM-DD' → [{ inicio, fim }]
+  var meses = [];          // [ano, mês] com algum dia livre
+  var mesAtual = 0;
+  var escolha = { data: null, hora: null };
+  var avisoPendente = '';   // recado a mostrar quando a agenda recarregar
+
+  // ---------- textos ----------
+  function partes(iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function rotuloDia(iso) { var d = partes(iso); return SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
   function rotuloHora(h) { return h.replace(/^0/, '').replace(':00', 'h').replace(':', 'h'); }
-
-  function opcao(grupo, valor, titulo) {
-    var l = document.createElement('label');
-    l.className = 'opcao';
-    l.innerHTML = '<input type="radio" name="' + grupo + '"><span class="opcao__titulo"></span>';
-    l.querySelector('input').value = valor;
-    l.querySelector('.opcao__titulo').textContent = titulo;
-    return l;
-  }
-
+  function iso(a, m, d) { return a + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
   function tipoEscolhido() { return form.querySelector('input[name=tipo]:checked').value; }
+  function suave() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
 
-  function falhaCarregar() {
-    carregando.innerHTML = 'Não consegui carregar os horários agora. <a href="' + AGENDA_CLINOVI +
-      '" target="_blank" rel="noopener">Abra a agenda da Clinovi</a> ou fale pelo WhatsApp.';
+  // ---------- calendário ----------
+  // Sem dados (carregando), desenha um mês vazio em cinza no lugar.
+  function desenharMes() {
+    grade.innerHTML = '';
+    SIGLAS.forEach(function (s) {
+      var c = document.createElement('span'); c.className = 'cal__sem'; c.textContent = s; c.setAttribute('aria-hidden', 'true');
+      grade.appendChild(c);
+    });
+    var hoje = new Date();
+    var ano = meses.length ? meses[mesAtual][0] : hoje.getFullYear();
+    var mes = meses.length ? meses[mesAtual][1] : hoje.getMonth();
+    rotuloMes.textContent = MESES[mes].charAt(0).toUpperCase() + MESES[mes].slice(1) + ' de ' + ano;
+    var primeiro = new Date(ano, mes, 1).getDay();
+    var total = new Date(ano, mes + 1, 0).getDate();
+    for (var i = 0; i < primeiro; i++) { grade.appendChild(document.createElement('span')); }
+    for (var d = 1; d <= total; d++) {
+      var chave = iso(ano, mes, d);
+      var livre = !!livres[chave];
+      var b = document.createElement(livre ? 'button' : 'span');
+      b.className = 'cal__dia' + (livre ? ' cal__dia--livre' : '');
+      b.textContent = d;
+      if (livre) {
+        b.type = 'button';
+        b.dataset.data = chave;
+        b.setAttribute('aria-label', rotuloDia(chave) + ', com horário livre');
+        b.setAttribute('aria-pressed', chave === escolha.data ? 'true' : 'false');
+      } else {
+        b.setAttribute('aria-hidden', 'true');
+      }
+      grade.appendChild(b);
+    }
+    antes.disabled = !meses.length || mesAtual === 0;
+    depois.disabled = !meses.length || mesAtual === meses.length - 1;
   }
 
+  grade.addEventListener('click', function (e) {
+    var b = e.target.closest('.cal__dia--livre');
+    if (b) { escolherDia(b.dataset.data); }
+  });
+  antes.addEventListener('click', function () { mesAtual--; desenharMes(); });
+  depois.addEventListener('click', function () { mesAtual++; desenharMes(); });
+
+  // ---------- horários ----------
+  function escolherDia(data) {
+    escolha = { data: data, hora: null };
+    desenharMes();
+    $('ag-horarios-titulo').textContent = 'Horários de ' + rotuloDia(data);
+    caixaHoras.innerHTML = '';
+    livres[data].forEach(function (h) {
+      var l = document.createElement('label');
+      l.className = 'opcao';
+      l.innerHTML = '<input type="radio" name="hora"><span class="opcao__titulo"></span>';
+      l.querySelector('input').value = h.inicio;
+      l.querySelector('.opcao__titulo').textContent = rotuloHora(h.inicio);
+      caixaHoras.appendChild(l);
+    });
+    blocoHoras.hidden = false;
+    blocoHoras.classList.remove('painel--trocou'); void blocoHoras.offsetWidth; blocoHoras.classList.add('painel--trocou');
+    mostrarDados(false);
+  }
+
+  caixaHoras.addEventListener('change', function (e) { escolherHora(e.target.value); });
+
+  function escolherHora(hora) {
+    escolha.hora = hora;
+    var r = caixaHoras.querySelector('input[value="' + hora + '"]');
+    if (r) { r.checked = true; }
+    var tipo = tipoEscolhido() === 'primeira' ? 'Primeira consulta' : 'Retorno';
+    $('ag-resumo').innerHTML = '';
+    var forte = document.createElement('strong');
+    forte.textContent = tipo;
+    $('ag-resumo').appendChild(forte);
+    $('ag-resumo').appendChild(document.createTextNode(' em ' + rotuloDia(escolha.data) + ', às ' + rotuloHora(hora)));
+    mostrarDados(true);
+  }
+
+  function mostrarDados(sim) {
+    var estava = !dados.hidden;
+    dados.hidden = !sim;
+    erro.hidden = true;
+    if (sim && !estava) {
+      $('ag-resumo').scrollIntoView({ behavior: suave(), block: 'center' });
+    }
+  }
+
+  $('ag-trocar').addEventListener('click', function () {
+    mostrarDados(false);
+    blocoHoras.scrollIntoView({ behavior: suave(), block: 'center' });
+  });
+
+  // ---------- carregar a agenda ----------
   function carregar() {
     var tipo = tipoEscolhido();
-    caixaDias.innerHTML = ''; caixaHoras.innerHTML = '';
-    painel.hidden = true; mais.hidden = true; resumo.hidden = true;
-    carregando.hidden = false; carregando.textContent = 'Carregando os horários livres…';
-    if (cache[tipo]) { desenhar(cache[tipo]); return; }
-    if (!URL_AGENDA) { falhaCarregar(); return; }
+    escolha = { data: null, hora: null };
+    livres = {}; meses = []; mesAtual = 0;
+    blocoHoras.hidden = true; atalho.hidden = true; aviso.hidden = true; mostrarDados(false);
+    cal.hidden = false; cal.classList.add('cal--carregando'); cal.setAttribute('aria-busy', 'true');
+    desenharMes();
+    if (cache[tipo]) { montar(cache[tipo]); return; }
+    if (!URL_AGENDA) { falhar(); return; }
     fetch(URL_AGENDA + '?tipo=' + tipo).then(function (r) { return r.json(); }).then(function (r) {
       if (!r || !r.ok) { throw new Error('agenda'); }
       cache[tipo] = r;
-      if (tipo === tipoEscolhido()) { desenhar(r); }
+      if (tipo === tipoEscolhido()) { montar(r); }
       precoDoOutro(tipo);
-    })['catch'](falhaCarregar);
+    })['catch'](function () { if (tipo === tipoEscolhido()) { falhar(); } });
+  }
+
+  function falhar() {
+    cal.hidden = true;
+    aviso.innerHTML = 'Não consegui carregar os horários agora. <a href="' + AGENDA_CLINOVI +
+      '" target="_blank" rel="noopener">Abra a agenda da Clinovi</a> ou fale pelo WhatsApp.';
+    aviso.hidden = false;
   }
 
   // Busca em silêncio o outro tipo, só para mostrar o preço dele também.
   function precoDoOutro(tipo) {
     var outro = tipo === 'primeira' ? 'retorno' : 'primeira';
-    if (cache[outro]) { return; }
+    if (cache[outro] || !URL_AGENDA) { return; }
     fetch(URL_AGENDA + '?tipo=' + outro).then(function (r) { return r.json(); }).then(function (r) {
       if (!r || !r.ok) { return; }
       cache[outro] = r;
@@ -202,56 +365,39 @@
     })['catch'](function () {});
   }
 
-  function desenhar(r) {
-    var preco = form.querySelector('[data-preco="' + tipoEscolhido() + '"]');
-    if (r.preco) { preco.textContent = 'R$ ' + r.preco; }
-    dias = r.dias || [];
-    if (!dias.length) {
-      carregando.innerHTML = 'Não há horários livres nas próximas semanas. Fale pelo WhatsApp para entrar na lista de espera.';
+  function montar(r) {
+    if (r.preco) { form.querySelector('[data-preco="' + tipoEscolhido() + '"]').textContent = 'R$ ' + r.preco; }
+    cal.classList.remove('cal--carregando'); cal.removeAttribute('aria-busy');
+    (r.dias || []).forEach(function (d) {
+      livres[d.data] = d.horas;
+      var p = partes(d.data), chave = p.getFullYear() * 12 + p.getMonth();
+      if (!meses.some(function (m) { return m[0] * 12 + m[1] === chave; })) { meses.push([p.getFullYear(), p.getMonth()]); }
+    });
+    if (!meses.length) {
+      cal.hidden = true;
+      aviso.textContent = 'Não há horários livres nas próximas semanas. Fale pelo WhatsApp para entrar na lista de espera.';
+      aviso.hidden = false;
       return;
     }
-    carregando.hidden = true;
-    dias.forEach(function (d, i) {
-      var o = opcao('dia', d.data, rotuloData(d.data, true));
-      if (i >= DATAS_VISIVEIS) { o.hidden = true; o.dataset.extra = ''; }
-      caixaDias.appendChild(o);
-    });
-    mais.hidden = dias.length <= DATAS_VISIVEIS;
+    var primeiro = r.dias[0];
+    $('ag-atalho-quando').textContent = rotuloDia(primeiro.data).replace(/^./, function (c) { return c.toUpperCase(); }) +
+      ', às ' + rotuloHora(primeiro.horas[0].inicio);
+    atalho.hidden = false;
+    escolherDia(primeiro.data);
+    if (avisoPendente) { aviso.textContent = avisoPendente; aviso.hidden = false; avisoPendente = ''; }
   }
 
-  function diaEscolhido() {
-    var i = caixaDias.querySelector('input:checked');
-    return i && dias.filter(function (d) { return d.data === i.value; })[0];
-  }
-  function horaEscolhida() { var i = caixaHoras.querySelector('input:checked'); return i && i.value; }
-
-  function atualizarResumo() {
-    var d = diaEscolhido(), h = horaEscolhida();
-    if (!d || !h) { resumo.hidden = true; return; }
-    var tipo = tipoEscolhido() === 'primeira' ? 'Primeira consulta' : 'Retorno';
-    resumo.textContent = tipo + ' em ' + rotuloData(d.data, true).toLowerCase() + ', às ' + rotuloHora(h) + '.';
-    resumo.hidden = false;
-  }
-
-  form.addEventListener('change', function (e) {
-    if (e.target.name === 'tipo') { carregar(); }
-    if (e.target.name === 'dia') {
-      var d = diaEscolhido();
-      caixaHoras.innerHTML = '';
-      d.horas.forEach(function (h) { caixaHoras.appendChild(opcao('hora', h.inicio, rotuloHora(h.inicio))); });
-      $('ag-painel-titulo').textContent = 'Horários de ' + rotuloData(d.data, true).toLowerCase();
-      painel.hidden = false;
-      painel.classList.remove('painel--trocou'); void painel.offsetWidth; painel.classList.add('painel--trocou');
-    }
-    atualizarResumo();
+  // Atalho: escolhe de uma vez o primeiro dia e o primeiro horário livres.
+  atalho.addEventListener('click', function () {
+    var dias = cache[tipoEscolhido()].dias;
+    mesAtual = 0;
+    escolherDia(dias[0].data);
+    escolherHora(dias[0].horas[0].inicio);
   });
 
-  mais.addEventListener('click', function () {
-    caixaDias.querySelectorAll('[data-extra]').forEach(function (o) { o.hidden = false; });
-    mais.hidden = true;
-  });
+  form.addEventListener('change', function (e) { if (e.target.name === 'tipo') { carregar(); } });
 
-  // Máscaras: 11973203905 → (11) 97320-3905; 05031990 → 05/03/1990
+  // ---------- máscaras: 11973203905 → (11) 97320-3905; 05031990 → 05/03/1990 ----------
   var celular = $('ag-celular'), nascimento = $('ag-nascimento');
   celular.addEventListener('input', function () {
     var d = celular.value.replace(/\D/g, '').slice(0, 11);
@@ -278,59 +424,58 @@
     if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
   }
 
+  // ---------- envio ----------
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     erro.hidden = true;
     form.querySelectorAll('[aria-invalid]').forEach(function (c) { c.removeAttribute('aria-invalid'); });
 
-    var d = diaEscolhido(), h = horaEscolhida();
     var nome = $('ag-nome'), email = $('ag-email');
-    if (!d) { return mostrarErro('Escolha o dia da consulta.'); }
-    if (!h) { return mostrarErro('Escolha o horário da consulta.'); }
+    if (!escolha.data || !escolha.hora) { return mostrarErro('Escolha o dia e o horário da consulta.'); }
     if (nome.value.trim().split(/\s+/).length < 2) { return mostrarErro('Escreva o nome completo.', nome); }
     if (!nascimentoISO()) { return mostrarErro('Confira a data de nascimento (dia/mês/ano).', nascimento); }
     if (!/^\d{10,11}$/.test(celular.value.replace(/\D/g, ''))) { return mostrarErro('Confira o celular, com DDD.', celular); }
     if (!/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(email.value.trim())) { return mostrarErro('Confira o e-mail.', email); }
 
+    var resumo = $('ag-resumo').textContent;
     enviar.setAttribute('aria-busy', 'true');
     enviar.textContent = 'Marcando… pode levar até meio minuto';
+
+    var pronto = function () { enviar.removeAttribute('aria-busy'); enviar.textContent = 'Confirmar agendamento'; };
 
     // text/plain evita a verificação prévia, que o Apps Script não responde.
     fetch(URL_AGENDA, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
-        tipo: tipoEscolhido(), data: d.data, hora: h,
+        tipo: tipoEscolhido(), data: escolha.data, hora: escolha.hora,
         nome: nome.value.trim(), nascimento: nascimentoISO(),
         celular: celular.value, email: email.value.trim(),
         website: $('ag-site').value
       })
     }).then(function (r) { return r.json(); }).then(function (r) {
-      enviar.removeAttribute('aria-busy');
-      enviar.textContent = 'Confirmar agendamento';
+      pronto();
       if (r && r.ok) {
-        form.querySelectorAll('.campo, .agendar__enviar, .ag-privacidade').forEach(function (el) { el.hidden = true; });
+        Array.prototype.forEach.call(form.children, function (el) { if (el !== feito) { el.hidden = true; } });
         feito.innerHTML = '<strong>Consulta marcada.</strong>';
-        feito.appendChild(document.createTextNode(resumo.textContent.replace(/\.$/, '') +
+        feito.appendChild(document.createTextNode(resumo +
           ', na Av. Paulista, 1048 — 18º andar. A equipe reconfirma na véspera. Se precisar remarcar, fale pelo WhatsApp.'));
-        resumo.hidden = true; feito.hidden = false;
+        feito.hidden = false;
         feito.setAttribute('tabindex', '-1'); feito.focus({ preventScroll: true });
-        feito.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        feito.scrollIntoView({ behavior: suave(), block: 'center' });
         return;
       }
       if (r && r.erro === 'ocupado') {
+        avisoPendente = 'Esse horário acabou de ser ocupado. Escolha outro, por favor.';
         cache = {}; carregar();
-        return mostrarErro('Esse horário acabou de ser ocupado. Escolha outro, por favor.');
+        return;
       }
-      enviar.removeAttribute('aria-busy');
-      enviar.textContent = 'Confirmar agendamento';
       if (r && r.erro === 'dados') { return mostrarErro('Confira os dados: nome completo, data de nascimento, celular com DDD e e-mail.'); }
       // A Clinovi explica a recusa (feriado, horário, cadastro): mostra a explicação dela.
       var motivo = r && r.mensagem ? ' A agenda respondeu: “' + r.mensagem + '”.' : '';
       mostrarErro('Não consegui marcar agora.' + motivo + ' Tente de novo ou fale pelo WhatsApp. (código: ' + ((r && r.erro) || 'sem resposta') + ')');
     })['catch'](function () {
-      enviar.removeAttribute('aria-busy');
-      enviar.textContent = 'Confirmar agendamento';
+      pronto();
       mostrarErro('Não consegui marcar agora. Tente de novo ou fale pelo WhatsApp. (código: conexão)');
     });
   });
