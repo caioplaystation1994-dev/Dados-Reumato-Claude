@@ -9,7 +9,7 @@ daqui a um ano deve conseguir se orientar só por ele.
 
 Ele fica na **raiz do repositório**, fora de `docs/`, de propósito: tudo que
 está dentro de `docs/` é publicado no domínio, e este arquivo descreve a tela de
-senha das ferramentas internas e o endereço direto da carteira. Não deve ficar
+senha das ferramentas internas. Não deve ficar
 acessível em `caiowandenkolk.com.br/README.md` — era o que acontecia até
 novembro de 2026, quando ele ainda morava em `docs/`.
 
@@ -414,7 +414,6 @@ Uso interno, publicadas junto ao site:
 | `/app/` | Portal com o menu das ferramentas |
 | `/app/documentos_ambulatorio.html` | Relatório, receitas, exames, vacinas, atestado |
 | `/app/laudo_imunobiologicos.html` | Laudo de imunobiológicos (DUT 65/ANS) |
-| `/app/investimentos.html` | Carteira — não linkada no portal, só pelo endereço direto |
 
 Não são indexadas: cada arquivo tem `noindex` e o `robots.txt` bloqueia `/app/`.
 

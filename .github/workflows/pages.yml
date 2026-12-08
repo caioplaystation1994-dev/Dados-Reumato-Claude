@@ -50,8 +50,7 @@ jobs:
       - name: Conferir o site antes de publicar
         run: |
           for f in docs/app/documentos_ambulatorio.html \
-                   docs/app/laudo_imunobiologicos.html \
-                   docs/app/investimentos.html; do
+                   docs/app/laudo_imunobiologicos.html; do
             grep -q 'src="gate.js"' "$f" || { echo "::error::$f sem a tela de senha"; exit 1; }
           done
           if grep -q 'Sistema de Documentos' docs/index.html; then

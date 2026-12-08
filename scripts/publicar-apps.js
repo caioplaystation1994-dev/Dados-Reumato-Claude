@@ -30,10 +30,6 @@ const DESTINO = path.join(RAIZ, 'docs', 'app');
 const APPS = [
   'documentos_ambulatorio.html',
   'laudo_imunobiologicos.html',
-  // Carteira de investimentos: publicada atrás da mesma senha, mas de
-  // propósito fora do portal em docs/app/index.html — só se chega nela pelo
-  // endereço direto.
-  'investimentos.html',
 ];
 
 const INJECAO = [

@@ -1,6 +1,3 @@
-testes/node_modules/
-testes/capturas/
-testes/package-lock.json
 *.png
 
 # Backups da carteira: dados financeiros pessoais, nunca versionados.
