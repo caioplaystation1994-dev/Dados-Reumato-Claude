@@ -31,7 +31,7 @@
 // ---------------------------------------------------------------- ajustes
 
 // Quem recebe o aviso de cada consulta marcada pelo site e as respostas dos pacientes.
-var EMAIL_EQUIPE = '';
+var EMAIL_EQUIPE = 'contato@caiowandenkolk.com.br';
 
 // Dia da semana (0 domingo … 6 sábado) → horas de início das consultas.
 var GRADE = {
