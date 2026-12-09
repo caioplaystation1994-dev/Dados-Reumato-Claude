@@ -604,6 +604,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 @media (max-width:760px){
   .container{padding:0 24px}
+  .sobre__foto{display:none}  /* a mesma foto já abre a primeira tela do celular */
   .secao{padding:72px 0}
   .heroi{padding:64px 0}
   .cabecalho__interno{min-height:76px}
