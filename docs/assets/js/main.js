@@ -70,7 +70,7 @@
 
   // Telas do celular: até 760px, cada seção abre sozinha, como uma página,
   // a partir do endereço (#atuacao, #sobre, #agendar...). A página inicial
-  // mostra só o herói e os resumos. O botão de voltar do celular e os links
+  // mostra só o menu da inicial e o herói. O botão de voltar do celular e os links
   // diretos (caiowandenkolk.com.br/#agendar) funcionam, porque tudo sai do
   // endereço. No desktop a página continua inteira.
   var raiz = document.documentElement;
