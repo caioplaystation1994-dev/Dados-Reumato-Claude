@@ -502,13 +502,13 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .ao-topo:hover,.ao-topo:focus-visible{background:var(--ouro-veu);border-color:var(--ouro)}
 .ao-topo svg{width:19px;height:19px;position:relative}
 
-/* ---------- Navegação rápida (só no celular) ----------
-   Três atalhos em coluna dentro do herói, abaixo do título (a ordem do
-   herói no celular está em "max-width:760px"). Escondidos por padrão; o
-   bloco aparece em "max-width:760px", o mesmo ponto em que o cabeçalho e as
-   seções passam ao layout de celular. O cabeçalho fixo não cobre o destino
-   por causa do scroll-padding-top do html. */
+/* ---------- Atalhos ----------
+   No celular, três botões em coluna dentro do herói, abaixo do título (a
+   ordem do herói no celular está em "max-width:760px"). No desktop, eles e
+   os do menu da inicial viram os blocos da grade do herói ("Herói do
+   desktop"). Escondidos por padrão até um dos dois layouts ligá-los. */
 .atalhos{display:none}
+.atalho__sub{display:none}
 .atalhos__lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 /* Botões grandes, preenchidos e sem moldura, como no exemplo de referência.
    As cores são provisórias: a identidade visual será revista depois. */
@@ -527,17 +527,16 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .atalho__seta{width:24px;height:24px;flex-shrink:0;transition:var(--transicao)}
 .atalho:hover .atalho__seta,.atalho:focus-visible .atalho__seta{transform:translateX(3px)}
 
-/* ---------- Telas do celular ----------
-   No celular, main.js põe a classe .telas no <html>: a página inicial mostra
-   só o menu da inicial e o herói, e cada seção abre sozinha, como uma página
-   (.tela-aberta no <html>, .tela-atual na seção), com a barra "Início" no
-   topo. Sem JavaScript, ou no desktop, nada disto vale e a página continua
+/* ---------- Telas ----------
+   main.js põe a classe .telas no <html>: a página inicial mostra só o herói
+   (com o menu da inicial dentro dele), e cada seção abre sozinha, como uma
+   página (.tela-aberta no <html>, .tela-atual na seção), com a barra
+   "Início" no topo. Sem JavaScript nada disto vale e a página continua
    inteira. */
 .tela-voltar,.menu-inicio{display:none}
 .telas main > .secao{display:none}
 .telas main > .secao.tela-atual{display:block}
 .telas.tela-aberta .heroi,.telas.tela-aberta .menu-inicio{display:none}
-.telas .menu-inicio{display:block;background:var(--branco);border-bottom:1px solid var(--linha)}
 .telas.tela-aberta .tela-voltar{display:block}
 .telas.tela-aberta .secao.tela-atual{padding-top:24px}
 .telas .secao h2[tabindex="-1"]:focus{outline:none}
@@ -558,6 +557,9 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   color:var(--tinta);text-decoration:none;transition:var(--transicao);
 }
 .menu-inicio__lista a:hover,.menu-inicio__lista a:focus-visible,.menu-inicio__lista a:active{background:var(--ouro-veu);color:var(--ouro)}
+.menu-inicio__lista .atalho__icone,.menu-inicio__lista .atalho__seta{display:none}
+.nav a[aria-current="page"]{color:var(--ouro)}
+.nav a[aria-current="page"]::after{transform:scaleX(1)}
 
 /* ---------- Página de erro ---------- */
 .erro{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 0}
@@ -602,6 +604,84 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .cartao:nth-child(3){border-left:0;padding-left:0}
   .rodape__grade{grid-template-columns:1fr 1fr;gap:44px}
 }
+/* ---------- Herói do desktop ----------
+   Primeira tela em blocos, no desenho do exemplo que o Caio mandou: um
+   cartão grande com título, texto, "Atuação e formação" e a foto; ao lado,
+   "Agendar consulta" e "Localização e contato"; embaixo, "Como posso te
+   ajudar", "Como é a consulta" e "Dúvidas frequentes". Os <nav>, <ul> e o
+   <div> do texto somem do layout (display:contents) para que cada
+   <li class="ir ir--…"> ocupe o seu lugar numa grade de 12 colunas. O
+   fundo do cartão é o ::before da grade. As cores são provisórias. */
+@media (min-width:761px){
+  .heroi{padding:28px 0 72px;background:none}
+  .heroi__monograma,.heroi .rotulo,.heroi__acoes,.selos{display:none}
+  .heroi__grade{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+    grid-template-rows:minmax(180px,auto) minmax(140px,auto) auto;gap:20px;align-items:stretch;
+  }
+  .heroi__grade::before{content:"";grid-column:1/9;grid-row:1/3;background:var(--ouro-veu);border-radius:20px}
+  .heroi__grade > div:first-child{grid-column:1/6;grid-row:1;align-self:end;padding:48px 0 0 48px;position:relative}
+  .heroi h1{font-size:clamp(2.125rem,1.25rem + 1.6vw,2.875rem);line-height:1.1;margin-bottom:18px}
+  .heroi__texto{margin:0;font-size:1.125rem;max-width:34ch}
+  .heroi__retrato{grid-column:6/9;grid-row:1/3;max-width:none;position:relative}
+  .retrato{position:absolute;inset:0;aspect-ratio:auto;padding:0;border:0;background:none;border-radius:0 20px 20px 0}
+  .retrato::before{display:none}
+  .retrato img{position:absolute;inset:0;object-position:50% 20%}
+
+  .atalhos,.atalhos__lista,.menu-inicio,.menu-inicio .container,.menu-inicio__lista{display:contents}
+  .ir{display:flex}
+  .ir > a{
+    flex:1;display:flex;align-items:center;justify-content:flex-start;gap:18px;min-height:0;
+    padding:24px 28px;border:0;border-radius:20px;background:var(--branco);box-shadow:var(--sombra);
+    text-align:left;font-family:var(--serif);font-size:1.3125rem;font-weight:500;line-height:1.25;
+    color:var(--tinta);text-decoration:none;transition:var(--transicao);
+  }
+  .ir > a:hover,.ir > a:focus-visible{background:var(--ouro-veu);color:var(--tinta)}
+  .ir .atalho__icone{
+    display:grid;place-items:center;flex-shrink:0;width:52px;height:52px;border-radius:14px;
+    background:var(--ouro-veu);color:var(--ouro);opacity:1;
+  }
+  .ir .atalho__icone svg{width:26px;height:26px}
+  .ir .atalho__texto{flex:1;min-width:0}
+  .ir .atalho__sub{display:block;margin-top:5px;font-family:var(--sans);font-size:.9375rem;font-weight:400;line-height:1.4;color:var(--tinta-suave)}
+  .ir .atalho__seta{display:block;width:24px;height:24px;flex-shrink:0}
+  .ir > a:hover .atalho__seta,.ir > a:focus-visible .atalho__seta{transform:translateX(3px)}
+
+  .ir--sobre{grid-column:1/6;grid-row:2;align-self:end;padding:0 0 40px 48px;position:relative}
+  .ir--sobre > a{flex:none;gap:10px;padding:8px 0;background:none;box-shadow:none;border-radius:0;font-family:var(--sans);font-size:1.0625rem;font-weight:600;color:var(--ouro)}
+  .ir--sobre > a:hover,.ir--sobre > a:focus-visible{background:none;color:var(--tinta)}
+  .ir--sobre .atalho__icone{display:none}
+  .ir--sobre .atalho__seta{width:20px;height:20px}
+
+  .ir--agendar{grid-column:9/13;grid-row:1}
+  .ir--contato{grid-column:9/13;grid-row:2}
+  .ir--agendar > a,.ir--contato > a{font-size:1.5rem;padding:28px 32px}
+  .ir--agendar > a{background:var(--tinta);color:var(--areia)}
+  .ir--agendar > a:hover,.ir--agendar > a:focus-visible{background:#000;color:var(--areia)}
+  .ir--contato > a{background:var(--ouro);color:#fff}
+  .ir--contato > a:hover,.ir--contato > a:focus-visible{background:#5f4b23;color:#fff}
+  .ir--agendar .atalho__icone,.ir--contato .atalho__icone{background:rgba(255,255,255,.12);color:inherit}
+
+  .ir--atuacao > a,.ir--consulta > a,.ir--duvidas > a{padding:22px 24px;gap:16px}
+  .ir--atuacao{grid-column:1/5;grid-row:3}
+  .ir--consulta{grid-column:5/9;grid-row:3}
+  .ir--duvidas{grid-column:9/13;grid-row:3}
+}
+/* Entre 761 e 1000px o cartão ocupa a largura toda; os dois blocos coloridos
+   vão para a linha de baixo, e os três últimos empilham ícone e texto. */
+@media (min-width:761px) and (max-width:1000px){
+  .heroi__grade{grid-template-rows:minmax(180px,auto) minmax(110px,auto) auto auto}
+  .heroi__grade::before{grid-column:1/13}
+  .heroi__grade > div:first-child,.ir--sobre{grid-column:1/8}
+  .heroi__retrato{grid-column:8/13}
+  .ir--agendar{grid-column:1/7;grid-row:3}
+  .ir--contato{grid-column:7/13;grid-row:3}
+  .ir--atuacao{grid-row:4}
+  .ir--consulta{grid-row:4}
+  .ir--duvidas{grid-row:4}
+  .ir--atuacao > a,.ir--consulta > a,.ir--duvidas > a{flex-direction:column;align-items:flex-start;padding:24px}
+  .ir--atuacao .atalho__seta,.ir--consulta .atalho__seta,.ir--duvidas .atalho__seta{display:none}
+}
 @media (max-width:760px){
   .container{padding:0 24px}
   .sobre__foto{display:none}  /* a mesma foto já abre a primeira tela do celular */
@@ -635,6 +715,8 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .heroi__retrato{order:1;max-width:none;margin:0 -24px 18px}  /* anula a margem do .container */
   .heroi h1{order:2;font-size:1.875rem;line-height:1.12;margin-bottom:16px}
   .atalhos{display:block;order:3}
+  .menu-inicio{order:0;margin:0 -24px}  /* faixa de ponta a ponta, logo abaixo do cabeçalho */
+  .telas .menu-inicio{display:block;background:var(--branco);border-bottom:1px solid var(--linha)}
   .heroi .rotulo{order:4;margin:36px 0 10px;font-size:.8125rem}
   .heroi__texto{order:5;margin:0 0 24px}
   .heroi__acoes{display:none}
@@ -651,7 +733,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .grade--3,.condicoes,.rodape__grade,.rodape__base{grid-template-columns:1fr}
   .rodape__aviso{text-align:left}
   .heroi__acoes{align-self:stretch;width:100%}
-  .heroi__retrato{margin-left:-20px;margin-right:-20px}
+  .heroi__retrato,.menu-inicio{margin-left:-20px;margin-right:-20px}
   .heroi__acoes .btn{width:100%}
   .selos li{border-right:0;padding-right:0;margin-right:0;width:100%}
 }
@@ -677,7 +759,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .btn{padding:13px 18px}
   .contato-lista__numero{margin-right:0;width:100%}
   .atalho{gap:12px;padding:12px 16px;font-size:1.0625rem}
-  .heroi__retrato{margin-left:-16px;margin-right:-16px}
+  .heroi__retrato,.menu-inicio{margin-left:-16px;margin-right:-16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -685,7 +767,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .revelar{opacity:1;transform:none}
 }
 @media print{
-  .cabecalho,.zap,.chamada,.menu-botao,.atalhos{display:none}
+  .cabecalho,.zap,.chamada,.menu-botao,.atalhos,.menu-inicio{display:none}
   body{background:#fff;font-size:12pt}
 }
 

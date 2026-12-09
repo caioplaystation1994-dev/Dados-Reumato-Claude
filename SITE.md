@@ -280,8 +280,21 @@ sozinha, como uma página, com a barra "Início" no topo (`.tela-voltar`). Tudo
 sai do endereço (`#atuacao`, `#consulta`, `#sobre`, `#duvidas`, `#contato`,
 `#agendar`), então o botão de voltar do celular, o menu e os links diretos
 (`caiowandenkolk.com.br/#agendar`) funcionam. O conteúdo continua todo no
-HTML, então o Google lê tudo. Sem JavaScript, ou no desktop, a página continua
-inteira. Código em "Telas do celular", em `main.js` e `style.css`.
+HTML, então o Google lê tudo. Sem JavaScript, a página continua inteira.
+Código em "Telas", em `main.js` e `style.css`.
+
+**Desktop: primeira tela em blocos e telas separadas.** Desde dezembro de 2026
+o desktop também abre cada seção como uma tela, igual ao celular, e o item da
+tela aberta fica marcado no menu do cabeçalho (que ganhou "Início"). A
+primeira tela segue um exemplo que o Caio mandou: um cartão grande com título,
+texto, "Atuação e formação" e o retrato de terno; ao lado, "Agendar consulta"
+(escuro) e "Localização e contato" (dourado); embaixo, "Como posso te
+ajudar", "Como é a consulta" e "Dúvidas frequentes", com subtítulo. São os
+mesmos seis links dos atalhos e do menu da inicial do celular: cada
+`<li class="ir ir--…">` ganha o seu lugar numa grade de 12 colunas ("Herói do
+desktop" no `style.css`). Rótulo, botão do herói e selos não aparecem ali; CRM
+e RQE seguem no rodapé. Testado em 1366 × 768 (a primeira tela cabe inteira),
+1280, 1110 e 900 px. As cores são provisórias.
 
 ---
 
