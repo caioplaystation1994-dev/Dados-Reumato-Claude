@@ -109,6 +109,28 @@
 
 <main id="conteudo">
 
+  <!-- Telas do celular: no celular, cada seção abaixo abre sozinha, como uma
+       página, e a inicial mostra só o menu abaixo e o herói. Esta barra aparece
+       no topo de cada tela. Ver "Telas do celular" em main.js e style.css;
+       sem JavaScript, ou no desktop, a página continua inteira. -->
+  <div class="tela-voltar">
+    <div class="container">
+      <a href="#topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Início</a>
+    </div>
+  </div>
+
+  <!-- Menu da página inicial, só nas telas do celular: os assuntos que não
+       estão nos botões grandes do herói. -->
+  <nav class="menu-inicio" aria-label="Mais assuntos">
+    <div class="container">
+      <ul class="menu-inicio__lista">
+        <li><a href="#consulta">Como é a consulta</a></li>
+        <li><a href="#duvidas">Dúvidas frequentes</a></li>
+        <li><a href="#contato">Localização e contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <!-- ============ HERÓI ============ -->
   <section class="heroi" id="topo">
     <span class="heroi__monograma" aria-hidden="true">W</span>

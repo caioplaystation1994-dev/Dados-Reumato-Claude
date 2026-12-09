@@ -527,6 +527,38 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .atalho__seta{width:24px;height:24px;flex-shrink:0;transition:var(--transicao)}
 .atalho:hover .atalho__seta,.atalho:focus-visible .atalho__seta{transform:translateX(3px)}
 
+/* ---------- Telas do celular ----------
+   No celular, main.js põe a classe .telas no <html>: a página inicial mostra
+   só o menu da inicial e o herói, e cada seção abre sozinha, como uma página
+   (.tela-aberta no <html>, .tela-atual na seção), com a barra "Início" no
+   topo. Sem JavaScript, ou no desktop, nada disto vale e a página continua
+   inteira. */
+.tela-voltar,.menu-inicio{display:none}
+.telas main > .secao{display:none}
+.telas main > .secao.tela-atual{display:block}
+.telas.tela-aberta .heroi,.telas.tela-aberta .menu-inicio{display:none}
+.telas .menu-inicio{display:block;background:var(--branco);border-bottom:1px solid var(--linha)}
+.telas.tela-aberta .tela-voltar{display:block}
+.telas.tela-aberta .secao.tela-atual{padding-top:24px}
+.telas .secao h2[tabindex="-1"]:focus{outline:none}
+.tela-voltar{padding:14px 0 0}
+.tela-voltar a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;
+  font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--tinta);text-decoration:none;
+}
+.tela-voltar svg{width:20px;height:20px}
+.menu-inicio__lista{
+  list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);
+  border-left:1px solid var(--linha);
+}
+.menu-inicio__lista a{
+  display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px;
+  border-right:1px solid var(--linha);text-align:center;
+  font-family:var(--sans);font-size:.875rem;font-weight:600;line-height:1.15;
+  color:var(--tinta);text-decoration:none;transition:var(--transicao);
+}
+.menu-inicio__lista a:hover,.menu-inicio__lista a:focus-visible,.menu-inicio__lista a:active{background:var(--ouro-veu);color:var(--ouro)}
+
 /* ---------- Página de erro ---------- */
 .erro{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 0}
 .erro__codigo{font-family:var(--serif);font-size:clamp(6rem,18vw,11rem);line-height:1;color:var(--ouro-claro);margin:0 0 .1em}
@@ -605,10 +637,10 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .heroi .rotulo{order:4;margin:36px 0 10px;font-size:.8125rem}
   .heroi__texto{order:5;margin:0 0 24px}
   .heroi__acoes{display:none}
-  .atalhos__lista{gap:10px}
-  .atalho{min-height:58px;padding:10px 20px}
+  .atalhos__lista{gap:8px}
+  .atalho{min-height:50px;padding:8px 20px}
   .selos{order:6}
-  .retrato{aspect-ratio:auto;height:clamp(220px,38svh,340px);padding:0;border:0;background:none}
+  .retrato{aspect-ratio:auto;height:clamp(200px,35svh,320px);padding:0;border:0;background:none}
   .retrato::before{display:none}
   .retrato img{object-position:50% 14%}  /* foto de jaleco: rosto e peito */
 }

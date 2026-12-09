@@ -68,6 +68,52 @@
     }).observe(atalhos);
   }
 
+  // Telas do celular: até 760px, cada seção abre sozinha, como uma página,
+  // a partir do endereço (#atuacao, #sobre, #agendar...). A página inicial
+  // mostra só o menu da inicial e o herói. O botão de voltar do celular e os links
+  // diretos (caiowandenkolk.com.br/#agendar) funcionam, porque tudo sai do
+  // endereço. No desktop a página continua inteira.
+  var raiz = document.documentElement;
+  var celular = window.matchMedia('(max-width:760px)');
+  var telas = Array.prototype.slice.call(document.querySelectorAll('main > .secao[id]'));
+  var posicaoInicio = 0;
+
+  function mostrarTela() {
+    var id = window.location.hash.slice(1);
+    var atual = null;
+    telas.forEach(function (s) { if (s.id === id) atual = s; });
+    var estavaAberta = raiz.classList.contains('tela-aberta');
+
+    if (!celular.matches) {
+      raiz.classList.remove('telas', 'tela-aberta');
+      telas.forEach(function (s) { s.classList.remove('tela-atual'); });
+      return;
+    }
+    if (atual && !estavaAberta) posicaoInicio = window.scrollY;
+
+    raiz.classList.add('telas');
+    raiz.classList.toggle('tela-aberta', !!atual);
+    telas.forEach(function (s) { s.classList.toggle('tela-atual', s === atual); });
+
+    if (atual) {
+      atual.querySelectorAll('.revelar').forEach(function (r) { r.classList.add('visivel'); });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      var titulo = atual.querySelector('h2');
+      if (titulo) {
+        titulo.setAttribute('tabindex', '-1');
+        titulo.focus({ preventScroll: true });
+      }
+    } else if (estavaAberta) {
+      window.scrollTo({ top: posicaoInicio, behavior: 'instant' });
+    }
+  }
+
+  if (telas.length) {
+    mostrarTela();
+    window.addEventListener('hashchange', mostrarTela);
+    if (celular.addEventListener) celular.addEventListener('change', mostrarTela);
+  }
+
   // Voltar ao topo: aparece depois que a abertura sai da tela
   var aoTopo = document.querySelector('.ao-topo');
   if (aoTopo) {
