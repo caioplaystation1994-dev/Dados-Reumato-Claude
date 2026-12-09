@@ -527,19 +527,12 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .atalho__seta{width:24px;height:24px;flex-shrink:0;transition:var(--transicao)}
 .atalho:hover .atalho__seta,.atalho:focus-visible .atalho__seta{transform:translateX(3px)}
 
-/* ---------- Telas ----------
-   main.js põe a classe .telas no <html>: a página inicial mostra só o herói
-   (com o menu da inicial dentro dele), e cada seção abre sozinha, como uma
-   página (.tela-aberta no <html>, .tela-atual na seção), com a barra
-   "Início" no topo. Sem JavaScript nada disto vale e a página continua
-   inteira. */
-.tela-voltar,.menu-inicio{display:none}
-.telas main > .secao{display:none}
-.telas main > .secao.tela-atual{display:block}
-.telas.tela-aberta .heroi,.telas.tela-aberta .menu-inicio{display:none}
-.telas.tela-aberta .tela-voltar{display:block}
-.telas.tela-aberta .secao.tela-atual{padding-top:24px}
-.telas .secao h2[tabindex="-1"]:focus{outline:none}
+/* ---------- Páginas ----------
+   A inicial mostra só o herói (com o menu da inicial dentro dele); cada
+   seção é uma página própria (<main class="pagina">), gerada por
+   fonte/gerar.py, com a barra "Início" no topo. */
+.menu-inicio{display:none}
+.pagina > .secao{padding-top:24px}
 .tela-voltar{padding:14px 0 0}
 .tela-voltar a{
   display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;
@@ -716,7 +709,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .heroi h1{order:2;font-size:1.875rem;line-height:1.12;margin-bottom:16px}
   .atalhos{display:block;order:3}
   .menu-inicio{order:0;margin:0 -24px}  /* faixa de ponta a ponta, logo abaixo do cabeçalho */
-  .telas .menu-inicio{display:block;background:var(--branco);border-bottom:1px solid var(--linha)}
+  .menu-inicio{display:block;background:var(--branco);border-bottom:1px solid var(--linha)}
   .heroi .rotulo{order:4;margin:36px 0 10px;font-size:.8125rem}
   .heroi__texto{order:5;margin:0 0 24px}
   .heroi__acoes{display:none}

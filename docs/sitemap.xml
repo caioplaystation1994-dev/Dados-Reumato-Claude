@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado por fonte/gerar.py. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://caiowandenkolk.com.br/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://caiowandenkolk.com.br/</loc></url>
+  <url><loc>https://caiowandenkolk.com.br/quando-procurar/</loc></url>
+  <url><loc>https://caiowandenkolk.com.br/consulta/</loc></url>
+  <url><loc>https://caiowandenkolk.com.br/sobre/</loc></url>
+  <url><loc>https://caiowandenkolk.com.br/duvidas/</loc></url>
+  <url><loc>https://caiowandenkolk.com.br/localizacao/</loc></url>
+  <url><loc>https://caiowandenkolk.com.br/agendar/</loc></url>
 </urlset>
