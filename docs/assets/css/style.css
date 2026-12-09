@@ -788,3 +788,16 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .cal__mes{font-size:1.1875rem}
   .cal__dia{height:42px}
 }
+
+/* Até 340px o formulário não cabia: os três tipos de consulta lado a lado e o
+   nome do mês com as setas exigiam mais largura do que a coluna tinha, e a
+   coluna (1fr, que não encolhe abaixo do conteúdo) alargava a página em 12px,
+   deixando rolar para o lado. Aqui a coluna pode encolher, as margens do bloco
+   escuro e do cartão diminuem e os tipos passam a ficar um sobre o outro. */
+@media (max-width:340px){
+  .agendar{grid-template-columns:minmax(0,1fr)}
+  .chamada--agendar{padding:40px 16px}
+  .agendar__form.ag{padding:18px 12px}
+  .ag-tipos{grid-template-columns:1fr}
+  .cal__mes{font-size:1.0625rem}
+}
