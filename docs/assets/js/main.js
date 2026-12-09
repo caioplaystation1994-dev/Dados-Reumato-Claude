@@ -57,6 +57,17 @@
     }
   }
 
+  // WhatsApp flutuante: no celular, sai de cena enquanto os atalhos do herói
+  // estão na tela, para não cobrir o último deles. No desktop os atalhos não
+  // aparecem, então o botão nunca é recolhido.
+  var zap = document.querySelector('.zap');
+  var atalhos = document.querySelector('.atalhos');
+  if (zap && atalhos && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entradas) {
+      zap.classList.toggle('zap--recolhido', entradas[0].isIntersecting);
+    }).observe(atalhos);
+  }
+
   // Voltar ao topo: aparece depois que a abertura sai da tela
   var aoTopo = document.querySelector('.ao-topo');
   if (aoTopo) {

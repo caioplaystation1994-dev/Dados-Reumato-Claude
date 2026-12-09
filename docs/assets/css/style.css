@@ -489,6 +489,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .zap::before{content:"";position:absolute;inset:4px;border:1px solid rgba(239,201,142,.45)}
 .zap:hover{background:var(--ouro);border-color:var(--ouro)}
 .zap svg{width:27px;height:27px;position:relative}
+.zap--recolhido{opacity:0;visibility:hidden;transform:translateY(12px)}
 
 /* ---------- Voltar ao topo ---------- */
 .ao-topo{
@@ -500,6 +501,31 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .ao-topo::before{content:"";position:absolute;inset:3px;border:1px solid var(--ouro-claro)}
 .ao-topo:hover,.ao-topo:focus-visible{background:var(--ouro-veu);border-color:var(--ouro)}
 .ao-topo svg{width:19px;height:19px;position:relative}
+
+/* ---------- Navegação rápida (só no celular) ----------
+   Três atalhos em coluna dentro do herói, abaixo do título (a ordem do
+   herói no celular está em "max-width:760px"). Escondidos por padrão; o
+   bloco aparece em "max-width:760px", o mesmo ponto em que o cabeçalho e as
+   seções passam ao layout de celular. O cabeçalho fixo não cobre o destino
+   por causa do scroll-padding-top do html. */
+.atalhos{display:none}
+.atalhos__lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+/* Botões grandes, preenchidos e sem moldura, como no exemplo de referência.
+   As cores são provisórias: a identidade visual será revista depois. */
+.atalho{
+  display:flex;align-items:center;gap:14px;min-height:64px;padding:14px 20px;
+  background:var(--ouro-veu);border-radius:14px;
+  font-family:var(--sans);font-size:1.1875rem;font-weight:600;line-height:1.25;
+  color:var(--tinta);text-decoration:none;transition:var(--transicao);
+}
+.atalho:hover,.atalho:focus-visible,.atalho:active{background:#eadcc4}
+.atalho--principal{background:var(--tinta);color:var(--areia)}
+.atalho--principal:hover,.atalho--principal:focus-visible,.atalho--principal:active{background:#000}
+.atalho__icone{flex-shrink:0;display:grid;place-items:center;color:currentColor;opacity:.85}
+.atalho__icone svg{width:24px;height:24px}
+.atalho__texto{flex:1;min-width:0}
+.atalho__seta{width:24px;height:24px;flex-shrink:0;transition:var(--transicao)}
+.atalho:hover .atalho__seta,.atalho:focus-visible .atalho__seta{transform:translateX(3px)}
 
 /* ---------- Página de erro ---------- */
 .erro{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 0}
@@ -564,6 +590,27 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .grade{gap:40px}
   .faq summary{padding:22px 46px 22px 0}
   .faq .faq__corpo{padding-right:0}
+  /* Herói do celular em uma tela, no desenho do exemplo de referência:
+     foto de ponta a ponta, sem moldura, colada ao cabeçalho; título; e os
+     atalhos como botões grandes. O <div> do texto some do layout
+     (display:contents) para que seus filhos possam ser ordenados junto com a
+     foto e os atalhos; rótulo, texto de apoio e selos (CRM e RQE) vêm logo
+     depois dos atalhos. */
+  .heroi{padding:0 0 56px;background:none}
+  .heroi__grade{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .heroi__grade > div:first-child{display:contents}
+  .heroi__retrato{order:1;max-width:none;margin:0 -24px 18px}  /* anula a margem do .container */
+  .heroi h1{order:2;font-size:1.875rem;line-height:1.12;margin-bottom:16px}
+  .atalhos{display:block;order:3}
+  .heroi .rotulo{order:4;margin:36px 0 10px;font-size:.8125rem}
+  .heroi__texto{order:5;margin:0 0 24px}
+  .heroi__acoes{display:none}
+  .atalhos__lista{gap:10px}
+  .atalho{min-height:58px;padding:10px 20px}
+  .selos{order:6}
+  .retrato{aspect-ratio:auto;height:clamp(220px,38svh,340px);padding:0;border:0;background:none}
+  .retrato::before{display:none}
+  .retrato img{object-position:50% 14%}  /* foto de jaleco: rosto e peito */
 }
 @media (max-width:560px){
   .container{padding:0 20px}
@@ -571,6 +618,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .grade--3,.condicoes,.rodape__grade,.rodape__base{grid-template-columns:1fr}
   .rodape__aviso{text-align:left}
   .heroi__acoes{align-self:stretch;width:100%}
+  .heroi__retrato{margin-left:-20px;margin-right:-20px}
   .heroi__acoes .btn{width:100%}
   .selos li{border-right:0;padding-right:0;margin-right:0;width:100%}
 }
@@ -595,6 +643,8 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .marca__marca span{font-size:1.2rem}
   .btn{padding:13px 18px}
   .contato-lista__numero{margin-right:0;width:100%}
+  .atalho{gap:12px;padding:12px 16px;font-size:1.0625rem}
+  .heroi__retrato{margin-left:-16px;margin-right:-16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -602,7 +652,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .revelar{opacity:1;transform:none}
 }
 @media print{
-  .cabecalho,.zap,.chamada,.menu-botao{display:none}
+  .cabecalho,.zap,.chamada,.menu-botao,.atalhos{display:none}
   body{background:#fff;font-size:12pt}
 }
 
