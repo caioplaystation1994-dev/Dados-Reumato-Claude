@@ -256,7 +256,8 @@ recorrente, vindo do impresso. Aparece no monograma, nos retratos, no mapa, nos
 tela é uma coluna só, pensada para caber sem rolar num celular comum (testado
 em 390 × 664), no desenho de um exemplo que o Caio mandou: foto de ponta a
 ponta, sem moldura, colada ao cabeçalho (a de jaleco, `sobre.jpg`, a mesma da
-seção Sobre; no desktop continua o retrato de terno), título e três atalhos
+seção Sobre, que por isso some da seção no celular; no desktop continua o
+retrato de terno), título e três atalhos
 como botões grandes, preenchidos e arredondados, o último escuro
 (`nav.atalhos`, dentro do herói no `index.html`; "Navegação rápida" no
 `style.css`). O rótulo, o texto de apoio e os selos com CRM e RQE vêm logo
