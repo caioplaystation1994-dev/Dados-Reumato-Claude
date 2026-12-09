@@ -259,7 +259,7 @@ ponta, sem moldura, colada ao cabeçalho (a de jaleco, `sobre.jpg`, a mesma da
 seção Sobre, que por isso some da seção no celular; no desktop continua o
 retrato de terno), título e três atalhos
 como botões grandes, preenchidos e arredondados, o último escuro
-(`nav.atalhos`, dentro do herói no `index.html`; "Navegação rápida" no
+(`nav.atalhos`, dentro do herói no `index.html`; "Atalhos" no
 `style.css`). O rótulo, o texto de apoio e os selos com CRM e RQE vêm logo
 abaixo. Em dezembro de 2026 ficou combinado acertar primeiro o layout e só
 depois rever cores e identidade visual; as cores dos botões são provisórias.
@@ -268,8 +268,8 @@ do herói não aparece no celular, porque o terceiro atalho leva ao mesmo
 lugar. Os atalhos: *Atuação e formação* (`#sobre`), *Como posso te ajudar*
 (`#atuacao`) e *Agendar consulta* (`#agendar`). Se um desses IDs mudar, o
 atalho tem que mudar junto. Enquanto os atalhos estão na tela, o botão
-flutuante do WhatsApp se recolhe, para não cobrir o último (`main.js`). No
-desktop nada disso muda.
+flutuante do WhatsApp se recolhe, para não cobrir o último (`main.js`). O
+desktop tem o seu próprio desenho (abaixo).
 
 **Telas do celular.** Até 760 px, a página inicial mostra só o herói, com um
 menu logo abaixo do cabeçalho (`nav.menu-inicio`) para os assuntos que não
