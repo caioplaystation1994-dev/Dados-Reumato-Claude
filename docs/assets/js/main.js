@@ -68,14 +68,14 @@
     }).observe(atalhos);
   }
 
-  // Telas do celular: até 760px, cada seção abre sozinha, como uma página,
-  // a partir do endereço (#atuacao, #sobre, #agendar...). A página inicial
-  // mostra só o menu da inicial e o herói. O botão de voltar do celular e os links
-  // diretos (caiowandenkolk.com.br/#agendar) funcionam, porque tudo sai do
-  // endereço. No desktop a página continua inteira.
+  // Telas: cada seção abre sozinha, como uma página, a partir do endereço
+  // (#atuacao, #sobre, #agendar...). A página inicial mostra só o herói. O
+  // botão de voltar do navegador e os links diretos
+  // (caiowandenkolk.com.br/#agendar) funcionam, porque tudo sai do endereço.
+  // O item do menu do cabeçalho da tela aberta fica marcado.
   var raiz = document.documentElement;
-  var celular = window.matchMedia('(max-width:760px)');
   var telas = Array.prototype.slice.call(document.querySelectorAll('main > .secao[id]'));
+  var itensMenu = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]:not(.btn)'));
   var posicaoInicio = 0;
 
   function mostrarTela() {
@@ -83,17 +83,16 @@
     var atual = null;
     telas.forEach(function (s) { if (s.id === id) atual = s; });
     var estavaAberta = raiz.classList.contains('tela-aberta');
-
-    if (!celular.matches) {
-      raiz.classList.remove('telas', 'tela-aberta');
-      telas.forEach(function (s) { s.classList.remove('tela-atual'); });
-      return;
-    }
     if (atual && !estavaAberta) posicaoInicio = window.scrollY;
 
     raiz.classList.add('telas');
     raiz.classList.toggle('tela-aberta', !!atual);
     telas.forEach(function (s) { s.classList.toggle('tela-atual', s === atual); });
+    itensMenu.forEach(function (a) {
+      var marcado = a.getAttribute('href') === (atual ? '#' + atual.id : '#topo');
+      if (marcado) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
 
     if (atual) {
       atual.querySelectorAll('.revelar').forEach(function (r) { r.classList.add('visivel'); });
@@ -111,7 +110,6 @@
   if (telas.length) {
     mostrarTela();
     window.addEventListener('hashchange', mostrarTela);
-    if (celular.addEventListener) celular.addEventListener('change', mostrarTela);
   }
 
   // Voltar ao topo: aparece depois que a abertura sai da tela

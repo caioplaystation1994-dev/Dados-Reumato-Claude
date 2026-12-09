@@ -259,7 +259,7 @@ ponta, sem moldura, colada ao cabeçalho (a de jaleco, `sobre.jpg`, a mesma da
 seção Sobre, que por isso some da seção no celular; no desktop continua o
 retrato de terno), título e três atalhos
 como botões grandes, preenchidos e arredondados, o último escuro
-(`nav.atalhos`, dentro do herói no `index.html`; "Navegação rápida" no
+(`nav.atalhos`, dentro do herói no `index.html`; "Atalhos" no
 `style.css`). O rótulo, o texto de apoio e os selos com CRM e RQE vêm logo
 abaixo. Em dezembro de 2026 ficou combinado acertar primeiro o layout e só
 depois rever cores e identidade visual; as cores dos botões são provisórias.
@@ -268,8 +268,8 @@ do herói não aparece no celular, porque o terceiro atalho leva ao mesmo
 lugar. Os atalhos: *Atuação e formação* (`#sobre`), *Como posso te ajudar*
 (`#atuacao`) e *Agendar consulta* (`#agendar`). Se um desses IDs mudar, o
 atalho tem que mudar junto. Enquanto os atalhos estão na tela, o botão
-flutuante do WhatsApp se recolhe, para não cobrir o último (`main.js`). No
-desktop nada disso muda.
+flutuante do WhatsApp se recolhe, para não cobrir o último (`main.js`). O
+desktop tem o seu próprio desenho (abaixo).
 
 **Telas do celular.** Até 760 px, a página inicial mostra só o herói, com um
 menu logo abaixo do cabeçalho (`nav.menu-inicio`) para os assuntos que não
@@ -280,8 +280,21 @@ sozinha, como uma página, com a barra "Início" no topo (`.tela-voltar`). Tudo
 sai do endereço (`#atuacao`, `#consulta`, `#sobre`, `#duvidas`, `#contato`,
 `#agendar`), então o botão de voltar do celular, o menu e os links diretos
 (`caiowandenkolk.com.br/#agendar`) funcionam. O conteúdo continua todo no
-HTML, então o Google lê tudo. Sem JavaScript, ou no desktop, a página continua
-inteira. Código em "Telas do celular", em `main.js` e `style.css`.
+HTML, então o Google lê tudo. Sem JavaScript, a página continua inteira.
+Código em "Telas", em `main.js` e `style.css`.
+
+**Desktop: primeira tela em blocos e telas separadas.** Desde dezembro de 2026
+o desktop também abre cada seção como uma tela, igual ao celular, e o item da
+tela aberta fica marcado no menu do cabeçalho (que ganhou "Início"). A
+primeira tela segue um exemplo que o Caio mandou: um cartão grande com título,
+texto, "Atuação e formação" e o retrato de terno; ao lado, "Agendar consulta"
+(escuro) e "Localização e contato" (dourado); embaixo, "Como posso te
+ajudar", "Como é a consulta" e "Dúvidas frequentes", com subtítulo. São os
+mesmos seis links dos atalhos e do menu da inicial do celular: cada
+`<li class="ir ir--…">` ganha o seu lugar numa grade de 12 colunas ("Herói do
+desktop" no `style.css`). Rótulo, botão do herói e selos não aparecem ali; CRM
+e RQE seguem no rodapé. Testado em 1366 × 768 (a primeira tela cabe inteira),
+1280, 1110 e 900 px. As cores são provisórias.
 
 ---
 
