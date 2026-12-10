@@ -29,7 +29,7 @@ docs/
 ├── quando-procurar/, consulta/,  Uma página por seção (geradas)
 │   sobre/, duvidas/,
 │   localizacao/, agendar/
-├── links/index.html              Página de links da bio do Instagram
+├── links/index.html              Página de links da bio do Instagram (1º botão: agenda online, /agendar/)
 ├── 404.html                      Página de erro
 ├── robots.txt                    Instruções para buscadores
 ├── sitemap.xml                   Mapa do site (gerado)
