@@ -238,8 +238,15 @@ derivados do impresso. Se o retrato mudar, vale medir o fundo de novo:
 O mel puro (`#d79942`) é claro demais para letra branca ou para texto sobre
 o fundo; por isso existe o mel escuro, para texto. Todos os pares de texto e
 fundo passam do mínimo de contraste (4,5:1). As variáveis `--ouro-*` mantêm o
-nome da identidade anterior. Ficou de fora a imagem de compartilhamento
-(`capa.jpg`), que ainda tem as cores antigas.
+nome da identidade anterior.
+
+**Imagem de compartilhamento** (`assets/img/capa.jpg`, 1200 × 630, a que
+aparece quando o link é mandado no WhatsApp ou nas redes): logo, nome,
+especialidade, CRM, RQE e endereço à esquerda, no fundo areia, e o retrato
+de terno à direita. Foi montada como página HTML com as fontes do site,
+fotografada com o Edge em modo headless e convertida para JPG. O endereço
+no `og:image` leva `?v=2`: WhatsApp e redes guardam a imagem pelo
+endereço, e mudar o número força a troca. Ao refazer a capa, suba o número.
 
 **Logo:** as iniciais CW em azul com uma pincelada mel correndo por baixo,
 a ideia de movimento (opção 55A, escolhida pelo Caio em 10 de dezembro de
