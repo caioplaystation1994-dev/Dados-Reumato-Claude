@@ -52,6 +52,11 @@ SEGUIR = '''
     </div>
   </nav>
 '''
+# Botão fixo do celular (some no computador pelo CSS), nas páginas internas
+# menos a de agendar.
+AGENDAR_FIXO = '''
+  <a class="btn btn--primario agendar-fixo" href="/agendar/">Agendar consulta</a>
+'''
 SETA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
         'aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 PROXIMO = '<a class="seguir__proximo" href="%s"><span><small>Próximo</small><b>%s</b></span>' + SETA + '</a>'
@@ -166,6 +171,7 @@ def gerar():
                 fim = SEGUIR % (PROXIMO % (seguinte[1], nomes[seguinte[0]]))
             else:
                 fim = SEGUIR % ULTIMO
+            fim += AGENDAR_FIXO
         saidas[arquivo] = montar(caminho, BARRA_INICIO + '\n' + bloco + fim, ' class="pagina"',
                                  titulo, descricao)
 

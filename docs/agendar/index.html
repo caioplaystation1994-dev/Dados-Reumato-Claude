@@ -99,10 +99,15 @@
 
         <form class="agendar__form ag" id="ag-form" novalidate>
 
+          <!-- Passos: main.js marca o atual com aria-current -->
+          <ol class="ag-passos" id="ag-passos">
+            <li aria-current="step"><span aria-hidden="true">1</span>Dia e horário</li>
+            <li><span aria-hidden="true">2</span>Seus dados</li>
+            <li><span aria-hidden="true">3</span>Confirmado</li>
+          </ol>
+
           <!-- Etapa 1: tipo, dia e horário -->
           <div class="ag-etapa" id="ag-etapa1">
-            <p class="ag-passo">Etapa 1 de 2 · Dia e horário</p>
-
             <fieldset class="ag-tipos">
               <legend class="sr">Tipo de consulta</legend>
               <label class="ag-tipo"><input type="radio" name="tipo" value="primeira" checked><span class="ag-tipo__nome">Primeira consulta</span></label>
@@ -137,7 +142,6 @@
 
           <!-- Etapa 2: dados do paciente -->
           <div class="ag-etapa" id="ag-etapa2" hidden>
-            <p class="ag-passo">Etapa 2 de 2 · Seus dados</p>
             <div class="ag-resumo">
               <div>
                 <strong id="ag-resumo-tipo"></strong>
@@ -176,8 +180,21 @@
 
           <!-- Etapa 3: confirmação -->
           <div class="ag-etapa" id="ag-etapa3" hidden>
-            <p class="ag-passo">Consulta marcada</p>
-            <p class="ag-feito" id="ag-feito" role="status" tabindex="-1"></p>
+            <div class="ag-feito" id="ag-feito" role="status" tabindex="-1">
+              <p class="ag-feito__titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/></svg>Consulta marcada</p>
+              <p class="ag-feito__quando"><strong id="ag-feito-tipo"></strong> <span id="ag-feito-quando"></span></p>
+            </div>
+            <ul class="ag-dicas">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Av. Paulista, 1048 — 18º andar · Bela Vista</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2.5M19 16v2.5M5 11h14"/><circle cx="8.5" cy="13.5" r=".6"/><circle cx="15.5" cy="13.5" r=".6"/></svg>Estacionamento no prédio, com entrada pela Alameda Campinas, 300</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h7l5 5v13H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></svg>Chegue 15 minutos antes e leve seus exames e a lista dos remédios que usa</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>A confirmação foi para o seu e-mail; na véspera, chega um lembrete</li>
+            </ul>
+            <div class="ag-feito__acoes">
+              <a class="ag-continuar" id="ag-ics" href="#" download="consulta-dr-caio-wandenkolk.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span>Adicionar à minha agenda</span></a>
+              <a class="btn btn--contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Paulista%2C+1048%2C+Bela+Vista%2C+S%C3%A3o+Paulo+-+SP%2C+01310-100" target="_blank" rel="noopener">Como chegar</a>
+            </div>
+            <p class="ag-privacidade">Para remarcar ou cancelar, fale pelo WhatsApp (11) 99455-8543.</p>
           </div>
         </form>
       </div>
