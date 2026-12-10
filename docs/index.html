@@ -36,7 +36,12 @@
 
 <link rel="preload" href="/assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css">
+<!-- Fontes do próprio site, declaradas aqui e não num CSS à parte: um
+     arquivo a menos bloqueando a primeira pintura. Duas famílias só. -->
+<style>
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 600;font-display:swap;src:url('/assets/fonts/source-sans-3-normal-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 500;font-display:swap;src:url('/assets/fonts/source-serif-4-normal-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <link rel="stylesheet" href="/assets/css/style.css">
 
 <!-- Dados estruturados para busca local (Google) -->
@@ -94,7 +99,7 @@
 
 <header class="cabecalho">
   <div class="container cabecalho__interno">
-    <a class="marca" href="/" aria-label="Início">
+    <a class="marca" href="/" aria-label="Dr. Caio Wandenkolk, página inicial">
       <img class="marca__logo" src="/assets/img/logo-cw.svg" alt="" width="81" height="40">
       <span class="marca__texto">
         <span class="marca__dr">Dr.</span>
@@ -122,7 +127,6 @@
 <main id="conteudo">
   <!-- ============ HERÓI ============ -->
   <section class="heroi" id="topo">
-    <span class="heroi__monograma" aria-hidden="true">W</span>
     <div class="container heroi__grade">
       <div>
         <span class="rotulo">Doenças autoimunes e saúde osteomuscular</span>
@@ -144,11 +148,17 @@
           <!-- No celular, a foto de jaleco (a mesma da seção Sobre); no
                desktop, o retrato de terno. O enquadramento de cada uma está
                em style.css (.retrato img). -->
+          <!-- Tamanhos: o navegador escolhe pelo "sizes" (largura em que a
+               foto aparece) e pela densidade da tela. fetchpriority: é a
+               maior imagem da primeira tela. -->
           <picture>
-            <source media="(max-width:760px)" srcset="/assets/img/sobre.webp" type="image/webp">
+            <source media="(max-width:760px)" type="image/webp"
+                    srcset="/assets/img/sobre-800.webp 800w, assets/img/sobre.webp 1000w" sizes="100vw">
             <source media="(max-width:760px)" srcset="/assets/img/sobre.jpg" type="image/jpeg">
-            <source srcset="/assets/img/retrato.webp" type="image/webp">
-            <img src="/assets/img/retrato.jpg" width="1000" height="1250"
+            <source type="image/webp"
+                    srcset="/assets/img/retrato-600.webp 600w, assets/img/retrato.webp 1000w"
+                    sizes="(min-width:1140px) 285px, 25vw">
+            <img src="/assets/img/retrato.jpg" width="1000" height="1250" fetchpriority="high"
                  alt="Dr. Caio Wandenkolk, reumatologista">
           </picture>
         </div>
@@ -163,23 +173,23 @@
         <ul class="atalhos__lista">
           <li class="ir ir--sobre">
             <a class="atalho" href="/sobre/">
-              <span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></span>
+              <span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></span>
               <span class="atalho__texto">Atuação e formação</span>
-              <svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </li>
           <li class="ir ir--atuacao">
             <a class="atalho" href="/quando-procurar/">
-              <span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17.2v.1"/></svg></span>
+              <span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17.2v.1"/></svg></span>
               <span class="atalho__texto">Como posso te ajudar <span class="atalho__sub">Dores persistentes, doenças autoimunes, artrose, gota e outras condições</span></span>
-              <svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </li>
           <li class="ir ir--agendar">
             <a class="atalho atalho--principal" href="/agendar/">
-              <span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+              <span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
               <span class="atalho__texto">Agendar consulta</span>
-              <svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </li>
         </ul>
@@ -191,9 +201,9 @@
       <nav class="menu-inicio" aria-label="Mais assuntos">
         <div class="container">
           <ul class="menu-inicio__lista">
-            <li class="ir ir--consulta"><a href="/consulta/"><span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></span><span class="atalho__texto">Como é a consulta <span class="atalho__sub">Tempo para ouvir a sua história e um plano que faça sentido para você</span></span><svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-            <li class="ir ir--duvidas"><a href="/duvidas/"><span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="atalho__texto">Dúvidas frequentes <span class="atalho__sub">Valor, reembolso, estacionamento e teleconsulta</span></span><svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-            <li class="ir ir--contato"><a href="/localizacao/"><span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="atalho__texto">Localização e contato</span><svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li class="ir ir--consulta"><a href="/consulta/"><span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg></span><span class="atalho__texto">Como é a consulta <span class="atalho__sub">Tempo para ouvir a sua história e um plano que faça sentido para você</span></span><svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li class="ir ir--duvidas"><a href="/duvidas/"><span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="atalho__texto">Dúvidas frequentes <span class="atalho__sub">Valor, reembolso, estacionamento e teleconsulta</span></span><svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li class="ir ir--contato"><a href="/localizacao/"><span class="atalho__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="atalho__texto">Localização e contato</span><svg class="atalho__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
           </ul>
         </div>
       </nav>
@@ -226,7 +236,7 @@
           <li>CEP 01310-100</li>
           <li class="rodape__obs">Estacionamento com entrada pela Alameda Campinas, 300</li>
         </ul>
-        <a class="rodape__link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Paulista%2C+1048%2C+Bela+Vista%2C+S%C3%A3o+Paulo+-+SP%2C+01310-100" target="_blank" rel="noopener">Ver no Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="rodape__link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Paulista%2C+1048%2C+Bela+Vista%2C+S%C3%A3o+Paulo+-+SP%2C+01310-100" target="_blank" rel="noopener">Ver no Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       </div>
 
       <div>
@@ -250,7 +260,7 @@
 </footer>
 
 <button class="ao-topo" type="button" aria-label="Voltar ao topo" hidden>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
 </button>
 
 <a class="zap" href="https://wa.me/5511994558543" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
