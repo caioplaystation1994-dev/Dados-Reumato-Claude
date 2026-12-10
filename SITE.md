@@ -238,12 +238,21 @@ derivados do impresso. Se o retrato mudar, vale medir o fundo de novo:
 O mel puro (`#d79942`) é claro demais para letra branca ou para texto sobre
 o fundo; por isso existe o mel escuro, para texto. Todos os pares de texto e
 fundo passam do mínimo de contraste (4,5:1). As variáveis `--ouro-*` mantêm o
-nome da identidade anterior. Ficaram de fora a imagem de compartilhamento
-(`capa.jpg`) e o `apple-touch-icon.png`, que ainda têm as cores antigas; o
-`favicon.svg` já foi atualizado.
+nome da identidade anterior. Ficou de fora a imagem de compartilhamento
+(`capa.jpg`), que ainda tem as cores antigas.
+
+**Logo:** as iniciais CW em azul com uma pincelada mel correndo por baixo,
+a ideia de movimento (opção 55A, escolhida pelo Caio em 10 de dezembro de
+2026, entre centenas de rascunhos). Está em `assets/img/logo-cw.svg` e
+aparece no cabeçalho e no rodapé (`.marca__logo`), na página `/links/`
+(`.bio__logo`) e na 404. As letras são o contorno da fonte *Centaur*
+(Monotype, instalada com o Office), convertido em desenho: o SVG não
+depende de fonte nenhuma. O `favicon.svg` e o `apple-touch-icon.png`
+(180 × 180, gerado com o Edge em modo headless a partir do mesmo desenho)
+usam a mesma marca sobre o fundo areia. Se o logo mudar, refaça os três.
 
 **Tipografia:** *Source Serif 4* nos títulos, *Source Sans 3* no texto e nos
-controles, e *Cormorant Garamond* reservada à marca — monograma, nome e
+controles, e *Cormorant Garamond* reservada à marca — nome e
 assinatura — preservando a serifa de alto contraste do impresso.
 
 Quatro detalhes que não são óbvios:
@@ -273,7 +282,7 @@ nomeia, e dois `h3` dentro. Isso existe para não pular níveis depois do
 último `h2` da página. Ao mexer no rodapé, mantenha os níveis.
 
 A moldura dupla (borda externa dourada + filete interno claro) é o motivo visual
-recorrente, vindo do impresso. Aparece no monograma, nos retratos, no mapa, nos
+recorrente, vindo do impresso. Aparece nos retratos, no mapa, nos
 ícones dos cartões e no botão de voltar ao topo.
 
 **Herói e navegação rápida no celular.** Até 760 px de largura, a primeira

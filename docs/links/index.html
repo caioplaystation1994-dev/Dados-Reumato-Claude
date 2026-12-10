@@ -43,16 +43,8 @@
 
   /* Cabeçalho: monograma, nome e credenciais */
   .bio__cabeca{text-align:center;margin-bottom:40px}
-  .bio__selo{
-    width:64px;height:76px;margin:0 auto 22px;position:relative;
-    border:1.5px solid var(--ouro);background:var(--branco);
-    display:grid;place-items:center;
-  }
-  .bio__selo::before{content:"";position:absolute;inset:5px;border:1px solid var(--ouro-claro)}
-  .bio__selo span{
-    font-family:var(--serif-marca);font-size:2.5rem;font-weight:500;
-    color:var(--tinta);line-height:1;position:relative;
-  }
+  /* Logo CW com a pincelada (assets/img/logo-cw.svg) */
+  .bio__logo{display:block;width:130px;height:auto;margin:0 auto 22px}
   .bio__dr{
     display:block;font-family:var(--sans);font-size:.75rem;font-weight:600;
     letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-suave);
@@ -129,7 +121,7 @@
   <div class="bio__interno">
 
     <header class="bio__cabeca">
-      <div class="bio__selo" aria-hidden="true"><span>W</span></div>
+      <img class="bio__logo" src="../assets/img/logo-cw.svg" alt="" width="130" height="64">
       <span class="bio__dr">Dr.</span>
       <h1 class="bio__nome">Caio Wandenkolk</h1>
       <p class="bio__papel">Doenças autoimunes e Saúde osteomuscular</p>
