@@ -528,26 +528,31 @@ busca do Instagram, por isso "Reumatologista" fica lá.
 
 ## 7. Conformidade com o CFM
 
-A publicidade médica é regulada pela Resolução CFM nº 1.974/2011 e pelo Código
-de Ética Médica.
+A publicidade médica é regulada pela Resolução CFM nº 2.336/2023 (em vigor
+desde 11/03/2024, no lugar da 1.974/2011) e pelo Código de Ética Médica.
 
 - **Obrigatório:** nome, especialidade e CRM (com RQE) visíveis em todo
   material — site, página de links e redes sociais.
 - **Vedado:** divulgar preços, descontos ou condições de pagamento.
-- **Vedado:** fotos de "antes e depois", depoimentos de pacientes e imagens que
-  sugiram resultado garantido.
+- **Vedado:** imagens que sugiram resultado garantido.
+- **Depoimentos:** a 2.336/2023 permite repostar elogios de pacientes nos
+  canais próprios (o site conta), desde que sóbrios, sem adjetivos de
+  superioridade, sem promessa de resultado e sem repetição constante.
 - **Vedado:** garantir resultados, prometer cura ou alegar superioridade sobre
   colegas.
 - **Recomendado:** tom informativo e educativo, sem autopromoção sensacionalista.
 
 ### Duas ressalvas específicas sobre avaliações
 
-**Não trazer avaliações para dentro do site.** Avaliações vivendo no Google são
-uma plataforma de terceiro, fora do controle editorial do médico — situação
-diferente e amplamente praticada. Embutir depoimentos em
-`caiowandenkolk.com.br` transforma o conteúdo em material publicitário próprio,
-que é exatamente o que a resolução veda. **Não construir bloco de depoimentos**
-sem parecer do CRM-SP.
+**Avaliações no site: só no rodapé, decidido pelo Caio em 10/12/2026.** O bloco
+"Avaliações no Google" do rodapé tem dois links (ver avaliações e avaliar,
+`g.page/r/CVD3LlwZNAgfEBM`) e **até 3 trechos curtos**, escolhidos à mão, com
+primeiro nome e inicial e link para a avaliação original. Nada de widget
+automático: toda avaliação que entra no site passa por escolha. Ao escolher,
+descartar trechos com adjetivo de superioridade ("o melhor"), promessa de
+resultado ("me curou") ou qualquer dado clínico. O modelo está comentado no
+`fonte/site.html`, dentro de `.rodape__avaliacoes`. Não há texto pedindo
+avaliação, só o link "Avaliar no Google".
 
 **Ao responder uma avaliação no Google, não confirmar que a pessoa é paciente**
 nem mencionar qualquer informação clínica. A resposta é pública: "foi um prazer
