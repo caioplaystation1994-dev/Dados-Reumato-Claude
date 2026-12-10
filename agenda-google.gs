@@ -44,9 +44,9 @@ var SEMANAS = 8;                 // quanto à frente o site mostra
 var ANTECEDENCIA_HORAS = 4;      // não marca com menos que isso
 
 var TIPOS = {
-  primeira:   { nome: 'Primeira consulta', preco: '800,00' },
-  retorno:    { nome: 'Retorno',           preco: '0,00' },
-  seguimento: { nome: 'Seguimento',        preco: '800,00' }
+  primeira:   { nome: 'Primeira consulta' },
+  retorno:    { nome: 'Retorno', semCusto: true },
+  seguimento: { nome: 'Seguimento' }
 };
 
 var NOME_AGENDA = 'Consultório — Agendamentos';
@@ -63,7 +63,7 @@ var LIMITE_POR_HORA = 15;
 
 /**
  * GET → { ok, em, tipos: { primeira|retorno|seguimento: { dias: [{ data, horas: [{ inicio, fim }] }] } } }
- * O preço não vai na resposta, que é pública: fica só no evento e no e-mail ao paciente.
+ * Nenhum preço sai do script: o valor é combinado pelo WhatsApp, caso a caso.
  */
 function doGet() {
   try {
@@ -159,7 +159,7 @@ function doPost(e) {
     var ev = agenda().createEvent(tipo.nome + ' — ' + nome, ini, fim, {
       location: ENDERECO,
       description: [
-        'Tipo: ' + tipo.nome + (tipo.preco === '0,00' ? ' (sem custo)' : ' (R$ ' + tipo.preco + ')'),
+        'Tipo: ' + tipo.nome + (tipo.semCusto ? ' (sem custo)' : ' (particular)'),
         'Nome: ' + nome,
         'Nascimento: ' + nasc,
         'Celular: ' + cel,
@@ -204,11 +204,14 @@ function avisarPaciente(nome, email, tipo, ini) {
       '',
       'Sua consulta com o Dr. Caio Wandenkolk, reumatologista, está marcada:',
       '',
-      tipo.nome + (tipo.preco === '0,00' ? ' (sem custo)' : ' (particular, R$ ' + tipo.preco.replace(',00', '') + ')'),
+      tipo.nome + (tipo.semCusto ? ' (sem custo)' : ' (particular)'),
       quando,
       ENDERECO,
       'Como chegar: ' + MAPA,
       '',
+      // Sem preço por escrito: a equipe informa o valor, caso a caso.
+      tipo.semCusto ? null : 'O valor da consulta será informado pela nossa equipe por WhatsApp antes da data.',
+      tipo.semCusto ? null : '',
       'Chegue 15 minutos antes.',
       'Leve seus exames e a lista dos remédios que usa.',
       'Na véspera, você recebe um lembrete por e-mail.',
@@ -216,7 +219,7 @@ function avisarPaciente(nome, email, tipo, ini) {
       'Para remarcar ou cancelar, fale pelo WhatsApp ' + WHATSAPP + '.',
       '',
       REMETENTE
-    ].join('\n')
+    ].filter(function (l) { return l !== null; }).join('\n')
   });
 }
 

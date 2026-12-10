@@ -92,8 +92,8 @@
     var SEMANA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
     var INICIAIS = ['D','S','T','Q','Q','S','S'];
 
-    // Nome e explicação de cada tipo. O site não mostra preços (o CFM veda
-    // divulgá-los): o valor é informado pelo consultório.
+    // Nome e explicação de cada tipo. O site não mostra preços: o valor é
+    // informado pelo WhatsApp antes da consulta e pode variar caso a caso.
     var TIPOS = {
       primeira:   { nome: 'Primeira consulta', info: 'Consulta particular, para quem ainda não é paciente.' },
       retorno:    { nome: 'Retorno', info: '<strong>Sem custo</strong> em até 30 dias após a última consulta paga, para mostrar exames e ajustar o tratamento. Depois desse prazo, escolha Seguimento.' },

@@ -639,12 +639,17 @@ do agendamento (o histórico está na seção 10).
   quem tem consulta no dia seguinte (só para consultas marcadas pelo site e
   que ainda existem na agenda). Os e-mails saem da conta do consultório; as
   respostas vão para o `contato`.
-- Tipos e preços ficam em `TIPOS` no script: Primeira consulta (R$ 800),
-  Retorno (sem custo em até 30 dias da última consulta paga) e Seguimento
-  (R$ 800, quando já passaram mais de 30 dias). **O site não mostra preços**
-  (o CFM veda divulgá-los, seção 7): a resposta pública do script não traz o
-  preço, que aparece só na descrição do evento e no e-mail de confirmação ao
-  paciente. As explicações que o paciente lê ficam em `TIPOS` no `main.js`.
+- Os tipos ficam em `TIPOS` no script: Primeira consulta, Retorno (sem custo
+  em até 30 dias da última consulta paga, `semCusto: true`) e Seguimento
+  (quando já passaram mais de 30 dias). As explicações que o paciente lê
+  ficam em `TIPOS` no `main.js`.
+- **Nenhum preço por escrito**, nem no site, nem na resposta do script, nem
+  no evento ("particular"), nem no e-mail ao paciente. Decisão do Caio em
+  dezembro de 2026: o valor de tabela afugentava pacientes, e alguns casos
+  são cobrados mais barato. O e-mail de confirmação diz que o valor será
+  informado pela equipe por WhatsApp antes da data, e Dúvidas diz o mesmo:
+  **quem marca pelo site precisa receber essa mensagem.** O aviso de nova
+  consulta que chega no `contato` traz o celular do paciente.
 - Os feriados nacionais e de São Paulo, mais as vésperas de Natal e Ano
   Novo, entram na agenda como eventos de dia inteiro. **São lançados
   sozinhos**: no dia 1º de cada mês, a função `lancarFeriados` lança o ano
