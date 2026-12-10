@@ -1,7 +1,9 @@
 # caiowandenkolk.com.br — site do Dr. Caio Wandenkolk
 
-Site estático (HTML, CSS e JavaScript puros, sem build nem dependências),
-publicado no GitHub Pages em **https://caiowandenkolk.com.br**.
+Site estático (HTML, CSS e JavaScript puros, sem dependências), publicado no
+GitHub Pages em **https://caiowandenkolk.com.br**. As páginas saem de um
+arquivo só, `fonte/site.html`, por um script em Python (`fonte/gerar.py`,
+seção 3, "Páginas"); o resultado, em `docs/`, é o que vai ao ar.
 
 Este arquivo é a memória do projeto: como o site é publicado, por que algumas
 decisões foram tomadas e o que ainda está pendente. Quem precisar mexer aqui
@@ -18,12 +20,19 @@ era `Dados-Reumato-Claude`. Os outros repositórios e a regra sobre dados de
 pacientes estão na seção 12.
 
 ```
+fonte/
+├── site.html                     O site inteiro: edite aqui
+└── gerar.py                      Gera as páginas de docs/ a partir dele
+
 docs/
-├── index.html                    Página principal — todas as seções
+├── index.html                    Página inicial (gerada) — só o herói
+├── quando-procurar/, consulta/,  Uma página por seção (geradas)
+│   sobre/, duvidas/,
+│   localizacao/, agendar/
 ├── links/index.html              Página de links da bio do Instagram
 ├── 404.html                      Página de erro
 ├── robots.txt                    Instruções para buscadores
-├── sitemap.xml                   Mapa do site
+├── sitemap.xml                   Mapa do site (gerado)
 ├── CNAME                         Domínio próprio
 ├── .nojekyll                     Impede o processamento Jekyll
 ├── app/                          Montada na publicação, não versionada (seção 8)
@@ -271,21 +280,45 @@ atalho tem que mudar junto. Enquanto os atalhos estão na tela, o botão
 flutuante do WhatsApp se recolhe, para não cobrir o último (`main.js`). O
 desktop tem o seu próprio desenho (abaixo).
 
-**Telas do celular.** Até 760 px, a página inicial mostra só o herói, com um
-menu logo abaixo do cabeçalho (`nav.menu-inicio`) para os assuntos que não
-estão nos botões grandes: "Como é a consulta", "Dúvidas frequentes" e
-"Localização e contato". A ideia veio de luiz-adsuara.com.br, que o Caio
-mandou como exemplo. O rodapé aparece em todas as telas. Cada seção abre
-sozinha, como uma página, com a barra "Início" no topo (`.tela-voltar`). Tudo
-sai do endereço (`#atuacao`, `#consulta`, `#sobre`, `#duvidas`, `#contato`,
-`#agendar`), então o botão de voltar do celular, o menu e os links diretos
-(`caiowandenkolk.com.br/#agendar`) funcionam. O conteúdo continua todo no
-HTML, então o Google lê tudo. Sem JavaScript, a página continua inteira.
-Código em "Telas", em `main.js` e `style.css`.
+**Páginas.** Desde dezembro de 2026 cada seção é uma página própria, com
+endereço, título e descrição seus, para o Google mostrar cada assunto
+separadamente (antes era uma página só, e as "telas" eram `#endereços`):
 
-**Desktop: primeira tela em blocos e telas separadas.** Desde dezembro de 2026
-o desktop também abre cada seção como uma tela, igual ao celular, e o item da
-tela aberta fica marcado no menu do cabeçalho (que ganhou "Início"). A
+| Página | Seção na fonte |
+|---|---|
+| `/` | herói (`#topo`) — só a primeira tela |
+| `/quando-procurar/` | `#atuacao` |
+| `/consulta/` | `#consulta` |
+| `/sobre/` | `#sobre` |
+| `/duvidas/` | `#duvidas` |
+| `/localizacao/` | `#contato` |
+| `/agendar/` | `#agendar` |
+
+Para mexer no site, **edite `fonte/site.html` e rode `python fonte/gerar.py`**;
+faça o commit da fonte e das páginas geradas juntas. Não edite os HTML de
+`docs/` direto (menos `404.html` e `links/index.html`, que não são gerados). O
+deploy roda `python3 fonte/gerar.py --conferir` e para se `docs/` estiver
+desencontrado da fonte.
+
+O gerador faz, em cada página: troca links `#id` de seção pelo endereço da
+página (`#agendar` → `/agendar/`, `#topo` → `/`), deixa `assets/` absoluto,
+marca no menu do cabeçalho o item da página (`aria-current`), põe a barra
+"← Início" no topo das páginas internas, usa o título e a descrição de
+`data-titulo` e `data-descricao` da `<section>` (em `<title>`, descrição,
+canônico e Open Graph) e escreve o `sitemap.xml`. Os dados estruturados (JSON-LD)
+ficam só na inicial. Uma seção nova precisa de `data-pagina`, `data-titulo` e
+`data-descricao`; o gerador para com erro se faltar.
+
+Links antigos, do tempo da página única (`caiowandenkolk.com.br/#agendar`),
+levam à página nova por um script curto no `<head>` da inicial. O rodapé
+aparece em todas as páginas.
+
+No celular, a inicial mostra o herói com um menu logo abaixo do cabeçalho
+(`nav.menu-inicio`) para os assuntos que não estão nos botões grandes: "Como é
+a consulta", "Dúvidas frequentes" e "Localização e contato". A ideia veio de
+luiz-adsuara.com.br, que o Caio mandou como exemplo.
+
+**Desktop: primeira tela em blocos.** O menu do cabeçalho ganhou "Início". A
 primeira tela segue um exemplo que o Caio mandou: um cartão grande com título,
 texto, "Atuação e formação" e o retrato de terno; ao lado, "Agendar consulta"
 (escuro) e "Localização e contato" (dourado); embaixo, "Como posso te
@@ -525,7 +558,7 @@ do agendamento (o histórico está na seção 10).
 
 ### Como funciona
 
-- A seção `#agendar` do `docs/index.html` tem uma tela em três etapas: tipo
+- A seção `#agendar` (página `/agendar/`, fonte em `fonte/site.html`) tem uma tela em três etapas: tipo
   de consulta, dia e horário (calendário); dados do paciente; confirmação.
   O código está em `docs/assets/js/main.js` (bloco "Agenda em etapas") e o
   visual no fim de `docs/assets/css/style.css`.

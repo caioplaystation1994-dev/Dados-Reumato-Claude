@@ -48,6 +48,12 @@ jobs:
         with:
           node-version: 20
 
+      # As páginas de docs/ saem de fonte/site.html (fonte/gerar.py). Se
+      # alguém editou a fonte e esqueceu de gerar, ou editou docs/ direto, o
+      # deploy para aqui, em vez de publicar páginas desencontradas.
+      - name: Conferir as páginas geradas
+        run: python3 fonte/gerar.py --conferir
+
       - name: Buscar as ferramentas clínicas
         uses: actions/checkout@v4
         with:
