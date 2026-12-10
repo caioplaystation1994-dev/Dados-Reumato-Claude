@@ -62,8 +62,8 @@ var LIMITE_POR_HORA = 15;
 // ---------------------------------------------------------------- consulta
 
 /**
- * GET → { ok, em, tipos: { primeira|retorno|seguimento: { preco, dias: [{ data, horas: [{ inicio, fim }] }] } } }
- * O mesmo formato que a página já usava com a Clinovi.
+ * GET → { ok, em, tipos: { primeira|retorno|seguimento: { dias: [{ data, horas: [{ inicio, fim }] }] } } }
+ * O preço não vai na resposta, que é pública: fica só no evento e no e-mail ao paciente.
  */
 function doGet() {
   try {
@@ -72,7 +72,7 @@ function doGet() {
     if (!texto) {
       var dias = diasLivres();
       var tipos = {};
-      Object.keys(TIPOS).forEach(function (k) { tipos[k] = { preco: TIPOS[k].preco, dias: dias }; });
+      Object.keys(TIPOS).forEach(function (k) { tipos[k] = { dias: dias }; });
       texto = JSON.stringify({ ok: true, em: new Date().toISOString(), tipos: tipos });
       // Cópia curta: uma consulta lançada à mão na agenda some do site em até 1 minuto.
       cache.put('disp', texto, 60);

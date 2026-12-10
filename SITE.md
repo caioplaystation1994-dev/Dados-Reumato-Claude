@@ -641,8 +641,10 @@ do agendamento (o histórico está na seção 10).
   respostas vão para o `contato`.
 - Tipos e preços ficam em `TIPOS` no script: Primeira consulta (R$ 800),
   Retorno (sem custo em até 30 dias da última consulta paga) e Seguimento
-  (R$ 800, quando já passaram mais de 30 dias). As explicações que o paciente
-  lê ficam em `TIPOS` no `main.js`.
+  (R$ 800, quando já passaram mais de 30 dias). **O site não mostra preços**
+  (o CFM veda divulgá-los, seção 7): a resposta pública do script não traz o
+  preço, que aparece só na descrição do evento e no e-mail de confirmação ao
+  paciente. As explicações que o paciente lê ficam em `TIPOS` no `main.js`.
 - Os feriados nacionais e de São Paulo, mais as vésperas de Natal e Ano
   Novo, entram na agenda como eventos de dia inteiro. **São lançados
   sozinhos**: no dia 1º de cada mês, a função `lancarFeriados` lança o ano

@@ -882,7 +882,6 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 .ag-resumo strong,.ag-resumo span{display:block}
 .ag-resumo strong{font-weight:600}
-.ag-resumo__valor{font-size:var(--t-auxiliar);color:var(--tinta-suave)}
 .ag-voltar{
   flex:none;padding:0;background:none;border:0;cursor:pointer;
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;color:var(--ouro);
