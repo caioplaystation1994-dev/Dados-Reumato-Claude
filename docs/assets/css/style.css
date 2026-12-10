@@ -1,8 +1,8 @@
 /* =========================================================
    Dr. Caio Wandenkolk — Reumatologia
    Identidade: serifa de alto contraste, fundo areia claro,
-   telha escura como cor principal e mel como destaque
-   (paleta 95, "Telha escura e mel", escolhida em dezembro de 2026).
+   índigo como cor principal e mel como destaque
+   (paleta 57, "Índigo e mel", escolhida em dezembro de 2026).
    ========================================================= */
 
 :root{
@@ -11,16 +11,16 @@
   --areia-escura:#f4efe8;  /* faixas alternadas */
   --branco:#fffdfa;        /* cartões e superfícies elevadas */
 
-  /* Telha: a cor principal, nas superfícies escuras (botões, agenda,
+  /* Índigo: a cor principal, nas superfícies escuras (botões, agenda,
      bloco de agendar). Texto claro em cima dela: --tinta-clara ou --areia. */
-  --principal:#6b3624;
-  --principal-escuro:#4f2719; /* hover */
+  --principal:#2a366f;
+  --principal-escuro:#1d2652; /* hover */
 
   /* Tinta — sem transparência: hierarquia por tamanho, peso e espaço */
-  --tinta:#2b1d17;         /* títulos */
-  --tinta-media:#4d3b33;   /* parágrafos */
-  --tinta-suave:#6e5c52;   /* informações auxiliares */
-  --tinta-clara:#eadccf;   /* texto sobre fundo escuro */
+  --tinta:#1e2235;         /* títulos */
+  --tinta-media:#3f4357;   /* parágrafos */
+  --tinta-suave:#5f6274;   /* informações auxiliares */
+  --tinta-clara:#dfe2ef;   /* texto sobre fundo escuro */
 
   /* Mel (os nomes "ouro" ficaram da identidade anterior): o escuro carrega
      texto; o médio é o destaque (só com texto escuro em cima); os claros
@@ -187,7 +187,7 @@ h2.rotulo{margin-top:0}
   padding:104px 0 96px;position:relative;
   background:
     radial-gradient(900px 460px at 82% -10%,var(--ouro-veu),transparent 64%),
-    radial-gradient(700px 380px at 0% 106%,rgba(107,54,36,.05),transparent 62%);
+    radial-gradient(700px 380px at 0% 106%,rgba(42,54,111,.05),transparent 62%);
 }
 .heroi__grade{display:grid;grid-template-columns:1.1fr .9fr;gap:76px;align-items:center}
 .heroi h1{margin-bottom:.4em;text-wrap:balance}

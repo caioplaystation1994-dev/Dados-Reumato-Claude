@@ -219,17 +219,18 @@ não gastar um salto a mais em cada visita.
 Paleta e tipografia ficam concentradas no `:root` de `assets/css/style.css`.
 Alterar as variáveis muda o site inteiro de forma consistente.
 
-**Paleta "Telha escura e mel"** (a 95 de 122 opções que o Caio viu em
-10 de dezembro de 2026; substituiu a areia, preto e ouro derivados do
+**Paleta "Índigo e mel"** (a 57 de 122 opções que o Caio viu em
+10 de dezembro de 2026; ele chegou a escolher a 95, "Telha escura e mel", e
+trocou pela 57 antes do merge. Substituiu a areia, preto e ouro derivados do
 impresso):
 
 ```css
 --areia:#faf8f5;      /* fundo geral */
 --ouro-veu:#f1eadf;   /* cartões e fundos suaves */
---principal:#6b3624;  /* telha escura: botões, bloco de agendar, agenda */
+--principal:#2a366f;  /* índigo: botões, bloco de agendar, agenda */
 --ouro-medio:#d79942; /* mel: destaque (bloco Localização), só com texto escuro */
 --ouro:#8a5a1c;       /* mel escuro: textos, links e destaques */
---tinta:#2b1d17;      /* títulos */
+--tinta:#1e2235;      /* títulos (azul-noite) */
 ```
 
 O mel puro (`#d79942`) é claro demais para letra branca ou para texto sobre
