@@ -38,8 +38,7 @@ docs/
 ├── app/                          Montada na publicação, não versionada (seção 8)
 └── assets/
     ├── css/style.css             Estilos — paleta e tipografia no :root
-    ├── css/fonts.css             Os quatro @font-face
-    ├── fonts/*.woff2             Fontes hospedadas aqui, não no Google
+    ├── fonts/*.woff2             Fontes hospedadas aqui, não no Google (@font-face no <head>)
     ├── js/main.js                Menu, revelação ao rolar, voltar ao topo, agenda
     └── img/                      Retratos, capa social e ícones
 ```
@@ -258,9 +257,13 @@ depende de fonte nenhuma. O `favicon.svg` e o `apple-touch-icon.png`
 (180 × 180, gerado com o Edge em modo headless a partir do mesmo desenho)
 usam a mesma marca sobre o fundo areia. Se o logo mudar, refaça os três.
 
-**Tipografia:** *Source Serif 4* nos títulos, *Source Sans 3* no texto e nos
-controles, e *Cormorant Garamond* reservada à marca — nome e
-assinatura — preservando a serifa de alto contraste do impresso.
+**Tipografia:** duas famílias só: *Source Serif 4* nos títulos e no nome da
+marca, *Source Sans 3* no texto e nos controles. A *Cormorant Garamond*, que
+desenhava o nome da marca, saiu em dezembro de 2026 (o logo novo já é
+desenho, não fonte). A variável `--serif-marca` ficou e aponta para a
+Source Serif. Os dois `@font-face` estão num `<style>` no `<head>` de cada
+página (fonte, 404 e links), não num CSS à parte: um arquivo a menos
+bloqueando a primeira pintura.
 
 Quatro detalhes que não são óbvios:
 
@@ -274,23 +277,39 @@ Quatro detalhes que não são óbvios:
   levou de 119 KB para 78 KB sem diferença perceptível. O eixo de tamanho
   óptico foi mantido de propósito: fixá-lo levaria o arquivo a 32 KB, mas
   os títulos grandes passariam a ser desenhados com a óptica de texto
-  pequeno. Recortar a Source Sans e a Cormorant foi testado e descartado —
-  alteravam a renderização e economizavam quase nada.
-- **Não há Cormorant itálica.** Ela custava 23 KB para desenhar uma única
-  linha, a assinatura do rodapé. Se alguém escrever `font-style: italic`
-  com a família da marca, o navegador vai inclinar a normal por conta
-  própria, e o resultado é ruim numa serifa. Prefira não usar itálico ali.
+  pequeno. Recortar a Source Sans foi testado e descartado — alterava a
+  renderização e economizava quase nada.
+- **Não há itálicas.** Se alguém escrever `font-style: italic`, o navegador
+  inclina a normal por conta própria, e o resultado é ruim numa serifa.
+  A Source Serif declarada vai só até o peso 500: não use 600 nela.
 
-Hoje as três fontes somam **144 KB**. Elas bloqueiam a pintura do texto, de
+Hoje as duas fontes somam cerca de **107 KB**. Elas bloqueiam a pintura do texto, de
 modo que peso aqui custa mais que peso em imagem.
 
 **Hierarquia de títulos:** o rodapé tem um `h2` oculto (`class="sr"`) que o
 nomeia, e dois `h3` dentro. Isso existe para não pular níveis depois do
 último `h2` da página. Ao mexer no rodapé, mantenha os níveis.
 
-A moldura dupla (borda externa dourada + filete interno claro) é o motivo visual
-recorrente, vindo do impresso. Aparece nos retratos, no mapa, nos
-ícones dos cartões e no botão de voltar ao topo.
+**Formas (dezembro de 2026).** A moldura dupla dourada do impresso saiu: o
+site inteiro segue o desenho da primeira tela — blocos de canto arredondado,
+sem borda, com sombra suave. Regras, todas no `:root`:
+
+- **Dois raios:** `--raio` (16 px) em blocos, cartões, fotos, mapa e no botão
+  do WhatsApp; `--raio-ctrl` (10 px) em botões, campos, ícones e controles da
+  agenda. Não crie raio próprio.
+- **Duas sombras:** `--sombra` em todo cartão claro; `--sombra-forte` só no
+  que flutua (menu aberto, WhatsApp). Cartões brancos ficam sobre a areia.
+- **Ícones:** um traço só, `stroke-width="1.7"`, em todos os ícones de linha
+  (fonte, 404, links, `gerar.py`). Exceções: o WhatsApp, que é preenchido, e
+  os pontos de 2.2.
+- **Marcadores** de lista são pontos mel, não losangos.
+- **Títulos de seção** (`--t-secao`) vão de 26 a 34 px.
+- **Fotos:** `sobre.jpg/webp` foi tratada para ficar com a luz do retrato de
+  terno (um pouco mais quente e contrastada). Há versões menores
+  (`sobre-800.webp`, `retrato-600.webp`) escolhidas pelo `srcset`.
+- **Contraste:** todo texto passa de 4,5:1; o placeholder dos campos é
+  `#6e6a63` e os dias sem horário da agenda, `#97907f` (3:1, porque não são
+  clicáveis).
 
 **Herói e navegação rápida no celular.** Até 760 px de largura, a primeira
 tela é uma coluna só, pensada para caber sem rolar num celular comum (testado
@@ -334,7 +353,10 @@ desencontrado da fonte.
 O gerador faz, em cada página: troca links `#id` de seção pelo endereço da
 página (`#agendar` → `/agendar/`, `#topo` → `/`), deixa `assets/` absoluto,
 marca no menu do cabeçalho o item da página (`aria-current`), põe a barra
-"← Início" no topo das páginas internas, usa o título e a descrição de
+"← Início" no topo das páginas internas e, no fim delas, um bloco
+`.seguir` com o assunto seguinte ("Próximo: …", na ordem das seções e com o
+nome do menu do cabeçalho) e o botão "Agendar consulta" — Localização leva só
+o convite para agendar, e a página de agendar não leva o bloco; usa o título e a descrição de
 `data-titulo` e `data-descricao` da `<section>` (em `<title>`, descrição,
 canônico e Open Graph) e escreve o `sitemap.xml`. Os dados estruturados (JSON-LD)
 ficam só na inicial. Uma seção nova precisa de `data-pagina`, `data-titulo` e
@@ -349,14 +371,18 @@ No celular, a inicial mostra o herói com um menu logo abaixo do cabeçalho
 a consulta", "Dúvidas frequentes" e "Localização e contato". A ideia veio de
 luiz-adsuara.com.br, que o Caio mandou como exemplo.
 
-**Desktop: primeira tela em blocos.** O menu do cabeçalho ganhou "Início". A
+**Desktop: primeira tela em blocos.** O menu do cabeçalho ganhou "Início"
+(no menu recolhido, abaixo de 1100 px, ele some: o logo já leva à inicial). A
 primeira tela segue um exemplo que o Caio mandou: um cartão grande com título,
 texto, "Atuação e formação" e o retrato de terno; ao lado, "Agendar consulta"
 (escuro) e "Localização e contato" (dourado); embaixo, "Como posso te
 ajudar", "Como é a consulta" e "Dúvidas frequentes", com subtítulo. São os
 mesmos seis links dos atalhos e do menu da inicial do celular: cada
 `<li class="ir ir--…">` ganha o seu lugar numa grade de 12 colunas ("Herói do
-desktop" no `style.css`). Rótulo, botão do herói e selos não aparecem ali; CRM
+desktop" no `style.css`). Os `<nav>` e `<ul>` em volta são *subgrades*
+(`grid-template-columns: subgrid`) que cobrem a grade toda sem pegar clique;
+não use `display:contents` ali, que faz alguns leitores de tela deixarem de
+anunciar o menu e a lista. Rótulo, botão do herói e selos não aparecem ali; CRM
 e RQE seguem no rodapé. Testado em 1366 × 768 (a primeira tela cabe inteira),
 1280, 1110 e 900 px.
 

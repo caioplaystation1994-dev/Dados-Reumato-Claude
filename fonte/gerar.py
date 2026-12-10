@@ -11,7 +11,8 @@ rodapé. Daqui saem:
   docs/index.html          a página inicial: só o herói
   docs/<pagina>/index.html uma página para cada <section data-pagina="...">,
                            com título e descrição próprios (data-titulo e
-                           data-descricao) e a barra "← Início" no topo
+                           data-descricao), a barra "← Início" no topo e, no
+                           fim, o assunto seguinte e o botão de agendar
   docs/sitemap.xml         todas as páginas
 
 Em cada página, um link "#id" para uma seção vira o endereço da página dela
@@ -33,10 +34,29 @@ BARRA_INICIO = '''
   <!-- Barra do topo das páginas internas (gerada por fonte/gerar.py). -->
   <div class="tela-voltar">
     <div class="container">
-      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Início</a>
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Início</a>
     </div>
   </div>
 '''
+
+# Fim de cada página interna: o assunto seguinte, na ordem das seções da
+# fonte, e o botão de agendar. A página de agendar não leva este bloco.
+SEGUIR = '''
+  <!-- Fim da página (gerado por fonte/gerar.py): o assunto seguinte e o agendamento. -->
+  <nav class="seguir" aria-label="Continuar">
+    <div class="container">
+      <div class="seguir__caixa">
+        %s
+        <a class="btn btn--primario" href="/agendar/">Agendar consulta</a>
+      </div>
+    </div>
+  </nav>
+'''
+SETA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        'aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
+PROXIMO = '<a class="seguir__proximo" href="%s"><span><small>Próximo</small><b>%s</b></span>' + SETA + '</a>'
+ULTIMO = ('<p class="seguir__proximo"><span><small>Pronto para marcar?</small>'
+          '<b>Escolha um horário livre na agenda</b></span></p>')
 
 AVISO = ('<!-- Gerado por fonte/gerar.py a partir de fonte/site.html. '
          'Não edite aqui: edite a fonte e rode  python fonte/gerar.py -->\n')
@@ -96,6 +116,10 @@ def gerar():
     enderecos = {'topo': '/'}
     enderecos.update({p[0]: p[1] for p in paginas})
 
+    # nome curto de cada seção: o texto do link dela no menu do cabeçalho
+    menu = re.search(r'<nav class="nav".*?</nav>', antes, flags=re.S).group(0)
+    nomes = dict(re.findall(r'<a [^>]*href="#([a-z-]+)">([^<]+)</a>', menu))
+
     def montar(caminho, conteudo, classe, titulo=None, descricao=None):
         html = antes + '<main id="conteudo"%s>' % classe + conteudo + '\n' + depois
 
@@ -133,9 +157,16 @@ def gerar():
         return html.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + AVISO, 1)
 
     saidas = {'index.html': montar('/', '\n' + inicial, '')}
-    for ident, caminho, titulo, descricao, bloco in paginas:
+    for n, (ident, caminho, titulo, descricao, bloco) in enumerate(paginas):
         arquivo = caminho.strip('/') + '/index.html'
-        saidas[arquivo] = montar(caminho, BARRA_INICIO + '\n' + bloco, ' class="pagina"',
+        fim = ''
+        if ident != 'agendar':
+            seguinte = paginas[n + 1] if n + 1 < len(paginas) else None
+            if seguinte and seguinte[0] != 'agendar':
+                fim = SEGUIR % (PROXIMO % (seguinte[1], nomes[seguinte[0]]))
+            else:
+                fim = SEGUIR % ULTIMO
+        saidas[arquivo] = montar(caminho, BARRA_INICIO + '\n' + bloco + fim, ' class="pagina"',
                                  titulo, descricao)
 
     urls = ['/'] + [p[1] for p in paginas]

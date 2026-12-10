@@ -26,7 +26,12 @@
 
 <link rel="preload" href="/assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css">
+<!-- Fontes do próprio site, declaradas aqui e não num CSS à parte: um
+     arquivo a menos bloqueando a primeira pintura. Duas famílias só. -->
+<style>
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 600;font-display:swap;src:url('/assets/fonts/source-sans-3-normal-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 500;font-display:swap;src:url('/assets/fonts/source-serif-4-normal-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <link rel="stylesheet" href="/assets/css/style.css">
 
 </head>
@@ -35,7 +40,7 @@
 
 <header class="cabecalho">
   <div class="container cabecalho__interno">
-    <a class="marca" href="/" aria-label="Início">
+    <a class="marca" href="/" aria-label="Dr. Caio Wandenkolk, página inicial">
       <img class="marca__logo" src="/assets/img/logo-cw.svg" alt="" width="81" height="40">
       <span class="marca__texto">
         <span class="marca__dr">Dr.</span>
@@ -64,7 +69,7 @@
   <!-- Barra do topo das páginas internas (gerada por fonte/gerar.py). -->
   <div class="tela-voltar">
     <div class="container">
-      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Início</a>
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Início</a>
     </div>
   </div>
 
@@ -77,23 +82,33 @@
 
       <div class="grade grade--3 revelar">
         <article class="cartao">
-          <div class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.8 6.7L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 10.5h6M9 13.5h4"/></svg></div>
+          <div class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-10.8 6.7L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 10.5h6M9 13.5h4"/></svg></div>
           <h3>O início de uma relação de confiança</h3>
           <p>A primeira consulta é um espaço para conhecer você, ouvir a sua história e entender como os sintomas afetam sua vida, quais os seus objetivos e prioridades — por isso, durará o tempo que for necessário.</p>
         </article>
         <article class="cartao">
-          <div class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></svg></div>
+          <div class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></svg></div>
           <h3>Entender o caminho até aqui</h3>
           <p>Revisão cuidadosa de exames e tratamentos anteriores para chegarmos nas hipóteses diagnósticas e traçarmos um plano para os próximos passos.</p>
         </article>
         <article class="cartao">
-          <div class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 18c0-3 3-3.5 6-4s5-1.4 5-4a3 3 0 0 0-6 0"/><circle cx="18" cy="18" r="2.6"/><circle cx="6" cy="6" r="2.6"/></svg></div>
+          <div class="cartao__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 18c0-3 3-3.5 6-4s5-1.4 5-4a3 3 0 0 0-6 0"/><circle cx="18" cy="18" r="2.6"/><circle cx="6" cy="6" r="2.6"/></svg></div>
           <h3>Um plano que faz sentido para você</h3>
           <p>O tratamento é individualizado, considerando suas necessidades, preferências e rotina. Cada recomendação é explicada com clareza, com espaço para esclarecer dúvidas, discutir alternativas e participar das decisões.</p>
         </article>
       </div>
     </div>
   </section>
+
+  <!-- Fim da página (gerado por fonte/gerar.py): o assunto seguinte e o agendamento. -->
+  <nav class="seguir" aria-label="Continuar">
+    <div class="container">
+      <div class="seguir__caixa">
+        <a class="seguir__proximo" href="/sobre/"><span><small>Próximo</small><b>Sobre</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--primario" href="/agendar/">Agendar consulta</a>
+      </div>
+    </div>
+  </nav>
 
 </main>
 
@@ -121,7 +136,7 @@
           <li>CEP 01310-100</li>
           <li class="rodape__obs">Estacionamento com entrada pela Alameda Campinas, 300</li>
         </ul>
-        <a class="rodape__link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Paulista%2C+1048%2C+Bela+Vista%2C+S%C3%A3o+Paulo+-+SP%2C+01310-100" target="_blank" rel="noopener">Ver no Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="rodape__link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Paulista%2C+1048%2C+Bela+Vista%2C+S%C3%A3o+Paulo+-+SP%2C+01310-100" target="_blank" rel="noopener">Ver no Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       </div>
 
       <div>
@@ -145,7 +160,7 @@
 </footer>
 
 <button class="ao-topo" type="button" aria-label="Voltar ao topo" hidden>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
 </button>
 
 <a class="zap" href="https://wa.me/5511994558543" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">

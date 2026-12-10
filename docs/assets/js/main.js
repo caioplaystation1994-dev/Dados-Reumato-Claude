@@ -34,7 +34,9 @@
     var aoRolar = function () {
       cabecalho.classList.toggle('rolado', window.scrollY > 8);
     };
-    aoRolar();
+    // A primeira leitura espera o próximo quadro: lida logo na carga, a
+    // posição da rolagem obrigava o navegador a recalcular o layout.
+    requestAnimationFrame(aoRolar);
     window.addEventListener('scroll', aoRolar, { passive: true });
   }
 
@@ -72,7 +74,7 @@
   var aoTopo = document.querySelector('.ao-topo');
   if (aoTopo) {
     var alternar = function () { aoTopo.hidden = window.scrollY < 700; };
-    alternar();
+    requestAnimationFrame(alternar);
     window.addEventListener('scroll', alternar, { passive: true });
     aoTopo.addEventListener('click', function () {
       var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
