@@ -92,11 +92,12 @@
     var SEMANA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
     var INICIAIS = ['D','S','T','Q','Q','S','S'];
 
-    // Nome e explicação de cada tipo. {valor} vira o preço que o programa informa.
+    // Nome e explicação de cada tipo. O site não mostra preços: o valor é
+    // informado pelo WhatsApp antes da consulta e pode variar caso a caso.
     var TIPOS = {
-      primeira:   { nome: 'Primeira consulta', info: 'Consulta particular: <strong>{valor}</strong>.' },
+      primeira:   { nome: 'Primeira consulta', info: 'Consulta particular, para quem ainda não é paciente.' },
       retorno:    { nome: 'Retorno', info: '<strong>Sem custo</strong> em até 30 dias após a última consulta paga, para mostrar exames e ajustar o tratamento. Depois desse prazo, escolha Seguimento.' },
-      seguimento: { nome: 'Seguimento', info: 'Para quem já é paciente: reavaliação dos sintomas, dos exames e do tratamento, quando a última consulta paga foi há mais de 30 dias. Consulta particular: <strong>{valor}</strong>.' }
+      seguimento: { nome: 'Seguimento', info: 'Para quem já é paciente: reavaliação dos sintomas, dos exames e do tratamento, quando a última consulta paga foi há mais de 30 dias. Consulta particular.' }
     };
 
     var $ = function (id) { return document.getElementById(id); };
@@ -109,7 +110,7 @@
     var blocoHoras = $('ag-horarios'), caixaHoras = $('ag-horas'), atalho = $('ag-atalho');
     var continuar = $('ag-continuar'), erro = $('ag-erro'), enviar = $('ag-enviar');
 
-    var agenda = null;       // resposta do Apps Script: { tipos: { primeira: { preco, dias } ... } }
+    var agenda = null;       // resposta do Apps Script: { tipos: { primeira: { dias } ... } }
     var livres = {};         // 'AAAA-MM-DD' → [{ inicio, fim }] do tipo escolhido
     var meses = [];          // [ano, mês] com algum dia livre
     var mesAtual = 0;
@@ -124,19 +125,7 @@
     function iso(a, m, d) { return a + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
     function tipoEscolhido() { return form.querySelector('input[name=tipo]:checked').value; }
     function suave() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
-    // '800,00' → 'R$ 800'; '0,00' → 'sem custo'
-    function valor(preco) {
-      if (!preco) { return ''; }
-      var n = Number(preco.replace(/\./g, '').replace(',', '.'));
-      if (!n) { return 'sem custo'; }
-      return 'R$ ' + (n % 1 ? preco : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
-    }
-    function precoDoTipo(t) { return agenda && agenda.tipos[t] ? valor(agenda.tipos[t].preco) : ''; }
-
-    function mostrarInfo() {
-      var t = tipoEscolhido(), v = precoDoTipo(t);
-      $('ag-tipo-info').innerHTML = TIPOS[t].info.replace('{valor}', v || 'consulte o consultório');
-    }
+    function mostrarInfo() { $('ag-tipo-info').innerHTML = TIPOS[tipoEscolhido()].info; }
 
     // ---------- calendário ----------
     function desenharMes() {
@@ -218,8 +207,6 @@
       var t = tipoEscolhido();
       $('ag-resumo-tipo').textContent = TIPOS[t].nome;
       $('ag-resumo-quando').textContent = maiuscula(rotuloDia(escolha.data)) + ', às ' + rotuloHora(escolha.hora);
-      var v = precoDoTipo(t);
-      $('ag-resumo-valor').textContent = v ? (v === 'sem custo' ? 'Sem custo' : 'Consulta particular: ' + v) : '';
       irPara(2);
     });
     $('ag-voltar').addEventListener('click', function () { irPara(1); });
