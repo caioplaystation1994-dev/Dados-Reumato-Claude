@@ -307,6 +307,15 @@ sem borda, com sombra suave. Regras, todas no `:root`:
 - **Fotos:** `sobre.jpg/webp` foi tratada para ficar com a luz do retrato de
   terno (um pouco mais quente e contrastada). Há versões menores
   (`sobre-800.webp`, `retrato-600.webp`) escolhidas pelo `srcset`.
+- **Páginas internas** abrem com uma faixa areia-escura de ponta a ponta
+  (barra "Início", rótulo, título e uma frase); o conteúdo fica sobre a areia.
+  Toda seção precisa de título (`h2`) além do rótulo. A faixa é o `::before`
+  de `.secao__intro` (ou `.sobre__nome`) em `.pagina`.
+- **Dúvidas:** a pergunta aberta ganha fundo mel claro e a resposta entra com
+  uma animação curta. **Formação** (Sobre) é uma linha do tempo com o ano à
+  esquerda (`.credenciais--anos`).
+- **Blocos da primeira tela** sobem 3 px ao passar o mouse (só no computador
+  e só para quem não pediu menos movimento).
 - **Contraste:** todo texto passa de 4,5:1; o placeholder dos campos é
   `#6e6a63` e os dias sem horário da agenda, `#97907f` (3:1, porque não são
   clicáveis).
@@ -639,6 +648,18 @@ do agendamento (o histórico está na seção 10).
   quem tem consulta no dia seguinte (só para consultas marcadas pelo site e
   que ainda existem na agenda). Os e-mails saem da conta do consultório; as
   respostas vão para o `contato`.
+- **Melhorias de dez/2026 na agenda:** passos no topo do formulário
+  (`.ag-passos`, marcados por `irPara` em `main.js`); confirmação com o
+  resumo, endereço, estacionamento, o que levar e os botões "Adicionar à minha
+  agenda" (arquivo `.ics` feito no navegador, função `convite`) e "Como
+  chegar". A agenda já abria no primeiro dia livre.
+- **A resposta do script fica 2 minutos guardada na aba** (`sessionStorage`,
+  função `buscarAgenda`): a inicial usa a mesma resposta para mostrar
+  "Próximo horário" no bloco "Agendar consulta", e a página de agendar abre
+  mais rápido depois. Ao marcar uma consulta, a cópia é apagada.
+- **Botão "Agendar consulta" fixo no celular** nas páginas internas (menos a
+  de agendar), ao lado do WhatsApp; gerado por `gerar.py` (`AGENDAR_FIXO`) e
+  escondido quando o bloco do fim da página ou o rodapé aparecem.
 - Os tipos ficam em `TIPOS` no script: Primeira consulta, Retorno (sem custo
   em até 30 dias da última consulta paga, `semCusto: true`) e Seguimento
   (quando já passaram mais de 30 dias). As explicações que o paciente lê

@@ -84,10 +84,61 @@
     });
   }
 
+  // Botão "Agendar consulta" fixo do celular: some quando o fim da página
+  // (que já tem o botão) ou o rodapé aparecem.
+  var fixo = document.querySelector('.agendar-fixo');
+  if (fixo && 'IntersectionObserver' in window) {
+    var vistos = [];
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        vistos = vistos.filter(function (v) { return v !== e.target; });
+        if (e.isIntersecting) { vistos.push(e.target); }
+      });
+      fixo.classList.toggle('agendar-fixo--recolhido', vistos.length > 0);
+    });
+    document.querySelectorAll('.seguir, .rodape').forEach(function (el) { observador.observe(el); });
+  }
+
+  // Horários livres, do Apps Script (agenda-google.gs, endereço terminado em
+  // /exec). A resposta fica 2 minutos guardada na aba: a inicial (próximo
+  // horário) e a página de agendar não perguntam duas vezes.
+  var URL_AGENDA = 'https://script.google.com/macros/s/AKfycbzqA0jGW2CF5jFkGjdG0kw2Kw3RM51FUG87trDA1rddkFiWxcmXN3CyuFRYGLasDM23/exec';
+  function buscarAgenda(forcar) {
+    var guardada = null;
+    try { guardada = JSON.parse(sessionStorage.getItem('agenda') || 'null'); } catch (e) { guardada = null; }
+    if (!forcar && guardada && Date.now() - guardada.t < 120000) { return Promise.resolve(guardada.r); }
+    return fetch(URL_AGENDA).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok || !r.tipos) { throw new Error('agenda'); }
+      try { sessionStorage.setItem('agenda', JSON.stringify({ t: Date.now(), r: r })); } catch (e) { /* aba privada */ }
+      return r;
+    });
+  }
+  function esquecerAgenda() { try { sessionStorage.removeItem('agenda'); } catch (e) { /* nada */ } }
+
+  // Próximo horário livre no bloco "Agendar consulta" da inicial. Só depois
+  // da carga, para não atrasar a primeira tela; se falhar, o bloco fica como era.
+  var proximo = document.querySelector('[data-proximo]');
+  if (proximo) {
+    var mostrarProximo = function () {
+      buscarAgenda(false).then(function (r) {
+        var d = r.tipos.primeira && r.tipos.primeira.dias[0];
+        if (!d || !d.horas.length) { return; }
+        var p = d.data.split('-').map(Number);
+        var dia = new Date(p[0], p[1] - 1, p[2]);
+        var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+        var falta = Math.round((dia - hoje) / 86400000);
+        var nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+        var quando = falta === 0 ? 'hoje' : falta === 1 ? 'amanhã' : nomes[dia.getDay()] + ', ' + p[2] + '/' + p[1];
+        proximo.textContent = 'Próximo horário: ' + quando + ', às ' + d.horas[0].inicio.replace(/^0/, '').replace(':00', 'h');
+        proximo.hidden = false;
+      })['catch'](function () { /* sem horário à vista: o bloco fica só com o título */ });
+    };
+    if (document.readyState === 'complete') { setTimeout(mostrarProximo, 300); }
+    else { window.addEventListener('load', function () { setTimeout(mostrarProximo, 300); }); }
+  }
+
   // Agenda em etapas: tipo, dia e horário → dados → confirmação.
   (function () {
-    // Endereço do Apps Script (agenda-google.gs), que termina em /exec.
-    var URL_AGENDA = 'https://script.google.com/macros/s/AKfycbzqA0jGW2CF5jFkGjdG0kw2Kw3RM51FUG87trDA1rddkFiWxcmXN3CyuFRYGLasDM23/exec';
     var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
     var SEMANA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
     var INICIAIS = ['D','S','T','Q','Q','S','S'];
@@ -193,6 +244,10 @@
     // ---------- etapas ----------
     function irPara(n) {
       etapa1.hidden = n !== 1; etapa2.hidden = n !== 2; etapa3.hidden = n !== 3;
+      form.querySelectorAll('#ag-passos li').forEach(function (li, i) {
+        if (i + 1 === n) { li.setAttribute('aria-current', 'step'); } else { li.removeAttribute('aria-current'); }
+        li.classList.toggle('feito', i + 1 < n);
+      });
       erro.hidden = true;
       var alvo = n === 1 ? etapa1 : n === 2 ? etapa2 : etapa3;
       var topo = form.getBoundingClientRect().top;
@@ -220,9 +275,7 @@
       livres = {}; meses = []; mesAtual = 0;
       cal.classList.add('cal--carregando'); cal.setAttribute('aria-busy', 'true');
       desenharMes();
-      if (!URL_AGENDA) { falhar(); return; }
-      fetch(URL_AGENDA).then(function (r) { return r.json(); }).then(function (r) {
-        if (!r || !r.ok || !r.tipos) { throw new Error('agenda'); }
+      buscarAgenda(forcar).then(function (r) {
         agenda = r;
         montar();
       })['catch'](falhar);
@@ -296,6 +349,24 @@
       if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
     }
 
+    // ---------- "Adicionar à minha agenda": arquivo .ics, feito aqui mesmo ----------
+    function convite(data, hora, nome) {
+      var ini = new Date(data + 'T' + hora + ':00-03:00');
+      var fim = new Date(ini.getTime() + 60 * 60 * 1000);
+      var utc = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+      return [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//caiowandenkolk.com.br//agenda//PT', 'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:' + utc(ini) + '-' + Math.random().toString(36).slice(2) + '@caiowandenkolk.com.br',
+        'DTSTAMP:' + utc(new Date()), 'DTSTART:' + utc(ini), 'DTEND:' + utc(fim),
+        'SUMMARY:' + nome + ' — Dr. Caio Wandenkolk (reumatologia)',
+        'LOCATION:Av. Paulista\\, 1048 — 18º andar\\, Bela Vista\\, São Paulo/SP',
+        'DESCRIPTION:Chegue 15 minutos antes e leve seus exames e a lista dos remédios que usa. Estacionamento pela Alameda Campinas\\, 300. Para remarcar: WhatsApp (11) 99455-8543.',
+        'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Consulta com o Dr. Caio Wandenkolk', 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+    }
+
     // ---------- envio ----------
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -329,10 +400,10 @@
       }).then(function (r) { return r.json(); }).then(function (r) {
         pronto();
         if (r && r.ok) {
-          var feito = $('ag-feito');
-          feito.innerHTML = '<strong>' + TIPOS[tipo].nome + '</strong>';
-          feito.appendChild(document.createTextNode(quando +
-            ', na Av. Paulista, 1048 — 18º andar. Mandamos a confirmação para o seu e-mail e um lembrete na véspera. Se precisar remarcar, fale pelo WhatsApp.'));
+          esquecerAgenda();  // o horário marcado não pode reaparecer como livre
+          $('ag-feito-tipo').textContent = TIPOS[tipo].nome + ':';
+          $('ag-feito-quando').textContent = quando;
+          $('ag-ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(convite(escolha.data, escolha.hora, TIPOS[tipo].nome));
           irPara(3);
           return;
         }

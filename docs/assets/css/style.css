@@ -264,6 +264,22 @@ h2.rotulo{margin-top:0}
 }
 .credenciais span{display:block;font-family:var(--sans);font-size:1rem;color:var(--tinta-media);line-height:1.5}
 
+/* Formação em linha do tempo: o ano numa coluna à esquerda, o ponto sobre a
+   linha e o curso à direita (item 10 das melhorias de dez/2026). */
+.credenciais--anos{--ano:7rem;border-left:0}
+.credenciais--anos li{display:grid;grid-template-columns:var(--ano) 1fr;column-gap:36px;padding:0 0 26px}
+.credenciais--anos li::before{left:calc(var(--ano) + 13px);top:6px;width:11px;height:11px}
+.credenciais--anos li::after{
+  content:"";position:absolute;left:calc(var(--ano) + 18px);top:0;bottom:0;width:1px;background:var(--ouro-claro);z-index:-1;
+}
+.credenciais--anos li:first-child::after{top:10px}
+.credenciais--anos li:last-child::after{bottom:auto;height:10px}
+.credenciais--anos em{
+  grid-row:1/3;margin:0;text-align:right;font-size:.9375rem;letter-spacing:.02em;text-transform:none;line-height:1.45;
+}
+.credenciais--anos strong,.credenciais--anos span{grid-column:2}
+.credenciais--anos{position:relative;isolation:isolate}
+
 /* ---------- Condições ---------- */
 .condicoes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .condicao{background:var(--branco);padding:30px 28px;border-radius:var(--raio);box-shadow:var(--sombra)}
@@ -272,23 +288,29 @@ h2.rotulo{margin-top:0}
 
 /* ---------- FAQ ---------- */
 .faq{max-width:860px}
-.faq details{border-bottom:1px solid var(--linha);transition:var(--transicao)}
+.faq details{border-bottom:1px solid var(--linha);border-radius:var(--raio-ctrl);transition:background-color var(--transicao)}
+/* Pergunta aberta: fundo mel claro e a resposta entrando de leve (item 8 das
+   melhorias de dez/2026). Os filetes somem em volta dela. */
+.faq details[open]{background:var(--ouro-veu);border-bottom-color:transparent}
+.faq details[open] + details{border-top-color:transparent}
+.faq details[open] .faq__corpo{animation:faq-abrir .32s ease}
+@keyframes faq-abrir{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .faq details:first-child{border-top:1px solid var(--linha)}
 .faq summary{
-  padding:26px 60px 26px 0;cursor:pointer;list-style:none;position:relative;
+  padding:26px 64px 26px 20px;cursor:pointer;list-style:none;position:relative;
   font-family:var(--sans);font-size:var(--t-pergunta);font-weight:600;line-height:1.35;
   color:var(--tinta);transition:var(--transicao);
 }
 .faq summary:hover,.faq summary:focus-visible{color:var(--ouro)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::before,.faq summary::after{
-  content:"";position:absolute;right:8px;top:50%;background:var(--ouro);transition:var(--transicao);
+  content:"";position:absolute;right:24px;top:50%;background:var(--ouro);transition:var(--transicao);
 }
 .faq summary::before{width:15px;height:1px;transform:translateY(-50%)}
-.faq summary::after{width:1px;height:15px;right:15px;transform:translateY(-50%)}
+.faq summary::after{width:1px;height:15px;right:31px;transform:translateY(-50%)}
 .faq details[open] summary::after{transform:translateY(-50%) rotate(90deg);opacity:0}
-.faq summary:focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
-.faq .faq__corpo{padding:0 60px 30px 0;color:var(--tinta-media);font-size:var(--t-corpo);line-height:1.6;max-width:66ch}
+.faq summary:focus-visible{outline:2px solid var(--ouro);outline-offset:-2px;border-radius:var(--raio-ctrl)}
+.faq .faq__corpo{padding:0 64px 28px 20px;color:var(--tinta-media);font-size:var(--t-corpo);line-height:1.6;max-width:66ch}
 .faq .faq__corpo p:last-child{margin-bottom:0}
 
 /* ---------- Contato ---------- */
@@ -544,7 +566,17 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
    de agendar (itens 13 e 14 das melhorias). */
 .seguir{padding:0 0 88px}
 .pagina > .secao{padding-bottom:48px}
-.secao--faixa + .seguir{background:var(--areia-escura)}  /* continua a faixa da seção */
+
+/* Páginas internas: o título fica numa faixa areia-escura de ponta a ponta,
+   junto com a barra "Início", e o conteúdo sobre a areia (item 2 das
+   melhorias de dez/2026). A faixa é desenhada pelo ::before do título. */
+.pagina{overflow-x:clip}
+.pagina > .secao{background:transparent;isolation:isolate}
+.pagina:has(.secao__intro,.sobre__nome) .tela-voltar{background:var(--areia-escura)}
+.pagina .secao__intro,.pagina .sobre__nome{position:relative;margin-bottom:88px}
+.pagina .secao__intro::before,.pagina .sobre__nome::before{
+  content:"";position:absolute;z-index:-1;top:-24px;bottom:-44px;left:-100vw;right:-100vw;background:var(--areia-escura);
+}
 .seguir__caixa{
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
   padding:24px 28px;background:var(--branco);border-radius:var(--raio);box-shadow:var(--sombra);
@@ -710,8 +742,10 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .chamada{padding:56px 24px}
   .cartao{padding:26px 24px}
   .grade,.condicoes{gap:14px}
-  .faq summary{padding:22px 46px 22px 0}
-  .faq .faq__corpo{padding-right:0}
+  .faq summary{padding:22px 52px 22px 16px}
+  .faq summary::before{right:18px}
+  .faq summary::after{right:25px}
+  .faq .faq__corpo{padding:0 16px 24px}
   /* Herói do celular em uma tela, no desenho do exemplo de referência:
      foto de ponta a ponta, sem moldura, colada ao cabeçalho; título; e os
      atalhos como botões grandes. O <div> do texto some do layout
@@ -784,9 +818,22 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .ag-etapa{display:flex;flex-direction:column;gap:18px}
 .ag-etapa[hidden]{display:none}
 .agendar__form.ag p{margin:0}
-.agendar__form.ag p.ag-passo{
-  font-family:var(--sans);font-size:.8125rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ouro);
+/* Passos no topo do formulário (item 12). main.js marca o atual com
+   aria-current e os anteriores com .feito. */
+.ag-passos{
+  list-style:none;margin:0 0 24px;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;line-height:1.2;color:var(--tinta-suave);
 }
+.ag-passos li{display:flex;align-items:center;gap:8px}
+.ag-passos li + li::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--linha-forte)}
+.ag-passos span{
+  display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--linha-forte);background:var(--branco);font-size:.8125rem;color:var(--tinta-suave);
+}
+.ag-passos li[aria-current]{color:var(--tinta)}
+.ag-passos li[aria-current] span{background:var(--principal);border-color:var(--principal);color:#fff}
+.ag-passos li.feito span{background:var(--ouro-medio);border-color:var(--ouro-medio);color:var(--tinta)}
+.ag-passos li.feito + li::before{background:var(--ouro-medio)}
 
 /* Tipos de consulta */
 .ag-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;border:0;min-width:0}
@@ -891,16 +938,31 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .agendar__form.ag p.campo__erro{font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;line-height:1.5;color:#9a3412}
 .agendar__form.ag p.ag-privacidade{font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.55;color:var(--tinta-suave)}
 
-/* Etapa 3 */
-.agendar__form.ag p.ag-feito{
-  padding:16px 18px;background:var(--ouro-veu);border-left:2px solid var(--ouro);border-radius:0 var(--raio-ctrl) var(--raio-ctrl) 0;
-  font-family:var(--sans);font-size:var(--t-controle);line-height:1.6;color:var(--tinta);
-}
-.ag-feito strong{display:block;font-size:1.125rem;font-weight:600;margin-bottom:4px}
+/* Etapa 3: confirmação com o resumo, o que saber para o dia e os botões de
+   agenda e mapa (item 13). */
+.ag-feito{padding:18px 20px;background:var(--ouro-veu);border-radius:var(--raio-ctrl);font-family:var(--sans);color:var(--tinta)}
 .ag-feito:focus{outline:none}
+.agendar__form.ag p.ag-feito__titulo{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:1.1875rem;font-weight:600;color:var(--tinta)}
+.ag-feito__titulo svg{width:26px;height:26px;flex-shrink:0;color:#3b6d11}
+.agendar__form.ag p.ag-feito__quando{font-size:var(--t-controle);line-height:1.5;color:var(--tinta)}
+.ag-feito__quando strong{font-weight:600}
+.ag-dicas{
+  list-style:none;margin:0;padding:0;display:grid;gap:12px;
+  font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.5;color:var(--tinta-media);
+}
+.ag-dicas li{display:flex;align-items:flex-start;gap:12px}
+.ag-dicas svg{width:20px;height:20px;flex-shrink:0;margin-top:1px;color:var(--ouro)}
+.ag-feito__acoes{display:grid;gap:10px}
+.ag-feito__acoes .ag-continuar{justify-content:center;text-decoration:none}
+.ag-feito__acoes .ag-continuar svg{width:20px;height:20px;flex-shrink:0}
+/* o bloco escuro da agenda pinta os links de areia: aqui o botão é claro */
+.chamada--agendar .ag-feito__acoes .btn--contorno{min-height:56px;background:var(--branco);color:var(--tinta);border-color:var(--linha-forte)}
+.chamada--agendar .ag-feito__acoes .btn--contorno:hover,.chamada--agendar .ag-feito__acoes .btn--contorno:focus-visible{background:var(--ouro-veu);border-color:var(--ouro);color:var(--tinta)}
 
 @media (max-width:560px){
   .agendar__form.ag{padding:22px 18px}
+  .ag-passos li:not([aria-current]){font-size:0;gap:0}  /* só o número dos outros passos */
+  .ag-passos li:not([aria-current]) + li::before,.ag-passos li + li:not([aria-current])::before{margin-right:8px}
   .ag-tipo{min-height:56px;padding:8px 6px}
   .ag-tipo__nome{font-size:.9375rem}
   .ag-horas{grid-template-columns:repeat(3,1fr)}
@@ -921,3 +983,34 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .ag-tipos{grid-template-columns:1fr}
   .cal__mes{font-size:1.0625rem}
 }
+
+/* ---------- Melhorias de dez/2026: blocos que sobem, próximo horário e Agendar fixo ---------- */
+
+/* Item 6: no computador, os blocos clicáveis da primeira tela sobem um pouco
+   ao passar o mouse, mostrando que são botões. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .ir > a:hover,.ir > a:focus-visible{
+    transform:translateY(-3px);box-shadow:0 2px 4px rgba(28,38,51,.05),0 18px 36px rgba(28,38,51,.13);
+  }
+}
+
+/* Item 14: próximo horário livre no bloco "Agendar consulta" da inicial,
+   preenchido por main.js com a mesma resposta que a agenda usa. */
+.atalho__proximo{
+  display:block;margin-top:5px;font-family:var(--sans);font-size:.875rem;font-weight:500;
+  line-height:1.35;letter-spacing:0;color:var(--ouro-claro);
+}
+.atalho__proximo[hidden]{display:none}
+
+/* Item 17: no celular, botão "Agendar consulta" fixo ao lado do WhatsApp nas
+   páginas internas (gerado por fonte/gerar.py). Some quando o fim da página,
+   que já tem o botão, aparece. */
+.agendar-fixo{display:none}
+@media (max-width:760px){
+  .agendar-fixo{
+    display:flex;position:fixed;left:16px;right:96px;bottom:26px;z-index:69;min-height:58px;
+    justify-content:center;box-shadow:var(--sombra-forte);
+  }
+  .agendar-fixo--recolhido{opacity:0;visibility:hidden;transform:translateY(12px)}
+}
+@media print{.agendar-fixo{display:none}}
