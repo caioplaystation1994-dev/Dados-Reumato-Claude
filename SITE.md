@@ -216,16 +216,31 @@ não gastar um salto a mais em cada visita.
 
 ## 3. Identidade visual
 
-Paleta e tipografia ficam concentradas no `:root` de `assets/css/style.css`,
-derivadas do material impresso (cartão, timbrado e receituário). Alterar as
-variáveis muda o site inteiro de forma consistente.
+Paleta e tipografia ficam concentradas no `:root` de `assets/css/style.css`.
+Alterar as variáveis muda o site inteiro de forma consistente.
+
+**Paleta "Azul da foto e mel"** (10 de dezembro de 2026). O Caio escolheu,
+entre 122 opções, a 57, "Índigo e mel" (antes chegou a escolher a 95, "Telha
+escura e mel"), e pediu para trocar o índigo pelo azul do fundo do retrato de
+terno, para a primeira tela do desktop ficar num tom só. O azul foi medido na
+própria foto (média das laterais, `#283b52`). Substituiu a areia, preto e ouro
+derivados do impresso. Se o retrato mudar, vale medir o fundo de novo:
 
 ```css
---areia:#f7f4ef;   /* fundo geral, do papel timbrado */
---tinta:#242321;   /* títulos */
---ouro:#79602d;    /* textos, links e destaques — escuro o bastante para carregar texto */
---ouro-claro:#dcbd8a; /* molduras e filetes; decorativo, nunca texto */
+--areia:#faf8f5;      /* fundo geral */
+--ouro-veu:#f1eadf;   /* cartões e fundos suaves */
+--principal:#283b52;  /* azul da foto: botões, bloco de agendar, agenda */
+--ouro-medio:#d79942; /* mel: destaque (bloco Localização), só com texto escuro */
+--ouro:#8a5a1c;       /* mel escuro: textos, links e destaques */
+--tinta:#1c2633;      /* títulos (azul-noite) */
 ```
+
+O mel puro (`#d79942`) é claro demais para letra branca ou para texto sobre
+o fundo; por isso existe o mel escuro, para texto. Todos os pares de texto e
+fundo passam do mínimo de contraste (4,5:1). As variáveis `--ouro-*` mantêm o
+nome da identidade anterior. Ficaram de fora a imagem de compartilhamento
+(`capa.jpg`) e o `apple-touch-icon.png`, que ainda têm as cores antigas; o
+`favicon.svg` já foi atualizado.
 
 **Tipografia:** *Source Serif 4* nos títulos, *Source Sans 3* no texto e nos
 controles, e *Cormorant Garamond* reservada à marca — monograma, nome e
@@ -271,7 +286,7 @@ como botões grandes, preenchidos e arredondados, o último escuro
 (`nav.atalhos`, dentro do herói no `index.html`; "Atalhos" no
 `style.css`). O rótulo, o texto de apoio e os selos com CRM e RQE vêm logo
 abaixo. Em dezembro de 2026 ficou combinado acertar primeiro o layout e só
-depois rever cores e identidade visual; as cores dos botões são provisórias.
+depois rever cores e identidade visual; a paleta foi escolhida depois (acima).
 O botão "Agendar consulta"
 do herói não aparece no celular, porque o terceiro atalho leva ao mesmo
 lugar. Os atalhos: *Atuação e formação* (`#sobre`), *Como posso te ajudar*
@@ -327,7 +342,7 @@ mesmos seis links dos atalhos e do menu da inicial do celular: cada
 `<li class="ir ir--…">` ganha o seu lugar numa grade de 12 colunas ("Herói do
 desktop" no `style.css`). Rótulo, botão do herói e selos não aparecem ali; CRM
 e RQE seguem no rodapé. Testado em 1366 × 768 (a primeira tela cabe inteira),
-1280, 1110 e 900 px. As cores são provisórias.
+1280, 1110 e 900 px.
 
 ---
 

@@ -1,29 +1,39 @@
 /* =========================================================
    Dr. Caio Wandenkolk — Reumatologia
-   Identidade: serifa de alto contraste, fundo areia,
-   moldura dupla em ouro. Derivada do material impresso.
+   Identidade: serifa de alto contraste, fundo areia claro,
+   o azul do fundo do retrato como cor principal e mel como destaque
+   (paleta 57, "Índigo e mel", com o índigo trocado pelo azul da foto,
+   em dezembro de 2026).
    ========================================================= */
 
 :root{
   /* Superfícies */
-  --areia:#f7f4ef;         /* fundo geral */
-  --areia-escura:#efeae1;  /* faixas alternadas */
-  --branco:#fdfbf7;        /* cartões e superfícies elevadas */
+  --areia:#faf8f5;         /* fundo geral */
+  --areia-escura:#f4efe8;  /* faixas alternadas */
+  --branco:#fffdfa;        /* cartões e superfícies elevadas */
+
+  /* Azul da foto: a cor principal, tirada do fundo do retrato de terno
+     (média #283b52), nas superfícies escuras (botões, agenda, bloco de
+     agendar). Texto claro em cima dela: --tinta-clara ou --areia. */
+  --principal:#283b52;
+  --principal-escuro:#1b293a; /* hover */
 
   /* Tinta — sem transparência: hierarquia por tamanho, peso e espaço */
-  --tinta:#242321;         /* títulos */
-  --tinta-media:#494640;   /* parágrafos */
-  --tinta-suave:#625d54;   /* informações auxiliares */
-  --tinta-clara:#cfc8bc;   /* texto sobre fundo escuro */
+  --tinta:#1c2633;         /* títulos */
+  --tinta-media:#3c4655;   /* parágrafos */
+  --tinta-suave:#5c6572;   /* informações auxiliares */
+  --tinta-clara:#dde3ea;   /* texto sobre fundo escuro */
 
-  /* Ouro: o escuro carrega texto; os claros só decoram */
-  --ouro:#79602d;          /* textos, links e destaques */
-  --ouro-medio:#a98a4a;    /* decorativo */
-  --ouro-claro:#dcbd8a;    /* molduras e filetes */
-  --ouro-veu:#f3e9d9;      /* fundos muito suaves */
+  /* Mel (os nomes "ouro" ficaram da identidade anterior): o escuro carrega
+     texto; o médio é o destaque (só com texto escuro em cima); os claros
+     decoram. */
+  --ouro:#8a5a1c;          /* textos, links e destaques */
+  --ouro-medio:#d79942;    /* destaque: o mel da paleta */
+  --ouro-claro:#e8c48e;    /* molduras e filetes */
+  --ouro-veu:#f1eadf;      /* fundos muito suaves */
 
-  --linha:#e3dcd1;
-  --linha-forte:#d2c9bb;
+  --linha:#e9e0d4;
+  --linha-forte:#d8cabb;
 
   --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
   --sans:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
@@ -116,10 +126,10 @@ h2.rotulo{margin-top:0}
   letter-spacing:.01em;
   cursor:pointer;text-decoration:none;transition:var(--transicao);white-space:nowrap;
 }
-.btn--primario{background:var(--tinta);color:var(--areia);border-color:var(--tinta)}
-.btn--primario:hover,.btn--primario:focus-visible{background:#000;border-color:#000;color:#fff}
+.btn--primario{background:var(--principal);color:var(--areia);border-color:var(--principal)}
+.btn--primario:hover,.btn--primario:focus-visible{background:var(--principal-escuro);border-color:var(--principal-escuro);color:#fff}
 .btn--verde{background:var(--ouro);color:#fff;border-color:var(--ouro)}
-.btn--verde:hover,.btn--verde:focus-visible{background:#5f4b21;border-color:#5f4b21;color:#fff}
+.btn--verde:hover,.btn--verde:focus-visible{background:#6e4612;border-color:#6e4612;color:#fff}
 .btn--contorno{background:transparent;color:var(--tinta);border-color:var(--linha-forte)}
 .btn--contorno:hover,.btn--contorno:focus-visible{border-color:var(--ouro);color:var(--ouro);background:var(--ouro-veu)}
 .btn svg{width:19px;height:19px;flex-shrink:0}
@@ -142,7 +152,7 @@ h2.rotulo{margin-top:0}
 
 /* ---------- Cabeçalho ---------- */
 .cabecalho{
-  position:sticky;top:0;z-index:60;background:rgba(247,244,239,.96);
+  position:sticky;top:0;z-index:60;background:rgba(250,248,245,.96);
   backdrop-filter:saturate(180%) blur(14px);
   border-bottom:1px solid transparent;transition:var(--transicao);
 }
@@ -179,7 +189,7 @@ h2.rotulo{margin-top:0}
   padding:104px 0 96px;position:relative;
   background:
     radial-gradient(900px 460px at 82% -10%,var(--ouro-veu),transparent 64%),
-    radial-gradient(700px 380px at 0% 106%,rgba(150,112,42,.05),transparent 62%);
+    radial-gradient(700px 380px at 0% 106%,rgba(40,59,82,.05),transparent 62%);
 }
 .heroi__grade{display:grid;grid-template-columns:1.1fr .9fr;gap:76px;align-items:center}
 .heroi h1{margin-bottom:.4em;text-wrap:balance}
@@ -210,7 +220,7 @@ h2.rotulo{margin-top:0}
   position:absolute;bottom:5%;
   left:max(32px, calc((100% - var(--max)) / 2));
   font-family:var(--serif-marca);font-size:min(19rem,24vw);font-weight:500;line-height:1;
-  color:#f3eee3;pointer-events:none;user-select:none;z-index:0;
+  color:#f2ebe1;pointer-events:none;user-select:none;z-index:0;
 }
 .heroi .container{position:relative;z-index:1}
 
@@ -340,14 +350,14 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .mapa iframe{width:100%;height:100%;min-height:500px;border:0;display:block;filter:grayscale(18%)}
 
 /* ---------- Chamada final ---------- */
-.chamada{background:var(--tinta);color:var(--areia);padding:96px 64px;text-align:center;position:relative}
-.chamada::before{content:"";position:absolute;inset:14px;border:1px solid rgba(239,201,142,.3);pointer-events:none}
+.chamada{background:var(--principal);color:var(--areia);padding:96px 64px;text-align:center;position:relative}
+.chamada::before{content:"";position:absolute;inset:14px;border:1px solid rgba(232,196,142,.3);pointer-events:none}
 .chamada h2{color:var(--areia)}
 .chamada .rotulo{color:var(--ouro-claro)}
-.chamada .btn--verde{background:#fff;color:#4a3a1a;border-color:#fff}
-.chamada .btn--verde:hover,.chamada .btn--verde:focus-visible{background:var(--ouro-veu);border-color:var(--ouro-veu);color:#3f3115}
+.chamada .btn--verde{background:#fff;color:var(--principal);border-color:#fff}
+.chamada .btn--verde:hover,.chamada .btn--verde:focus-visible{background:var(--ouro-veu);border-color:var(--ouro-veu);color:var(--principal-escuro)}
 .chamada p{color:var(--tinta-clara);max-width:56ch;margin:0 auto 40px;font-size:var(--t-subtitulo);line-height:1.55}
-.chamada .btn--primario{background:var(--areia);color:var(--tinta);border-color:var(--areia)}
+.chamada .btn--primario{background:var(--areia);color:var(--principal);border-color:var(--areia)}
 .chamada .btn--primario:hover{background:#fff;border-color:#fff}
 .chamada .btn--contorno{color:var(--areia);border-color:var(--ouro-medio)}
 .chamada .btn--contorno:hover,.chamada .btn--contorno:focus-visible{border-color:var(--ouro-claro);color:var(--tinta);background:var(--ouro-claro)}
@@ -450,7 +460,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .chamada--agendar .agendar__texto{position:sticky;top:112px}
 }
 .ou{display:flex;align-items:center;gap:14px;margin:0 0 16px}
-.ou::before,.ou::after{content:"";flex:1;height:1px;background:rgba(239,201,142,.3)}
+.ou::before,.ou::after{content:"";flex:1;height:1px;background:rgba(232,196,142,.3)}
 .ou span{
   font-family:var(--sans);font-size:var(--t-auxiliar);color:var(--tinta-clara);
   white-space:nowrap;
@@ -483,11 +493,11 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 /* ---------- WhatsApp flutuante ---------- */
 .zap{
   position:fixed;right:26px;bottom:26px;z-index:70;width:58px;height:58px;
-  background:var(--tinta);color:var(--areia);display:grid;place-items:center;
-  box-shadow:var(--sombra-forte);transition:var(--transicao);border:1px solid var(--tinta);
+  background:var(--principal);color:var(--areia);display:grid;place-items:center;
+  box-shadow:var(--sombra-forte);transition:var(--transicao);border:1px solid var(--principal);
 }
-.zap::before{content:"";position:absolute;inset:4px;border:1px solid rgba(239,201,142,.45)}
-.zap:hover{background:var(--ouro);border-color:var(--ouro)}
+.zap::before{content:"";position:absolute;inset:4px;border:1px solid rgba(232,196,142,.45)}
+.zap:hover{background:var(--principal-escuro);border-color:var(--principal-escuro)}
 .zap svg{width:27px;height:27px;position:relative}
 .zap--recolhido{opacity:0;visibility:hidden;transform:translateY(12px)}
 
@@ -518,9 +528,9 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   font-family:var(--sans);font-size:1.1875rem;font-weight:600;line-height:1.25;
   color:var(--tinta);text-decoration:none;transition:var(--transicao);
 }
-.atalho:hover,.atalho:focus-visible,.atalho:active{background:#eadcc4}
-.atalho--principal{background:var(--tinta);color:var(--areia)}
-.atalho--principal:hover,.atalho--principal:focus-visible,.atalho--principal:active{background:#000}
+.atalho:hover,.atalho:focus-visible,.atalho:active{background:#e8dccb}
+.atalho--principal{background:var(--principal);color:var(--areia)}
+.atalho--principal:hover,.atalho--principal:focus-visible,.atalho--principal:active{background:var(--principal-escuro)}
 .atalho__icone{flex-shrink:0;display:grid;place-items:center;color:currentColor;opacity:.85}
 .atalho__icone svg{width:24px;height:24px}
 .atalho__texto{flex:1;min-width:0}
@@ -553,6 +563,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .menu-inicio__lista .atalho__icone,.menu-inicio__lista .atalho__seta{display:none}
 .nav a[aria-current="page"]{color:var(--ouro)}
 .nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav a.btn[aria-current="page"]{color:#fff}  /* o botão Agendar continua branco na página de agendar */
 
 /* ---------- Página de erro ---------- */
 .erro{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 0}
@@ -561,7 +572,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 /* ---------- Acessibilidade ---------- */
 .pular{
   position:absolute;top:0;left:0;z-index:100;
-  background:var(--tinta);color:#fff;padding:14px 22px;text-decoration:none;font-weight:600;
+  background:var(--principal);color:#fff;padding:14px 22px;text-decoration:none;font-weight:600;
   transform:translateY(-120%);transition:transform .18s ease;
 }
 .pular:focus{transform:translateY(0)}
@@ -649,11 +660,12 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .ir--agendar{grid-column:9/13;grid-row:1}
   .ir--contato{grid-column:9/13;grid-row:2}
   .ir--agendar > a,.ir--contato > a{font-size:1.5rem;padding:28px 32px}
-  .ir--agendar > a{background:var(--tinta);color:var(--areia)}
-  .ir--agendar > a:hover,.ir--agendar > a:focus-visible{background:#000;color:var(--areia)}
-  .ir--contato > a{background:var(--ouro);color:#fff}
-  .ir--contato > a:hover,.ir--contato > a:focus-visible{background:#5f4b23;color:#fff}
-  .ir--agendar .atalho__icone,.ir--contato .atalho__icone{background:rgba(255,255,255,.12);color:inherit}
+  .ir--agendar > a{background:var(--principal);color:var(--areia)}
+  .ir--agendar > a:hover,.ir--agendar > a:focus-visible{background:var(--principal-escuro);color:var(--areia)}
+  .ir--contato > a{background:var(--ouro-medio);color:var(--tinta)}
+  .ir--contato > a:hover,.ir--contato > a:focus-visible{background:#c8873a;color:var(--tinta)}
+  .ir--agendar .atalho__icone{background:rgba(255,255,255,.12);color:inherit}
+  .ir--contato .atalho__icone{background:rgba(255,255,255,.3);color:inherit}
 
   .ir--atuacao > a,.ir--consulta > a,.ir--duvidas > a{padding:22px 24px;gap:16px}
   .ir--atuacao{grid-column:1/5;grid-row:3}
@@ -854,10 +866,10 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 /* Botão escuro de avançar */
 .ag-continuar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:0 20px;
-  cursor:pointer;border:0;background:var(--tinta);color:var(--areia);
+  cursor:pointer;border:0;background:var(--principal);color:var(--areia);
   font-family:var(--sans);font-size:var(--t-controle);font-weight:600;transition:var(--transicao);
 }
-.ag-continuar:hover:not(:disabled),.ag-continuar:focus-visible{background:#000}
+.ag-continuar:hover:not(:disabled),.ag-continuar:focus-visible{background:var(--principal-escuro)}
 .ag-continuar:disabled{background:var(--linha);color:var(--tinta-suave);cursor:default}
 .ag-continuar[aria-busy="true"]{opacity:.7;pointer-events:none}
 
