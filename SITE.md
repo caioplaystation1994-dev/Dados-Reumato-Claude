@@ -258,7 +258,10 @@ depende de fonte nenhuma. O `favicon.svg` e o `apple-touch-icon.png`
 usam a mesma marca sobre o fundo areia. Se o logo mudar, refaça os três.
 
 **Tipografia:** duas famílias só: *Source Serif 4* nos títulos e no nome da
-marca, *Source Sans 3* no texto e nos controles. A *Cormorant Garamond*, que
+marca, *DM Sans* no texto e nos controles (pesos 400–600, 37 KB). A DM Sans
+substituiu a *Source Sans 3* em dezembro de 2026, escolhida pelo Caio numa
+comparação com Lato e Figtree: é mais moderna e mais larga, e os parágrafos
+ficam cerca de uma linha mais longos. A *Cormorant Garamond*, que
 desenhava o nome da marca, saiu em dezembro de 2026 (o logo novo já é
 desenho, não fonte). A variável `--serif-marca` ficou e aponta para a
 Source Serif. Os dois `@font-face` estão num `<style>` no `<head>` de cada
@@ -277,8 +280,7 @@ Quatro detalhes que não são óbvios:
   levou de 119 KB para 78 KB sem diferença perceptível. O eixo de tamanho
   óptico foi mantido de propósito: fixá-lo levaria o arquivo a 32 KB, mas
   os títulos grandes passariam a ser desenhados com a óptica de texto
-  pequeno. Recortar a Source Sans foi testado e descartado — alterava a
-  renderização e economizava quase nada.
+  pequeno.
 - **Não há itálicas.** Se alguém escrever `font-style: italic`, o navegador
   inclina a normal por conta própria, e o resultado é ruim numa serifa.
   A Source Serif declarada vai só até o peso 500: não use 600 nela.

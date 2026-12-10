@@ -36,7 +36,7 @@
   --linha-forte:#d8cabb;
 
   --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
-  --sans:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
   /* Duas famílias só (item 3 das melhorias, dez/2026): a Cormorant, que
      desenhava o nome da marca, saiu; o nome usa a Source Serif. A variável
      ficou para não mexer em cada regra que a usa. */
