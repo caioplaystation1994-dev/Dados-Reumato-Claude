@@ -166,6 +166,23 @@ Duas lições:
   O arquivo continua necessário e conferido pelo workflow, mas não basta
   para recolocar o domínio quando o Pages é religado.
 
+### Conferência automática e monitoramento
+
+- **`fonte/conferir_site.py`** roda no deploy (`pages.yml`) e em todo PR
+  (`conferir.yml`). Para tudo se achar link ou âncora interna quebrada,
+  imagem ou arquivo local que não existe, classe do HTML sem estilo no
+  `style.css` (nem uso no `main.js`) ou página sem título, descrição ou
+  endereço canônico. Classe sem estilo de propósito vai na lista
+  `SEM_ESTILO` do script, com o motivo. Rode antes de abrir um PR:
+  `python fonte/conferir_site.py`.
+- **`monitorar.yml`** roda a cada hora: confere se o site abre e se a agenda
+  (Apps Script) responde com `"ok":true`. Se falhar, abre uma issue com a
+  etiqueta `monitor`, atribuída ao Caio (o GitHub avisa por e-mail); enquanto
+  continuar com problema, só comenta na mesma issue; quando volta, fecha
+  sozinha. **O GitHub desliga agendamentos de repositório sem commit há 60
+  dias** — se o site ficar parado, reative em Actions → "Monitorar site e
+  agenda".
+
 ### A branch padrão é a main — e por que isso importa
 
 Até 3 de dezembro de 2026 a branch padrão era `claude/upbeat-turing-3vrkd4`,
