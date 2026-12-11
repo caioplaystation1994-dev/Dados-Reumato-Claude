@@ -391,13 +391,13 @@ partir de 1280 px; abaixo disso vira o botão de menu, e o cabeçalho é um pouc
 mais largo que o conteúdo (até 1280 px). Rótulo novo mais longo: confira em
 1280 px se o nome "Caio Wandenkolk" não fica espremido.
 
-**Submenu de Quando procurar.** Três grupos, com títulos só visuais
-(`.nav__rotulo`): "Mais frequentes" (artrose, coluna, osteoporose,
-fibromialgia, tendinite e bursite, gota, artrite reumatoide, lúpus), "Outros
-motivos" (investigação de dores e sintomas, FAN positivo, segunda opinião e
-visitas hospitalares, que levam aos cartões de `/quando-procurar/`) e "Outras
-doenças" (as menos frequentes). Quem chega por um link para um cartão
-(`#fan-positivo`) vê o bloco já revelado, sem a animação de entrada: o
+**Submenu de Quando procurar.** Dois grupos, como o Caio pediu em dezembro
+de 2026: primeiro, sem título, os motivos (investigação de dores e sintomas,
+FAN positivo, segunda opinião, visitas hospitalares), que levam aos cartões de
+`/quando-procurar/`; depois de uma linha, "Doenças" (título só visual,
+`.nav__rotulo`), das mais procuradas às menos frequentes. No menu a página de
+espondilite aparece como "Espondiloartrites". Quem chega por um link para um
+cartão (`#fan-positivo`) vê o bloco já revelado, sem a animação de entrada: o
 `main.js` revela e rola de novo, senão o cartão ficava sob o cabeçalho.
 
 **Desktop: primeira tela em blocos.** A
