@@ -412,8 +412,10 @@ gerador só converte `href="#secao"` de seções, e o nome curto da seção vem 
 primeiro link do menu. Os textos são informativos, sem promessa de resultado
 (seção 7). Quando cada doença ganhar página própria, basta trocar o destino.
 
-**Páginas de doença (`/doencas/<doenca>/`).** Doença de Sjögren, miopatias
-inflamatórias e vasculites sistêmicas têm páginas próprias. Cada uma é uma
+**Páginas de doença (`/doencas/<doenca>/`).** Todas as 15 doenças do menu
+têm página própria (Sjögren, miopatias e vasculites desde o PR #22; as outras
+12 desde dezembro de 2026). Os ids das seções começam com `pg-` (exceto as três
+primeiras), para não repetir os ids dos cartões de "Quando procurar". Cada uma é uma
 `<section ... data-pagina="doencas/<slug>" data-grupo="doenca">` no fim do
 `fonte/site.html`; o `gerar.py` as publica fora da sequência "Próximo", com
 "← Quando procurar" no topo e "Ver todos os motivos para a consulta" no fim,
