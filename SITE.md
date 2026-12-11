@@ -587,6 +587,21 @@ verificação.
 
 ---
 
+### Estatísticas de visitas (GoatCounter)
+
+Escolhido em dezembro de 2026 por não usar cookies nem guardar IP: não
+precisa de aviso de cookies. Os termos aceitam "small-to-medium business"
+no plano gratuito (sem limite numérico; doação opcional). Os dados ficam na
+Hetzner (Finlândia e Alemanha) — citar na política de privacidade, quando
+ela for feita, junto com a finalidade (contar visitas por página e origem).
+
+Ligado em 11 de dezembro de 2026, conta `caiowandenkolk` (painel em
+caiowandenkolk.goatcounter.com, login do Caio). O código fica em
+`GOATCOUNTER` no `fonte/gerar.py`: todas as páginas geradas ganham o script
+no `<head>`; vazio, nada é carregado. A página de links (`/links/`) não é
+gerada e tem o script colado à mão — se trocar o código, troque lá também.
+A 404 fica sem contagem. Visitas de `localhost` não contam.
+
 ## 6. Instagram
 
 Perfil: [@drcaiowandenkolk](https://www.instagram.com/drcaiowandenkolk/).
