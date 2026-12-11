@@ -1,0 +1,29 @@
+name: Conferir o site
+
+# Roda em todo PR para a main, antes do merge: o mesmo que o deploy confere,
+# para o problema aparecer no PR e não só depois, na publicação.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Páginas geradas em dia com a fonte
+        run: python3 fonte/gerar.py --conferir
+
+      - name: Links, âncoras, imagens, classes e títulos
+        run: python3 fonte/conferir_site.py
+
+      - name: Sintaxe do main.js
+        run: |
+          node -e "new Function(require('fs').readFileSync('docs/assets/js/main.js','utf8'))"
+          echo "ok: main.js sem erro de sintaxe"

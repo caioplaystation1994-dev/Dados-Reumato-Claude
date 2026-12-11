@@ -54,6 +54,11 @@ jobs:
       - name: Conferir as páginas geradas
         run: python3 fonte/gerar.py --conferir
 
+      # Links e âncoras internas, imagens, classes sem estilo e títulos das
+      # páginas (fonte/conferir_site.py). Também roda em todo PR (conferir.yml).
+      - name: Conferir links, imagens e classes
+        run: python3 fonte/conferir_site.py
+
       - name: Buscar as ferramentas clínicas
         uses: actions/checkout@v4
         with:

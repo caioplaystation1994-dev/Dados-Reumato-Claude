@@ -1,0 +1,91 @@
+name: Monitorar site e agenda
+
+# A cada hora, confere se o site abre e se a agenda (o Apps Script do Google
+# Agenda) responde com os horários. Se algo falhar, abre uma issue atribuída
+# ao dono do repositório (o GitHub manda e-mail); quando volta a funcionar,
+# comenta e fecha a issue. Uma issue aberta por vez, para não lotar o e-mail.
+#
+# O GitHub desliga agendamentos de repositórios sem nenhum commit há 60 dias:
+# se o site ficar parado tanto tempo, reative em Actions → Monitorar.
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monitorar
+  cancel-in-progress: false
+
+jobs:
+  monitorar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir site e agenda
+        id: conferir
+        continue-on-error: true
+        run: |
+          problemas=""
+
+          codigo=$(curl -sL -o pagina.html -w '%{http_code}' --max-time 30 --retry 2 https://caiowandenkolk.com.br/ || echo 000)
+          if [ "$codigo" != "200" ] || ! grep -q 'Caio Wandenkolk' pagina.html; then
+            problemas="$problemas- O site não abriu direito (código HTTP $codigo).\n"
+          fi
+
+          # o endereço da agenda é o mesmo que o site usa
+          url=$(grep -o "https://script.google.com/macros/s/[^'\"]*" docs/assets/js/main.js | head -1)
+          if [ -z "$url" ]; then
+            problemas="$problemas- Não achei o endereço da agenda no main.js.\n"
+          else
+            resposta=$(curl -sL --max-time 60 --retry 2 "$url" || true)
+            if ! printf '%s' "$resposta" | grep -q '"ok":true'; then
+              trecho=$(printf '%s' "$resposta" | head -c 200 | tr '\n`' '  ')
+              problemas="$problemas- A agenda não respondeu com os horários. Resposta: \`${trecho:-vazia}\`\n"
+            fi
+          fi
+
+          if [ -n "$problemas" ]; then
+            printf "%b" "$problemas" > problemas.md
+            cat problemas.md
+            exit 1
+          fi
+          echo "ok: site no ar e agenda respondendo"
+
+      - name: Abrir issue se algo falhou
+        if: steps.conferir.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DONO: ${{ github.repository_owner }}
+        run: |
+          gh label create monitor --color B60205 --description "Aviso automático do monitoramento" --force >/dev/null
+          aberta=$(gh issue list --label monitor --state open --json number -q '.[0].number')
+          if [ -n "$aberta" ]; then
+            gh issue comment "$aberta" --body "Continua com problema em $(date -u '+%d/%m %H:%M') (UTC):
+
+          $(cat problemas.md)"
+          else
+            gh issue create --label monitor --assignee "$DONO" \
+              --title "Site ou agenda fora do ar" \
+              --body "O monitoramento de $(date -u '+%d/%m/%Y %H:%M') (UTC) encontrou:
+
+          $(cat problemas.md)
+          Enquanto isso, quem tentar marcar pelo site pode não conseguir. Veja o SITE.md, seção do agendamento, para o que conferir no Apps Script.
+          Esta issue fecha sozinha quando tudo voltar a responder."
+          fi
+          exit 1
+
+      - name: Fechar a issue se voltou ao normal
+        if: steps.conferir.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          aberta=$(gh issue list --label monitor --state open --json number -q '.[0].number' 2>/dev/null || true)
+          if [ -n "$aberta" ]; then
+            gh issue close "$aberta" --comment "Voltou a funcionar em $(date -u '+%d/%m %H:%M') (UTC)."
+          fi
