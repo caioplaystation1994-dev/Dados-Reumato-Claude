@@ -397,6 +397,21 @@ anunciar o menu e a lista. Rótulo, botão do herói e selos não aparecem ali; 
 e RQE seguem no rodapé. Testado em 1366 × 768 (a primeira tela cabe inteira),
 1280, 1110 e 900 px.
 
+**Menu das doenças (dezembro de 2026).** Ao lado de "Quando procurar" no
+cabeçalho há um botão com seta que abre a lista das doenças acompanhadas
+(`.nav__grupo` / `.nav__sub`). Cada item leva ao cartão da doença em
+`/quando-procurar/#<id>`, que ganha um contorno mel quando é o destino
+(`:target`). No computador a lista também abre ao passar o mouse; no menu
+recolhido ela abre pelo botão e o menu inteiro rola por dentro, com os botões
+flutuantes escondidos enquanto ele está aberto. A página "Quando procurar" tem
+dois grupos: "Doenças que acompanho" e "Outros motivos para a consulta". **Para
+incluir uma doença:** crie o cartão (`<article class="condicao" id="...">`) no
+`fonte/site.html` e o item correspondente na lista do menu, com o mesmo id.
+Os links do submenu são absolutos (`/quando-procurar/#id`) de propósito: o
+gerador só converte `href="#secao"` de seções, e o nome curto da seção vem do
+primeiro link do menu. Os textos são informativos, sem promessa de resultado
+(seção 7). Quando cada doença ganhar página própria, basta trocar o destino.
+
 ---
 
 ## 4. Indexação — liberada em 5 de dezembro de 2026
@@ -843,8 +858,6 @@ Ficam registradas para não serem rediscutidas do zero:
 - **Carregar o mapa do Google só ao clicar** — hoje o `iframe` contata o Google
   em toda visita, o que é incoerente com ter hospedado as fontes localmente por
   privacidade. Não aplicado.
-- **Agrupar os nove cartões de "Quando procurar"** por natureza (investigação /
-  doenças / serviços). Não aplicado.
 - **Fotos da clínica** vindas de `clinovi.com.br` para a seção de localização.
   Dependem de autorização da Clinovi e dos arquivos originais.
 

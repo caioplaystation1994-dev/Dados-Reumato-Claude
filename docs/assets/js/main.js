@@ -19,7 +19,33 @@
       }
     });
 
+    // Submenu das doenças: o botão ao lado de "Quando procurar" abre e fecha
+    var grupo = nav.querySelector('.nav__grupo');
+    var abrirSub = grupo && grupo.querySelector('.nav__abrir');
+    var fecharSub = function () {
+      if (!grupo || !grupo.classList.contains('aberto')) return false;
+      grupo.classList.remove('aberto');
+      abrirSub.setAttribute('aria-expanded', 'false');
+      return true;
+    };
+    if (abrirSub) {
+      abrirSub.addEventListener('click', function () {
+        var aberto = grupo.classList.toggle('aberto');
+        abrirSub.setAttribute('aria-expanded', String(aberto));
+      });
+      document.addEventListener('click', function (e) {
+        if (!grupo.contains(e.target)) fecharSub();
+      });
+      grupo.addEventListener('click', function (e) {
+        if (e.target.closest('.nav__sub a')) fecharSub();
+      });
+    }
+
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && fecharSub()) {
+        abrirSub.focus();
+        return;
+      }
       if (e.key === 'Escape' && nav.classList.contains('aberto')) {
         nav.classList.remove('aberto');
         botao.setAttribute('aria-expanded', 'false');

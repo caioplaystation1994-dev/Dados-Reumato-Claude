@@ -121,7 +121,28 @@
 
     <nav class="nav" id="nav-principal" aria-label="Navegação principal">
       <a href="#topo">Início</a>
-      <a href="#atuacao">Quando procurar</a>
+      <div class="nav__grupo">
+        <a href="#atuacao">Quando procurar</a>
+        <button class="nav__abrir" type="button" aria-expanded="false" aria-controls="nav-doencas" aria-label="Mostrar as doenças que acompanho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="nav__sub" id="nav-doencas">
+          <li><a href="/quando-procurar/#artrite-reumatoide">Artrite reumatoide</a></li>
+          <li><a href="/quando-procurar/#lupus">Lúpus</a></li>
+          <li><a href="/quando-procurar/#espondilite">Espondilite anquilosante</a></li>
+          <li><a href="/quando-procurar/#artrite-psoriasica">Artrite psoriásica</a></li>
+          <li><a href="/quando-procurar/#esclerose-sistemica">Esclerose sistêmica</a></li>
+          <li><a href="/quando-procurar/#behcet">Doença de Behçet</a></li>
+          <li><a href="/quando-procurar/#outras-autoimunes">Sjögren, miopatias e vasculites</a></li>
+          <li><a href="/quando-procurar/#gota">Gota e outras artrites por cristais</a></li>
+          <li><a href="/quando-procurar/#artrose">Artrose (osteoartrite)</a></li>
+          <li><a href="/quando-procurar/#osteoporose">Osteoporose</a></li>
+          <li><a href="/quando-procurar/#fibromialgia">Fibromialgia</a></li>
+          <li><a href="/quando-procurar/#tendinite-bursite">Tendinite e bursite</a></li>
+          <li><a href="/quando-procurar/#dor-na-coluna">Dor na coluna</a></li>
+          <li class="nav__todos"><a href="/quando-procurar/">Todos os motivos para a consulta</a></li>
+        </ul>
+      </div>
       <a href="#consulta">A consulta</a>
       <a href="#sobre">Sobre</a>
       <a href="#duvidas">Dúvidas</a>
@@ -222,7 +243,7 @@
   <section class="secao secao--faixa" id="atuacao"
            data-pagina="quando-procurar"
            data-titulo="Quando procurar um reumatologista — Dr. Caio Wandenkolk, São Paulo/SP"
-           data-descricao="Dor articular persistente, rigidez matinal, inchaço nas articulações, FAN positivo, doenças autoimunes, fibromialgia, artrose, osteoporose e gota: quando vale procurar um reumatologista. Consultório na Av. Paulista, São Paulo/SP.">
+           data-descricao="Artrite reumatoide, lúpus, espondilite, artrite psoriásica, gota, artrose, osteoporose, fibromialgia, dor na coluna e FAN positivo: quando vale procurar um reumatologista. Consultório na Av. Paulista, São Paulo/SP.">
     <div class="container">
       <div class="secao__intro revelar">
         <span class="rotulo">Quando procurar</span>
@@ -230,41 +251,78 @@
         <p>Dor articular persistente, rigidez matinal prolongada, inchaço nas articulações ou alterações em exames de autoanticorpos merecem avaliação especializada — assim como uma segunda opinião sobre um diagnóstico ou tratamento.</p>
       </div>
 
+      <h3 class="condicoes__grupo revelar">Doenças que acompanho</h3>
       <div class="condicoes revelar">
-        <article class="condicao">
-          <h3>Investigação de dores e outros sintomas</h3>
-          <p>Avaliação de dores persistentes e sintomas sem causa esclarecida.</p>
+        <article class="condicao" id="artrite-reumatoide">
+          <h4>Artrite reumatoide</h4>
+          <p>Inflamação crônica das articulações, em geral das mãos e dos pés, com dor, inchaço e rigidez pela manhã. Diagnóstico e tratamento precoces ajudam a preservar as articulações.</p>
         </article>
-        <article class="condicao">
-          <h3>Investigação de FAN positivo</h3>
-          <p>Avaliação do resultado junto à sua história e aos seus sintomas, esclarecendo o que ele significa no seu caso.</p>
+        <article class="condicao" id="lupus">
+          <h4>Lúpus</h4>
+          <p>Doença autoimune que pode afetar pele, articulações, rins, sangue e outros órgãos. O acompanhamento ajusta o tratamento à fase da doença e monitora os órgãos envolvidos.</p>
         </article>
-        <article class="condicao">
-          <h3>Doenças autoimunes</h3>
-          <p>Acompanhamento de doenças como artrite reumatoide, espondiloartrites, lúpus, Sjögren, esclerose sistêmica, miopatias e vasculites.</p>
+        <article class="condicao" id="espondilite">
+          <h4>Espondilite anquilosante</h4>
+          <p>Inflamação da coluna e das articulações da bacia, com dor lombar que piora em repouso e melhora com o movimento. Faz parte do grupo das espondiloartrites.</p>
         </article>
-        <article class="condicao">
-          <h3>Fibromialgia</h3>
-          <p>Cuidado com a dor, o cansaço e as alterações do sono, considerando suas necessidades e sua qualidade de vida.</p>
+        <article class="condicao" id="artrite-psoriasica">
+          <h4>Artrite psoriásica</h4>
+          <p>Artrite que acompanha a psoríase e pode afetar articulações, tendões e coluna. O tratamento considera, em conjunto, a pele e as articulações.</p>
         </article>
-        <article class="condicao">
-          <h3>Artrose (osteoartrite)</h3>
-          <p>Tratamento da dor e das limitações de movimento, com foco na autonomia e nas atividades do dia a dia.</p>
+        <article class="condicao" id="esclerose-sistemica">
+          <h4>Esclerose sistêmica</h4>
+          <p>Doença autoimune que causa endurecimento da pele e pode afetar circulação, pulmões, coração e rins. Exige acompanhamento regular dos órgãos envolvidos.</p>
         </article>
-        <article class="condicao">
-          <h3>Osteoporose</h3>
-          <p>Avaliação da saúde dos ossos, prevenção de fraturas e escolha individualizada do tratamento.</p>
+        <article class="condicao" id="behcet">
+          <h4>Doença de Behçet</h4>
+          <p>Inflamação dos vasos que provoca aftas de repetição na boca e nos genitais, além de lesões na pele e nos olhos. O tratamento depende dos órgãos acometidos.</p>
         </article>
-        <article class="condicao">
-          <h3>Gota e outras artrites por cristais</h3>
+        <article class="condicao" id="outras-autoimunes">
+          <h4>Sjögren, miopatias e vasculites</h4>
+          <p>Investigação e acompanhamento de outras doenças autoimunes, em diálogo com as demais especialidades envolvidas no cuidado.</p>
+        </article>
+        <article class="condicao" id="gota">
+          <h4>Gota e outras artrites por cristais</h4>
           <p>Tratamento das crises e acompanhamento para prevenir novos episódios e danos às articulações.</p>
         </article>
-        <article class="condicao">
-          <h3>Segunda opinião</h3>
+        <article class="condicao" id="artrose">
+          <h4>Artrose (osteoartrite)</h4>
+          <p>Tratamento da dor e das limitações de movimento, com foco na autonomia e nas atividades do dia a dia.</p>
+        </article>
+        <article class="condicao" id="osteoporose">
+          <h4>Osteoporose</h4>
+          <p>Avaliação da saúde dos ossos, prevenção de fraturas e escolha individualizada do tratamento.</p>
+        </article>
+        <article class="condicao" id="fibromialgia">
+          <h4>Fibromialgia</h4>
+          <p>Cuidado com a dor, o cansaço e as alterações do sono, considerando suas necessidades e sua qualidade de vida.</p>
+        </article>
+        <article class="condicao" id="tendinite-bursite">
+          <h4>Tendinite e bursite</h4>
+          <p>Inflamação dos tendões e das bursas, comum em ombros, cotovelos, quadris e joelhos. A avaliação busca a causa e orienta o tratamento e a prevenção.</p>
+        </article>
+        <article class="condicao" id="dor-na-coluna">
+          <h4>Dor na coluna</h4>
+          <p>Dor cervical ou lombar persistente, com atenção aos sinais de causa inflamatória, como a dor que piora em repouso e melhora com o movimento.</p>
+        </article>
+      </div>
+
+      <h3 class="condicoes__grupo revelar">Outros motivos para a consulta</h3>
+      <div class="condicoes revelar">
+        <article class="condicao" id="investigacao">
+          <h4>Investigação de dores e outros sintomas</h4>
+          <p>Avaliação de dores persistentes e sintomas sem causa esclarecida.</p>
+        </article>
+        <article class="condicao" id="fan-positivo">
+          <h4>Investigação de FAN positivo</h4>
+          <p>Avaliação do resultado junto à sua história e aos seus sintomas, esclarecendo o que ele significa no seu caso.</p>
+        </article>
+        <article class="condicao" id="segunda-opiniao">
+          <h4>Segunda opinião</h4>
           <p>Revisão do diagnóstico e dos tratamentos propostos, com espaço para esclarecer dúvidas e discutir alternativas.</p>
         </article>
-        <article class="condicao">
-          <h3>Visitas hospitalares</h3>
+        <article class="condicao" id="visitas-hospitalares">
+          <h4>Visitas hospitalares</h4>
           <p>Avaliação reumatológica de pacientes internados, em diálogo com a equipe responsável pelo acompanhamento.</p>
         </article>
       </div>
