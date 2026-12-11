@@ -58,7 +58,11 @@
   var cabecalho = document.querySelector('.cabecalho');
   if (cabecalho) {
     var aoRolar = function () {
-      cabecalho.classList.toggle('rolado', window.scrollY > 8);
+      // limites diferentes para entrar e sair: o cabeçalho encolhe e a
+      // página sobe, e com um limite só ele ficaria piscando na borda
+      var y = window.scrollY;
+      if (y > 40) { cabecalho.classList.add('rolado'); }
+      else if (y < 4) { cabecalho.classList.remove('rolado'); }
     };
     // A primeira leitura espera o próximo quadro: lida logo na carga, a
     // posição da rolagem obrigava o navegador a recalcular o layout.
@@ -413,6 +417,24 @@
       ].join('\r\n');
     }
 
+    // ---------- lembrar nome e e-mail (só se a pessoa marcar; fica no aparelho) ----------
+    var lembrar = $('ag-lembrar');
+    try {
+      var salvos = JSON.parse(localStorage.getItem('agenda-dados') || 'null');
+      if (salvos && salvos.nome) {
+        $('ag-nome').value = salvos.nome;
+        $('ag-email').value = salvos.email || '';
+        lembrar.checked = true;
+      }
+    } catch (e) { /* aba privada */ }
+    function lembrarDados(nome, email) {
+      try {
+        if (lembrar.checked) { localStorage.setItem('agenda-dados', JSON.stringify({ nome: nome, email: email })); }
+        else { localStorage.removeItem('agenda-dados'); }
+      } catch (e) { /* aba privada */ }
+    }
+    lembrar.addEventListener('change', function () { if (!lembrar.checked) { lembrarDados(); } });
+
     // ---------- envio ----------
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -425,6 +447,8 @@
       if (!nascimentoISO()) { return mostrarErro('Confira a data de nascimento (dia/mês/ano).', nascimento); }
       if (!/^\d{10,11}$/.test(celular.value.replace(/\D/g, ''))) { return mostrarErro('Confira o celular, com DDD.', celular); }
       if (!/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(email.value.trim())) { return mostrarErro('Confira o e-mail.', email); }
+
+      lembrarDados(nome.value.trim(), email.value.trim());
 
       var tipo = tipoEscolhido();
       var quando = $('ag-resumo-quando').textContent;
