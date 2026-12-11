@@ -37,7 +37,7 @@ DOMINIO = 'https://caiowandenkolk.com.br'
 # Estatísticas de visitas sem cookies (GoatCounter). Com o código da conta
 # (o "xxx" de xxx.goatcounter.com), todas as páginas geradas passam a contar
 # visitas; vazio, o site não carrega nada. Ver SITE.md, "Estatísticas".
-GOATCOUNTER = ''
+GOATCOUNTER = 'caiowandenkolk'
 ESTATISTICAS = ('<script data-goatcounter="https://%s.goatcounter.com/count" '
                 'async src="//gc.zgo.at/count.js"></script>\n')
 

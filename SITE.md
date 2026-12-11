@@ -563,11 +563,12 @@ no plano gratuito (sem limite numérico; doação opcional). Os dados ficam na
 Hetzner (Finlândia e Alemanha) — citar na política de privacidade, quando
 ela for feita, junto com a finalidade (contar visitas por página e origem).
 
-**Ligar:** com o código da conta (o `xxx` de `xxx.goatcounter.com`), ponha
-em `GOATCOUNTER = 'xxx'` no `fonte/gerar.py` e rode o gerador: todas as
-páginas geradas ganham o script no `<head>`. Vazio, nada é carregado. As
-visitas de `localhost` não contam. A página de links (`/links/`) e a 404 não
-são geradas e ficam sem contagem.
+Ligado em 11 de dezembro de 2026, conta `caiowandenkolk` (painel em
+caiowandenkolk.goatcounter.com, login do Caio). O código fica em
+`GOATCOUNTER` no `fonte/gerar.py`: todas as páginas geradas ganham o script
+no `<head>`; vazio, nada é carregado. A página de links (`/links/`) não é
+gerada e tem o script colado à mão — se trocar o código, troque lá também.
+A 404 fica sem contagem. Visitas de `localhost` não contam.
 
 ## 6. Instagram
 
