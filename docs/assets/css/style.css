@@ -160,6 +160,14 @@ h2.rotulo{margin-top:0}
   border-bottom:1px solid transparent;transition:var(--transicao);
 }
 .cabecalho.rolado{border-bottom-color:var(--linha);box-shadow:0 1px 20px rgba(31,29,27,.05)}
+/* Ao rolar, o cabeçalho encolhe: sobra mais tela para o conteúdo */
+.cabecalho__interno,.cabecalho .marca__logo,.cabecalho .marca__nome,.cabecalho .marca__dr{transition:min-height .25s ease,height .25s ease,font-size .25s ease,margin .25s ease,opacity .25s ease}
+.cabecalho.rolado .cabecalho__interno{min-height:70px}
+.cabecalho.rolado .marca__logo{height:32px}
+.cabecalho.rolado .marca__nome{font-size:1.2rem}
+@media (prefers-reduced-motion:reduce){
+  .cabecalho__interno,.cabecalho .marca__logo,.cabecalho .marca__nome,.cabecalho .marca__dr{transition:none}
+}
 /* o cabeçalho é um pouco mais largo que o conteúdo, para o menu caber numa
    linha junto com o nome (a partir de 1280 px; abaixo, o botão de menu) */
 .cabecalho__interno{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:92px;padding:10px 24px;max-width:1280px}
@@ -419,12 +427,20 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .chamada .btn--contorno:hover,.chamada .btn--contorno:focus-visible{border-color:var(--ouro-claro);color:var(--tinta);background:var(--ouro-claro)}
 
 /* ---------- Rodapé ---------- */
-.rodape{background:var(--areia-escura);color:var(--tinta-media);padding:72px 0 32px;font-size:var(--t-corpo);border-top:1px solid var(--linha)}
-.rodape__grade{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:56px;padding-bottom:40px}
+.rodape{background:var(--areia-escura);color:var(--tinta-media);padding:76px 0 32px;font-size:var(--t-corpo);position:relative}
+/* faixa no topo com as duas cores do logo: o azul das letras e o mel da pincelada */
+.rodape::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#283b52 0 34%,var(--ouro-medio) 34%,var(--ouro-claro))}
+.rodape__grade{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:56px;padding-bottom:40px}
+.rodape a[href^="mailto:"]{white-space:nowrap}
+@media (max-width:380px){.rodape a[href^="mailto:"]{white-space:normal;overflow-wrap:anywhere}}
 .rodape h3{
   font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ouro);margin:0 0 20px;line-height:1.5;
 }
+.rodape h3::after{content:"";display:block;width:28px;height:2px;margin-top:10px;background:var(--ouro-medio);border-radius:2px}
+.rodape__item{display:flex;gap:12px;align-items:flex-start}
+.rodape__item > svg{width:18px;height:18px;flex-shrink:0;margin-top:3px;color:var(--ouro)}
+.rodape__item small.rodape__obs{display:block;margin-top:6px!important}
 .rodape ul{list-style:none;padding:0;margin:0}
 .rodape li{margin-bottom:10px;line-height:1.5}
 .rodape a{color:var(--tinta-media);text-decoration:none;transition:var(--transicao)}
@@ -808,6 +824,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .secao{padding:72px 0}
   .heroi{padding:64px 0}
   .cabecalho__interno{min-height:76px}
+  .cabecalho.rolado .cabecalho__interno{min-height:62px}
   .marca__logo{height:36px}
   .cabecalho .marca__nome{font-size:1.25rem}
   .mapa{min-height:400px}
@@ -842,7 +859,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .atalhos__lista{gap:8px}
   .atalho{min-height:50px;padding:8px 20px}
   .selos{order:6}
-  .retrato{aspect-ratio:auto;height:clamp(200px,35svh,320px);border-radius:0}
+  .retrato{aspect-ratio:auto;height:clamp(200px,32svh,300px);border-radius:0}
   .retrato img{object-position:50% 14%}  /* foto de jaleco: rosto e peito */
 }
 @media (max-width:560px){
@@ -1011,6 +1028,9 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   text-decoration:underline;text-underline-offset:3px;
 }
 .ag-campos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ag-lembrar{grid-column:1 / -1;display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-family:var(--sans);font-size:var(--t-controle);color:var(--tinta);line-height:1.45}
+.ag-lembrar input{width:20px;height:20px;margin:2px 0 0;flex-shrink:0;accent-color:#283b52;cursor:pointer}
+.ag-lembrar small{display:block;font-size:var(--t-auxiliar);color:var(--tinta-suave);margin-top:2px}
 .agendar__form.ag p.campo__erro{font-family:var(--sans);font-size:var(--t-auxiliar);font-weight:600;line-height:1.5;color:#9a3412}
 .agendar__form.ag p.ag-privacidade{font-family:var(--sans);font-size:var(--t-auxiliar);line-height:1.55;color:var(--tinta-suave)}
 

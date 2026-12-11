@@ -445,6 +445,21 @@ DOI e link do PubMed, mais o aviso de que o conteúdo não substitui a consulta
 e a data da revisão do texto. Ao criar uma página nova, siga o mesmo roteiro e
 revise o texto a cada um ou dois anos.
 
+**Cabeçalho que encolhe (dezembro de 2026).** Ao rolar, o cabeçalho passa de
+92 para 70 px no computador e de 76 para 62 px no celular, com o logo menor.
+O `main.js` usa dois limites (encolhe depois de 40 px de rolagem, volta antes
+de 4 px): com um limite só, a página subia ao encolher e o cabeçalho piscava.
+
+**Rodapé (dezembro de 2026).** Faixa de 5 px no topo com as cores do logo (o
+azul `#283b52` das letras e o mel da pincelada), traço mel sob os títulos e
+ícones no mesmo traço do site para endereço, estacionamento, telefones,
+e-mail e horários. O e-mail não quebra de linha, a não ser em telas de até
+380 px, onde não caberia.
+
+**Foto do celular na inicial.** A altura é `clamp(200px, 32svh, 300px)`. Com
+35svh, quando o "Próximo horário" carregava, o botão "Agendar consulta"
+crescia e passava da borda numa tela de 390 × 664.
+
 ---
 
 ## 4. Indexação — liberada em 5 de dezembro de 2026
@@ -740,6 +755,11 @@ do agendamento (o histórico está na seção 10).
 eventos da agenda, na conta do consultório — que deve ter verificação em duas
 etapas, e a agenda só deve ser compartilhada com a equipe. O site não guarda
 nada; o texto sob o formulário diz isso ao paciente.
+
+A única exceção é escolha do paciente: a caixa "Lembrar meu nome e e-mail
+neste aparelho" (desmarcada de início) guarda só o nome e o e-mail no
+`localStorage` do navegador dele (chave `agenda-dados`), na hora de confirmar.
+Desmarcar a caixa apaga. Nada disso sai do aparelho além do envio normal.
 
 ### Ao alterar o script
 
