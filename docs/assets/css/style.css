@@ -202,6 +202,9 @@ h2.rotulo{margin-top:0}
 .nav .nav__sub a::after{display:none}
 .nav .nav__sub a:hover,.nav .nav__sub a:focus-visible{background:var(--ouro-veu);color:var(--tinta)}
 .nav__todos{grid-column:1/-1;margin-top:6px;padding-top:8px;border-top:1px solid var(--linha)}
+/* títulos dos grupos do submenu (só visuais: cada link já diz o que é) */
+.nav__rotulo{grid-column:1/-1;padding:10px 12px 4px;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave)}
+.nav__rotulo:first-child{padding-top:2px}
 .nav .nav__todos a{font-weight:600;color:var(--ouro)}
 @media (hover:hover) and (min-width:1280px){
   .nav__grupo:hover .nav__sub{display:grid}
@@ -676,6 +679,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 /* ---------- Animação de entrada ---------- */
 .revelar{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
 .revelar.visivel{opacity:1;transform:none}
+.revelar.revelar--ja{transition:none}
 
 /* ---------- Responsivo ---------- */
 /* ---------- Menu recolhido: o menu de 6 itens não cabe abaixo disto ---------- */

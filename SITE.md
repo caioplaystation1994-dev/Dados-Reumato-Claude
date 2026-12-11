@@ -391,6 +391,15 @@ partir de 1280 px; abaixo disso vira o botão de menu, e o cabeçalho é um pouc
 mais largo que o conteúdo (até 1280 px). Rótulo novo mais longo: confira em
 1280 px se o nome "Caio Wandenkolk" não fica espremido.
 
+**Submenu de Quando procurar.** Três grupos, com títulos só visuais
+(`.nav__rotulo`): "Mais frequentes" (artrose, coluna, osteoporose,
+fibromialgia, tendinite e bursite, gota, artrite reumatoide, lúpus), "Outros
+motivos" (investigação de dores e sintomas, FAN positivo, segunda opinião e
+visitas hospitalares, que levam aos cartões de `/quando-procurar/`) e "Outras
+doenças" (as menos frequentes). Quem chega por um link para um cartão
+(`#fan-positivo`) vê o bloco já revelado, sem a animação de entrada: o
+`main.js` revela e rola de novo, senão o cartão ficava sob o cabeçalho.
+
 **Desktop: primeira tela em blocos.** A
 primeira tela segue um exemplo que o Caio mandou: um cartão grande com título,
 texto, "Atuação e formação" e o retrato de terno; ao lado, "Agendar consulta"
