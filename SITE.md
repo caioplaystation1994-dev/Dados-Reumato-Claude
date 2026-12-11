@@ -412,6 +412,20 @@ gerador só converte `href="#secao"` de seções, e o nome curto da seção vem 
 primeiro link do menu. Os textos são informativos, sem promessa de resultado
 (seção 7). Quando cada doença ganhar página própria, basta trocar o destino.
 
+**Páginas de doença (`/doencas/<doenca>/`).** Doença de Sjögren, miopatias
+inflamatórias e vasculites sistêmicas têm páginas próprias. Cada uma é uma
+`<section ... data-pagina="doencas/<slug>" data-grupo="doenca">` no fim do
+`fonte/site.html`; o `gerar.py` as publica fora da sequência "Próximo", com
+"← Quando procurar" no topo e "Ver todos os motivos para a consulta" no fim,
+e as inclui no sitemap. O cartão da doença em "Quando procurar" ganha o link
+"Saiba mais" (`.condicao__mais`) e o item do menu aponta para a página. O
+texto segue um roteiro fixo (o que é, sintomas, diagnóstico, tratamento,
+quando procurar), em linguagem simples, **resumindo revisões publicadas e
+indexadas no PubMed** (NEJM, Lancet, BMJ, Nature Reviews), listadas no fim com
+DOI e link do PubMed, mais o aviso de que o conteúdo não substitui a consulta
+e a data da revisão do texto. Ao criar uma página nova, siga o mesmo roteiro e
+revise o texto a cada um ou dois anos.
+
 ---
 
 ## 4. Indexação — liberada em 5 de dezembro de 2026

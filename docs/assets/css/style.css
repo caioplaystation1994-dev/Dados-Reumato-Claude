@@ -319,6 +319,28 @@ h2.rotulo{margin-top:0}
   letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);
 }
 .condicao h4{font-family:var(--sans);font-size:var(--t-cartao);font-weight:600;line-height:1.3;margin:0 0 14px}
+.condicao__mais{
+  display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  font-weight:600;color:var(--ouro);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+}
+.condicao__mais:hover,.condicao__mais:focus-visible{color:var(--tinta)}
+
+/* Páginas de doença (docs/doencas/): texto corrido com referências */
+.doenca{max-width:68ch}
+.doenca h3{font-family:var(--serif);font-size:var(--t-cartao);font-weight:500;margin:48px 0 14px}
+.doenca h3:first-child{margin-top:0}
+.doenca p,.doenca li{color:var(--tinta-media);line-height:1.7}
+.doenca p + p,.doenca ul + p,.doenca p + ul{margin-top:14px}
+.doenca ul{margin:14px 0 0;padding-left:1.25em}
+.doenca li + li{margin-top:8px}
+.doenca li::marker{color:var(--mel)}
+.doenca b{color:var(--tinta);font-weight:600}
+.doenca a{color:var(--ouro);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.doenca__aviso{margin-top:48px;padding:20px 24px;background:var(--ouro-veu);border-radius:var(--raio)}
+.doenca__aviso p{font-size:.9375rem;color:var(--tinta)}
+.doenca__refs{margin:0;padding-left:1.4em;font-size:.875rem}
+.doenca__refs li{color:var(--tinta-suave);line-height:1.55;overflow-wrap:anywhere}
+.doenca__data{margin-top:24px;font-size:.875rem;color:var(--tinta-suave)}
 .condicao:target{box-shadow:0 0 0 2px var(--ouro-medio),var(--sombra)}
 .condicao{background:var(--branco);padding:30px 28px;border-radius:var(--raio);box-shadow:var(--sombra)}
 .condicao p{font-size:var(--t-corpo);color:var(--tinta-media);margin-bottom:0;line-height:1.6}

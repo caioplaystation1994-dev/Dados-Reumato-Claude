@@ -13,6 +13,10 @@ rodapé. Daqui saem:
                            com título e descrição próprios (data-titulo e
                            data-descricao), a barra "← Início" no topo e, no
                            fim, o assunto seguinte e o botão de agendar
+  docs/doencas/<doenca>/   uma página para cada doença (<section ...
+                           data-grupo="doenca">): fica fora da sequência
+                           "Próximo"; a barra do topo e o fim da página levam
+                           de volta a "Quando procurar"
   docs/sitemap.xml         todas as páginas
 
 Em cada página, um link "#id" para uma seção vira o endereço da página dela
@@ -30,14 +34,16 @@ FONTE = os.path.join(RAIZ, 'fonte', 'site.html')
 DOCS = os.path.join(RAIZ, 'docs')
 DOMINIO = 'https://caiowandenkolk.com.br'
 
-BARRA_INICIO = '''
+BARRA = '''
   <!-- Barra do topo das páginas internas (gerada por fonte/gerar.py). -->
   <div class="tela-voltar">
     <div class="container">
-      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Início</a>
+      <a href="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>%s</a>
     </div>
   </div>
 '''
+BARRA_INICIO = BARRA % ('/', 'Início')
+BARRA_DOENCA = BARRA % ('/quando-procurar/', 'Quando procurar')
 
 # Fim de cada página interna: o assunto seguinte, na ordem das seções da
 # fonte, e o botão de agendar. A página de agendar não leva este bloco.
@@ -60,6 +66,8 @@ AGENDAR_FIXO = '''
 SETA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
         'aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 PROXIMO = '<a class="seguir__proximo" href="%s"><span><small>Próximo</small><b>%s</b></span>' + SETA + '</a>'
+VOLTA_DOENCAS = ('<a class="seguir__proximo" href="/quando-procurar/"><span><small>Outras doenças</small>'
+                 '<b>Ver todos os motivos para a consulta</b></span>' + SETA + '</a>')
 ULTIMO = ('<p class="seguir__proximo"><span><small>Pronto para marcar?</small>'
           '<b>Escolha um horário livre na agenda</b></span></p>')
 
@@ -101,6 +109,7 @@ def gerar():
         sys.exit('fonte/site.html: nenhuma <section> dentro de <main>')
 
     paginas = []  # (id, caminho, titulo, descricao, bloco)
+    doencas = []  # as páginas de doença, fora da sequência "Próximo"
     inicial = None
     for bloco, tag in blocos:
         ident = atributo(tag, 'id')
@@ -112,14 +121,15 @@ def gerar():
             descricao = atributo(tag, 'data-descricao')
             if not (titulo and descricao):
                 sys.exit('fonte/site.html: a seção #%s precisa de data-titulo e data-descricao' % ident)
-            paginas.append((ident, '/%s/' % pagina, titulo, descricao, bloco))
+            grupo = doencas if atributo(tag, 'data-grupo') == 'doenca' else paginas
+            grupo.append((ident, '/%s/' % pagina, titulo, descricao, bloco))
         else:
             sys.exit('fonte/site.html: a seção #%s não tem data-pagina' % ident)
     if inicial is None:
         sys.exit('fonte/site.html: falta o herói (<section id="topo">)')
 
     enderecos = {'topo': '/'}
-    enderecos.update({p[0]: p[1] for p in paginas})
+    enderecos.update({p[0]: p[1] for p in paginas + doencas})
 
     # nome curto de cada seção: o texto do link dela no menu do cabeçalho
     menu = re.search(r'<nav class="nav".*?</nav>', antes, flags=re.S).group(0)
@@ -133,7 +143,7 @@ def gerar():
                       lambda m: 'href="%s"' % enderecos.get(m.group(1), '#' + m.group(1)), html)
         html = re.sub(r'\b(href|src|srcset)="assets/', r'\1="/assets/', html)
         # os dados de cada página não vão para o HTML publicado
-        html = re.sub(r'\n\s*data-(pagina|titulo|descricao)="[^"]*"', '', html)
+        html = re.sub(r'\n\s*data-(pagina|titulo|descricao|grupo)="[^"]*"', '', html)
 
         # item do menu do cabeçalho desta página
         def marcar(m):
@@ -175,7 +185,12 @@ def gerar():
         saidas[arquivo] = montar(caminho, BARRA_INICIO + '\n' + bloco + fim, ' class="pagina"',
                                  titulo, descricao)
 
-    urls = ['/'] + [p[1] for p in paginas]
+    for ident, caminho, titulo, descricao, bloco in doencas:
+        fim = SEGUIR % VOLTA_DOENCAS + AGENDAR_FIXO
+        saidas[caminho.strip('/') + '/index.html'] = montar(
+            caminho, BARRA_DOENCA + '\n' + bloco + fim, ' class="pagina"', titulo, descricao)
+
+    urls = ['/'] + [p[1] for p in paginas + doencas]
     saidas['sitemap.xml'] = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<!-- Gerado por fonte/gerar.py. -->\n'
