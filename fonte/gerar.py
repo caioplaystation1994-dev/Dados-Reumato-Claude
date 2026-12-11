@@ -34,6 +34,13 @@ FONTE = os.path.join(RAIZ, 'fonte', 'site.html')
 DOCS = os.path.join(RAIZ, 'docs')
 DOMINIO = 'https://caiowandenkolk.com.br'
 
+# Estatísticas de visitas sem cookies (GoatCounter). Com o código da conta
+# (o "xxx" de xxx.goatcounter.com), todas as páginas geradas passam a contar
+# visitas; vazio, o site não carrega nada. Ver SITE.md, "Estatísticas".
+GOATCOUNTER = ''
+ESTATISTICAS = ('<script data-goatcounter="https://%s.goatcounter.com/count" '
+                'async src="//gc.zgo.at/count.js"></script>\n')
+
 BARRA = '''
   <!-- Barra do topo das páginas internas (gerada por fonte/gerar.py). -->
   <div class="tela-voltar">
@@ -169,6 +176,8 @@ def gerar():
             html = trocar(html, r'\n<!-- Dados estruturados.*?</script>\n', '\n', 'dados estruturados')
             html = trocar(html, r'<script>\n  // Links antigos.*?</script>\n', '', 'redirecionamento')
 
+        if GOATCOUNTER:
+            html = trocar(html, r'</head>', ESTATISTICAS % GOATCOUNTER + '</head>', '</head>')
         return html.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + AVISO, 1)
 
     saidas = {'index.html': montar('/', '\n' + inicial, '')}
