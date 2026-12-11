@@ -382,8 +382,16 @@ No celular, a inicial mostra o herói com um menu logo abaixo do cabeçalho
 a consulta", "Dúvidas frequentes" e "Localização e contato". A ideia veio de
 luiz-adsuara.com.br, que o Caio mandou como exemplo.
 
-**Desktop: primeira tela em blocos.** O menu do cabeçalho ganhou "Início"
-(no menu recolhido, abaixo de 1100 px, ele some: o logo já leva à inicial). A
+**Menu do cabeçalho (dezembro de 2026).** Ordem e nomes escolhidos pelo
+Caio: Formação · Quando procurar (com as doenças) · Como é a consulta ·
+Perguntas frequentes · Localização · Agendar. Não há "Início": o logo já leva
+à inicial. As seções da fonte seguem a mesma ordem, para o "Próximo" do fim
+das páginas andar como o menu. Com esses nomes o menu só cabe numa linha a
+partir de 1280 px; abaixo disso vira o botão de menu, e o cabeçalho é um pouco
+mais largo que o conteúdo (até 1280 px). Rótulo novo mais longo: confira em
+1280 px se o nome "Caio Wandenkolk" não fica espremido.
+
+**Desktop: primeira tela em blocos.** A
 primeira tela segue um exemplo que o Caio mandou: um cartão grande com título,
 texto, "Atuação e formação" e o retrato de terno; ao lado, "Agendar consulta"
 (escuro) e "Localização e contato" (dourado); embaixo, "Como posso te
