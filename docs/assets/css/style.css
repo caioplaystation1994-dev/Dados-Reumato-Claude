@@ -160,19 +160,21 @@ h2.rotulo{margin-top:0}
   border-bottom:1px solid transparent;transition:var(--transicao);
 }
 .cabecalho.rolado{border-bottom-color:var(--linha);box-shadow:0 1px 20px rgba(31,29,27,.05)}
-.cabecalho__interno{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:92px;padding:10px 0}
+/* o cabeçalho é um pouco mais largo que o conteúdo, para o menu caber numa
+   linha junto com o nome (a partir de 1280 px; abaixo, o botão de menu) */
+.cabecalho__interno{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:92px;padding:10px 24px;max-width:1280px}
 .cabecalho .marca__papel{display:none}
 
 .nav{display:flex;align-items:center;gap:2px}
 .nav a{
-  padding:11px 14px;font-family:var(--sans);font-size:var(--t-controle);font-weight:600;
+  padding:11px 10px;font-family:var(--sans);font-size:var(--t-controle);font-weight:600;
   letter-spacing:.005em;line-height:1.4;white-space:nowrap;
   color:var(--tinta-media);text-decoration:none;transition:var(--transicao);position:relative;
 }
-.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:var(--ouro);transform:scaleX(0);transition:var(--transicao)}
+.nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--ouro);transform:scaleX(0);transition:var(--transicao)}
 .nav a:hover,.nav a:focus-visible{color:var(--ouro)}
 .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
-.nav a.btn{margin-left:12px;padding:12px 24px;color:#fff}
+.nav a.btn{margin-left:8px;padding:12px 24px;color:#fff}
 .nav a.btn::after{display:none}
 
 /* Submenu das doenças (dentro de "Quando procurar") */
@@ -201,7 +203,7 @@ h2.rotulo{margin-top:0}
 .nav .nav__sub a:hover,.nav .nav__sub a:focus-visible{background:var(--ouro-veu);color:var(--tinta)}
 .nav__todos{grid-column:1/-1;margin-top:6px;padding-top:8px;border-top:1px solid var(--linha)}
 .nav .nav__todos a{font-weight:600;color:var(--ouro)}
-@media (hover:hover) and (min-width:1101px){
+@media (hover:hover) and (min-width:1280px){
   .nav__grupo:hover .nav__sub{display:grid}
   .nav__grupo:hover .nav__abrir svg{transform:rotate(180deg)}
 }
@@ -677,7 +679,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 
 /* ---------- Responsivo ---------- */
 /* ---------- Menu recolhido: o menu de 6 itens não cabe abaixo disto ---------- */
-@media (max-width:1100px){
+@media (max-width:1279px){
   .menu-botao{display:grid}
   .nav{
     position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
@@ -691,7 +693,6 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .nav a{padding:16px 0;font-size:1.125rem;line-height:1.4;border-bottom:1px solid var(--linha)}
   .nav a::after{display:none}
   .nav a.btn{margin:18px 0 0;justify-content:center;border-bottom:0}
-  .nav a[href="/"]{display:none}  /* a marca no topo já leva à inicial */
   .nav__grupo{flex-wrap:wrap;border-bottom:1px solid var(--linha)}
   .nav__grupo > a{flex:1;border-bottom:0;padding-right:0}
   .nav__abrir{width:48px;height:48px;margin:0}
