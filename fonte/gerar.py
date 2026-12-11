@@ -176,6 +176,13 @@ def gerar():
             html = trocar(html, r'\n<!-- Dados estruturados.*?</script>\n', '\n', 'dados estruturados')
             html = trocar(html, r'<script>\n  // Links antigos.*?</script>\n', '', 'redirecionamento')
 
+        if titulo:
+            # o título de cada página interna é o h1 dela (para leitores de tela)
+            i = html.index('<main')
+            html = html[:i] + re.sub(r'<h2([^>]*)>(.*?)</h2>', r'<h1 class="titulo-pagina"\1>\2</h1>',
+                                     html[i:], count=1, flags=re.S)
+            html = html.replace('<h1 class="titulo-pagina" class="', '<h1 class="titulo-pagina ')
+
         if GOATCOUNTER:
             html = trocar(html, r'</head>', ESTATISTICAS % GOATCOUNTER + '</head>', '</head>')
         return html.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + AVISO, 1)
