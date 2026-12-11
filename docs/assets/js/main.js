@@ -66,6 +66,26 @@
     window.addEventListener('scroll', aoRolar, { passive: true });
   }
 
+  // Link para um cartão dentro de um bloco ainda não revelado (o submenu leva
+  // a /quando-procurar/#fan-positivo, por exemplo): o bloco aparece na hora,
+  // sem animar, e a página rola de novo. Sem isso o deslocamento da animação
+  // deixava o cartão debaixo do cabeçalho.
+  function irAoAlvo() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var alvo = id && document.getElementById(id);
+    if (!alvo) { return; }
+    var mudou = false;
+    for (var no = alvo; no && no !== document.body; no = no.parentNode) {
+      if (no.classList && no.classList.contains('revelar') && !no.classList.contains('visivel')) {
+        no.classList.add('revelar--ja', 'visivel');
+        mudou = true;
+      }
+    }
+    if (mudou) { alvo.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+  }
+  irAoAlvo();
+  window.addEventListener('hashchange', irAoAlvo);
+
   // Revelação suave dos blocos ao entrar na tela
   var alvos = document.querySelectorAll('.revelar');
   if (alvos.length) {
