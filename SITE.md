@@ -352,8 +352,11 @@ abaixo. Em dezembro de 2026 ficou combinado acertar primeiro o layout e só
 depois rever cores e identidade visual; a paleta foi escolhida depois (acima).
 O botão "Agendar consulta"
 do herói não aparece no celular, porque o terceiro atalho leva ao mesmo
-lugar. Os atalhos: *Atuação e formação* (`#sobre`), *Como posso te ajudar*
-(`#atuacao`) e *Agendar consulta* (`#agendar`). Se um desses IDs mudar, o
+lugar. Os atalhos: *Formação* (`#sobre`), *Quando procurar* (`#atuacao`) e
+*Agendar consulta* (`#agendar`). No desktop o segundo diz "Quando procurar
+um reumatologista"; no celular o fim fica escondido (`.atalho__extra`), porque
+em duas linhas o botão de agendar sairia da primeira tela num celular de
+375 × 667. Se um desses IDs mudar, o
 atalho tem que mudar junto. Enquanto os atalhos estão na tela, o botão
 flutuante do WhatsApp se recolhe, para não cobrir o último (`main.js`). O
 desktop tem o seu próprio desenho (abaixo).
@@ -396,7 +399,7 @@ aparece em todas as páginas.
 
 No celular, a inicial mostra o herói com um menu logo abaixo do cabeçalho
 (`nav.menu-inicio`) para os assuntos que não estão nos botões grandes: "Como é
-a consulta", "Dúvidas frequentes" e "Localização e contato". A ideia veio de
+a consulta", "Perguntas frequentes" e "Localização e contato". A ideia veio de
 luiz-adsuara.com.br, que o Caio mandou como exemplo.
 
 **Menu do cabeçalho (dezembro de 2026).** Ordem e nomes escolhidos pelo
@@ -418,18 +421,22 @@ cartão (`#fan-positivo`) vê o bloco já revelado, sem a animação de entrada:
 `main.js` revela e rola de novo, senão o cartão ficava sob o cabeçalho.
 
 **Desktop: primeira tela em blocos.** A
-primeira tela segue um exemplo que o Caio mandou: um cartão grande com título,
-texto, "Atuação e formação" e o retrato de terno; ao lado, "Agendar consulta"
-(escuro) e "Localização e contato" (dourado); embaixo, "Como posso te
-ajudar", "Como é a consulta" e "Dúvidas frequentes", com subtítulo. São os
+primeira tela segue um exemplo que o Caio mandou: um cartão grande com o
+rótulo "Reumatologista", título, texto, "Formação" e
+o retrato de terno; ao lado, "Agendar consulta" (escuro) e "Localização e
+contato" (dourado); embaixo, "Quando procurar um reumatologista", "Como é a
+consulta" e "Perguntas frequentes", com subtítulo. São os
 mesmos seis links dos atalhos e do menu da inicial do celular: cada
 `<li class="ir ir--…">` ganha o seu lugar numa grade de 12 colunas ("Herói do
 desktop" no `style.css`). Os `<nav>` e `<ul>` em volta são *subgrades*
 (`grid-template-columns: subgrid`) que cobrem a grade toda sem pegar clique;
 não use `display:contents` ali, que faz alguns leitores de tela deixarem de
-anunciar o menu e a lista. Rótulo, botão do herói e selos não aparecem ali; CRM
-e RQE seguem no rodapé. Testado em 1366 × 768 (a primeira tela cabe inteira),
-1280, 1110 e 900 px.
+anunciar o menu e a lista. Botão do herói e selos não aparecem ali; CRM e RQE
+seguem no rodapé. O rótulo aparece desde dezembro de 2026 (para a primeira
+tela dizer a especialidade); para a fileira de baixo continuar cabendo em
+1366 × 768, o texto do cartão tem 36 px de folga no topo e a segunda linha da
+grade, no mínimo 112 px. Testado em 1366 × 768 (a primeira tela cabe
+inteira), 1280, 1110 e 900 px.
 
 **Menu das doenças (dezembro de 2026).** Ao lado de "Quando procurar" no
 cabeçalho há um botão com seta que abre a lista das doenças acompanhadas
@@ -528,6 +535,28 @@ como "reumatologista São Paulo", dominadas por portais de agendamento. Ele
 aparece bem é para quem busca **o nome**, e aí é determinante que seja o
 primeiro resultado, acima dos agregadores.
 
+### Títulos, descrições e textos para a busca
+
+Regras combinadas em dezembro de 2026, depois de uma revisão completa do site:
+
+- **Título da aba (`data-titulo`) com até uns 65 caracteres:** o Google corta
+  o resto. Páginas de doença seguem "Doença: sintomas e tratamento —
+  Reumatologista em SP"; as outras, "Assunto — Dr. Caio Wandenkolk[,
+  reumatologista]".
+- **Descrição (`data-descricao`) com até 155 caracteres,** terminando, nas
+  doenças, com "Reumatologista na Av. Paulista, São Paulo/SP." (ou "em São
+  Paulo/SP.", se faltar espaço).
+- **"Reumatologista" escrito no texto visível,** não só no título da aba: no
+  rótulo da primeira tela, no título de Quando procurar ("Quando procurar um
+  reumatologista"), no subtítulo da marca ("Reumatologia · Doenças autoimunes
+  e saúde osteomuscular") e no registro do rodapé.
+- **Cada lugar com um nome só,** o do menu: Formação, Quando procurar, Como é
+  a consulta, Perguntas frequentes, Localização. Vale para atalhos da
+  inicial, página de links e títulos.
+- **Tom:** "você" (nunca "te"); primeira pessoa no que é do médico ("Atendo
+  por teleconsulta") e "o consultório" no que é administrativo ("O
+  consultório informa o valor").
+
 ### A busca pelo próprio nome
 
 Em dezembro de 2026, a busca por "Caio Stecca Wandenkolk" trazia a Rede
@@ -623,8 +652,15 @@ busca do Instagram, por isso "Reumatologista" fica lá.
 
 ## 7. Conformidade com o CFM
 
-A publicidade médica é regulada pela Resolução CFM nº 1.974/2011 e pelo Código
-de Ética Médica.
+A publicidade médica é regulada pela Resolução CFM nº 2.336/2023 (que
+substituiu a 1.974/2011) e pelo Código de Ética Médica.
+
+- **Junto do CRM e do RQE, a palavra "médico" e a especialidade:** no site
+  aparece "Médico reumatologista · CRM-SP 197983 · RQE 139762" (rodapé, selos
+  do herói e página de links), e as páginas de doença terminam com a
+  assinatura "Texto escrito e revisado pelo Dr. Caio Wandenkolk, médico
+  reumatologista (CRM-SP 197983 · RQE 139762), em …". Os números usam espaço
+  que não quebra (`&nbsp;`), para não se separarem da sigla.
 
 - **Obrigatório:** nome, especialidade e CRM (com RQE) visíveis em todo
   material — site, página de links e redes sociais.

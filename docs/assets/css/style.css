@@ -734,21 +734,23 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 /* ---------- Herói do desktop ----------
    Primeira tela em blocos, no desenho do exemplo que o Caio mandou: um
-   cartão grande com título, texto, "Atuação e formação" e a foto; ao lado,
-   "Agendar consulta" e "Localização e contato"; embaixo, "Como posso te
-   ajudar", "Como é a consulta" e "Dúvidas frequentes". Os <nav>, <ul> e o
+   cartão grande com rótulo ("Reumatologista"), título,
+   texto, "Formação" e a foto; ao lado, "Agendar consulta" e "Localização e
+   contato"; embaixo, "Quando procurar um reumatologista", "Como é a
+   consulta" e "Perguntas frequentes". Os <nav>, <ul> e o
    <div> do texto somem do layout (display:contents) para que cada
    <li class="ir ir--…"> ocupe o seu lugar numa grade de 12 colunas. O
    fundo do cartão é o ::before da grade. As cores são provisórias. */
 @media (min-width:761px){
   .heroi{padding:28px 0 72px;background:none}
-  .heroi .rotulo,.heroi__acoes,.selos{display:none}
+  .heroi__acoes,.selos{display:none}
+  .heroi .rotulo{margin-bottom:12px}
   .heroi__grade{
     display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
-    grid-template-rows:minmax(180px,auto) minmax(140px,auto) auto;gap:20px;align-items:stretch;
+    grid-template-rows:minmax(180px,auto) minmax(112px,auto) auto;gap:20px;align-items:stretch;
   }
   .heroi__grade::before{content:"";grid-column:1/9;grid-row:1/3;background:var(--ouro-veu);border-radius:var(--raio)}
-  .heroi__grade > div:first-child{grid-column:1/6;grid-row:1;align-self:end;padding:48px 0 0 48px;position:relative}
+  .heroi__grade > div:first-child{grid-column:1/6;grid-row:1;align-self:end;padding:36px 0 0 48px;position:relative}
   .heroi h1{font-size:clamp(2.125rem,1.25rem + 1.6vw,2.875rem);line-height:1.1;margin-bottom:18px}
   .heroi__texto{margin:0;font-size:1.125rem;max-width:34ch}
   .heroi__retrato{grid-column:6/9;grid-row:1/3;max-width:none;position:relative}
@@ -850,14 +852,15 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
   .heroi__grade{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .heroi__grade > div:first-child{display:contents}
   .heroi__retrato{order:1;max-width:none;margin:0 -24px 18px}  /* anula a margem do .container */
-  .heroi h1{order:2;font-size:1.875rem;line-height:1.12;margin-bottom:16px}
+  .heroi h1{order:2;font-size:1.875rem;line-height:1.12;margin-bottom:12px}
   .atalhos{display:block;order:3}
   .menu-inicio{order:0;margin:0 -24px}  /* faixa de ponta a ponta, logo abaixo do cabeçalho */
   .menu-inicio{display:block;background:var(--branco);border-bottom:1px solid var(--linha)}
   .heroi .rotulo{order:4;margin:36px 0 10px;font-size:.8125rem}
   .heroi__texto{order:5;margin:0 0 24px}
   .heroi__acoes{display:none}
-  .atalhos__lista{gap:8px}
+  .atalhos__lista{gap:6px}
+  .atalho__extra{display:none}  /* "Quando procurar" numa linha só: o botão de agendar cabe na primeira tela */
   .atalho{min-height:50px;padding:8px 20px}
   .selos{order:6}
   .retrato{aspect-ratio:auto;height:clamp(200px,32svh,300px);border-radius:0}
