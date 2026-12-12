@@ -422,7 +422,7 @@ cartão (`#fan-positivo`) vê o bloco já revelado, sem a animação de entrada:
 
 **Desktop: primeira tela em blocos.** A
 primeira tela segue um exemplo que o Caio mandou: um cartão grande com o
-rótulo "Reumatologista · Av. Paulista, São Paulo", título, texto, "Formação" e
+rótulo "Reumatologista", título, texto, "Formação" e
 o retrato de terno; ao lado, "Agendar consulta" (escuro) e "Localização e
 contato" (dourado); embaixo, "Quando procurar um reumatologista", "Como é a
 consulta" e "Perguntas frequentes", com subtítulo. São os

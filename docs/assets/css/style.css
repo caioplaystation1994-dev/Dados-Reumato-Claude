@@ -734,7 +734,7 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 }
 /* ---------- Herói do desktop ----------
    Primeira tela em blocos, no desenho do exemplo que o Caio mandou: um
-   cartão grande com rótulo ("Reumatologista · Av. Paulista"), título,
+   cartão grande com rótulo ("Reumatologista"), título,
    texto, "Formação" e a foto; ao lado, "Agendar consulta" e "Localização e
    contato"; embaixo, "Quando procurar um reumatologista", "Como é a
    consulta" e "Perguntas frequentes". Os <nav>, <ul> e o
